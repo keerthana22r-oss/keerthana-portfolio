@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Keerthana K R — AI Engineer & Full Stack Developer</title>
+<meta name="description" content="Keerthana K R — AI Engineer & Full Stack Developer based in Mysore. Builds LLM-powered apps, Django backends, ML models, and shipped products like Voxora and an AI Interview Engine."/>
+<meta property="og:title" content="Keerthana K R — AI Engineer & Full Stack Developer"/>
+<meta property="og:description" content="I build AI-powered products — from LLM-integrated backends to full-stack web apps. CS&D graduate from Mysore, open to opportunities."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://keerthana-kr.dev"/>
+<meta property="og:image" content="https://og-image.vercel.app/Keerthana%20K%20R.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Keerthana K R — AI Engineer & Full Stack Developer"/>
+<meta name="twitter:description" content="I build AI-powered products — LLM backends, Django apps, ML models. Based in Mysore, open to opportunities."/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1a2e;--ink2:#3d3d5c;--ink3:#8888a0;
+  --cream:#faf9f6;--white:#ffffff;
+  --coral:#e85d42;--coral-light:#fdecea;--coral-mid:#f4a090;
+  --indigo:#4f46e5;--indigo-light:#ede9fe;--indigo-mid:#a5b4fc;
+  --amber:#f59e0b;--amber-light:#fef3c7;
+  --green:#10b981;--green-light:#d1fae5;
+  --border:#e8e6e0;--border2:#d4d2cc;
+  --radius:14px;--radius-sm:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* ─── NAV ─────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.9rem 2.5rem;background:rgba(250,249,246,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Instrument Serif',serif;font-size:1.2rem;color:var(--ink);font-style:italic}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--ink3);text-decoration:none;font-size:.83rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:#fff;padding:.45rem 1.1rem;border-radius:100px;font-size:.82rem;font-weight:500;text-decoration:none;transition:background .2s;white-space:nowrap}
+.nav-cta:hover{background:var(--indigo)}
+.nav-cv{border:1.5px solid var(--border2);color:var(--ink2);padding:.45rem 1rem;border-radius:100px;font-size:.82rem;font-weight:500;text-decoration:none;transition:all .2s;white-space:nowrap;background:var(--white)}
+.nav-cv:hover{border-color:var(--coral);color:var(--coral)}
+
+/* ─── HERO ───────────────────────────── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;padding:7rem 2.5rem 4rem;max-width:1200px;margin:0 auto}
+.hero-left{display:flex;flex-direction:column;gap:1.5rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--green-light);border:1px solid #6ee7b7;color:#065f46;border-radius:100px;padding:.3rem .9rem;font-size:.75rem;font-weight:500;width:fit-content}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:#10b981;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.8)}}
+.hero-headline{font-family:'Instrument Serif',serif;font-size:clamp(2.6rem,4.5vw,4rem);line-height:1.08;letter-spacing:-.02em;color:var(--ink)}
+.hero-headline em{font-style:italic;color:var(--coral)}
+.hero-sub{font-size:1.05rem;color:var(--ink2);line-height:1.75;max-width:480px}
+.hero-role-row{display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--ink3)}
+.role-chip{background:var(--indigo-light);color:#3730a3;border-radius:100px;padding:.25rem .75rem;font-size:.78rem;font-weight:500}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:.5rem}
+.btn-dark{background:var(--ink);color:#fff;padding:.7rem 1.6rem;border-radius:100px;font-size:.88rem;font-weight:500;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:.4rem}
+.btn-dark:hover{background:var(--indigo);transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid var(--border2);color:var(--ink);padding:.7rem 1.6rem;border-radius:100px;font-size:.88rem;font-weight:500;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:.4rem;background:var(--white)}
+.btn-ghost:hover{border-color:var(--indigo);color:var(--indigo)}
+.btn-cv{border:1.5px solid var(--coral);color:var(--coral);padding:.7rem 1.4rem;border-radius:100px;font-size:.88rem;font-weight:500;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:.4rem;background:transparent}
+.btn-cv:hover{background:var(--coral);color:#fff;transform:translateY(-2px)}
+
+/* ─── ANIMATED CHARACTER ─────────────── */
+.hero-right{display:flex;align-items:center;justify-content:center;position:relative}
+.character-wrap{position:relative;width:380px;height:420px}
+.char-bg-blob{position:absolute;inset:-20px;border-radius:60% 40% 55% 45% / 50% 60% 40% 50%;background:linear-gradient(135deg,#ede9fe 0%,#fdecea 50%,#fef3c7 100%);animation:blobMorph 8s ease-in-out infinite;z-index:0}
+@keyframes blobMorph{0%,100%{border-radius:60% 40% 55% 45% / 50% 60% 40% 50%}33%{border-radius:50% 50% 40% 60% / 60% 40% 60% 40%}66%{border-radius:40% 60% 60% 40% / 40% 60% 40% 60%}}
+.char-svg{position:relative;z-index:1;width:100%;height:100%}
+
+/* Floating cards around character */
+.float-card{position:absolute;z-index:10;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:.6rem .9rem;display:flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:500;color:var(--ink);box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.float-card.card1{top:20px;right:-10px;animation:floatA 4s ease-in-out infinite}
+.float-card.card2{bottom:90px;right:-25px;animation:floatB 5s ease-in-out infinite .5s}
+.float-card.card3{bottom:20px;left:0px;animation:floatA 4.5s ease-in-out infinite 1s}
+.float-card.card4{top:80px;left:-20px;animation:floatB 3.8s ease-in-out infinite .3s}
+.float-card.card5{top:160px;right:-30px;animation:floatA 5.2s ease-in-out infinite .8s}
+.float-card.card6{bottom:150px;left:-25px;animation:floatB 4.2s ease-in-out infinite 1.4s}
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.fc-dot{width:8px;height:8px;border-radius:50%}
+.fc-dot.coral{background:var(--coral)}
+.fc-dot.indigo{background:var(--indigo)}
+.fc-dot.green{background:var(--green)}
+.fc-dot.amber{background:var(--amber)}
+
+/* Typewriter */
+.typewriter-wrap{display:flex;align-items:center;gap:.4rem}
+.tw-cursor{color:var(--coral);animation:twBlink .8s step-end infinite}
+@keyframes twBlink{50%{opacity:0}}
+
+
+
+/* ─── BENTO GRID (PROJECTS) ─────────── */
+.section{padding:5rem 2.5rem;max-width:1200px;margin:0 auto}
+.section-label{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:.5rem}
+.section-title{font-family:'Instrument Serif',serif;font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:.5rem}
+.section-title em{font-style:italic}
+.section-sub{color:var(--ink3);max-width:480px;font-size:.95rem;margin-bottom:2.5rem}
+
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:auto;gap:1.2rem}
+
+/* Featured (wide) card */
+.bento-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;overflow:hidden;position:relative;transition:transform .25s,box-shadow .25s}
+.bento-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(26,26,46,.1)}
+.bc-wide{grid-column:span 7}
+.bc-tall{grid-column:span 5;display:flex;flex-direction:column}
+.bc-med{grid-column:span 4}
+.bc-3{grid-column:span 4}
+.bc-6{grid-column:span 6}
+
+.card-accent-bar{position:absolute;top:0;left:0;right:0;height:3px}
+.bar-coral{background:linear-gradient(90deg,var(--coral),#f4a090)}
+.bar-indigo{background:linear-gradient(90deg,var(--indigo),var(--indigo-mid))}
+.bar-amber{background:linear-gradient(90deg,var(--amber),#fcd34d)}
+.bar-green{background:linear-gradient(90deg,var(--green),#34d399)}
+
+.card-tag{display:inline-flex;align-items:center;gap:.35rem;font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.9rem;padding:.25rem .6rem;border-radius:4px}
+.tag-coral{background:var(--coral-light);color:#b91c1c}
+.tag-indigo{background:var(--indigo-light);color:#3730a3}
+.tag-amber{background:var(--amber-light);color:#92400e}
+.tag-green{background:var(--green-light);color:#065f46}
+
+.card-title{font-family:'Instrument Serif',serif;font-size:1.35rem;line-height:1.25;margin-bottom:.6rem;color:var(--ink)}
+.card-desc{font-size:.88rem;color:var(--ink2);line-height:1.7;flex:1}
+.card-metric{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--green);background:var(--green-light);border:1px solid #a7f3d0;display:inline-block;padding:.2rem .6rem;border-radius:4px;margin-top:.9rem}
+.card-stack{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.9rem}
+.chip{font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--ink3);background:#f2f1ed;border:1px solid var(--border);padding:.18rem .5rem;border-radius:4px}
+.card-gh-link{font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--indigo);background:var(--indigo-light);border:1px solid var(--indigo-mid);padding:.2rem .55rem;border-radius:6px;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:background .2s,color .2s}
+.card-gh-link:hover{background:var(--indigo);color:#fff}
+
+/* Visual mini demo inside featured card */
+.mini-demo{margin-top:1.25rem;background:#f7f6f3;border-radius:10px;padding:1rem;border:1px solid var(--border)}
+.demo-bar-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.demo-bar-label{font-size:.7rem;color:var(--ink3);width:70px;flex-shrink:0}
+.demo-bar-track{flex:1;height:6px;border-radius:3px;background:#e5e3dd;overflow:hidden}
+.demo-bar-fill{height:100%;border-radius:3px;transform-origin:left}
+
+
+/* ─── SKILLS SECTION ────────────────── */
+.skills-bg{background:var(--ink);padding:5rem 2.5rem}
+.skills-inner{max-width:1200px;margin:0 auto}
+.skills-bg .section-label{color:var(--coral-mid)}
+.skills-bg .section-title{color:#fff}
+.skills-bg .section-sub{color:#9999b8}
+.skills-orbit{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:rgba(255,255,255,.08);border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.skill-zone{background:var(--ink);padding:1.4rem;transition:background .2s}
+.skill-zone:hover{background:rgba(255,255,255,.05)}
+.sz-label{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--coral-mid);margin-bottom:.7rem}
+.sz-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.sz-tag{font-family:'JetBrains Mono',monospace;font-size:.72rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.8);padding:.2rem .5rem;border-radius:4px}
+
+/* ─── HMS FLOW VISUAL ───────────────── */
+.hms-visual{margin-top:1.1rem;background:#f7f6f3;border-radius:10px;padding:1rem;border:1px solid var(--border)}
+.hms-row{display:flex;align-items:center;gap:.5rem}
+.hms-pill{font-size:.72rem;font-weight:500;padding:.3rem .7rem;border-radius:6px;white-space:nowrap}
+.hms-a{background:#ede9fe;color:#3730a3}
+.hms-b{background:#d1fae5;color:#065f46}
+.hms-c{background:#fdecea;color:#b91c1c}
+.hms-d{background:#fef3c7;color:#92400e}
+.hms-arrow{color:var(--ink3);font-size:.8rem}
+.hms-stack-label{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--ink3);margin-top:.75rem;border-top:1px solid var(--border);padding-top:.5rem}
+
+/* ─── NEW PROJECT FLOW VISUAL ───────── */
+.new-proj-visual{margin-top:1rem;background:#f7f6f3;border-radius:10px;padding:.85rem 1rem;border:1px solid var(--border)}
+.npv-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.npv-chip{font-size:.75rem;font-weight:500;padding:.3rem .75rem;border-radius:8px;white-space:nowrap}
+.npv-arrow{color:var(--ink3);font-size:.85rem;font-weight:300}
+
+/* ─── VOXORA CARD ───────────────────── */
+.voxora-preview{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1rem}
+.vox-feature{display:flex;align-items:center;gap:.5rem;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:.45rem .7rem;font-size:.78rem;color:#065f46;font-weight:500;transition:background .2s}
+.vox-feature:hover{background:#dcfce7}
+.vox-icon{font-size:1rem}
+.vox-langs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.vox-lang{font-size:.68rem;font-weight:600;background:#ecfdf5;border:1px solid #6ee7b7;color:#059669;padding:.2rem .55rem;border-radius:100px;font-family:'JetBrains Mono',monospace}
+
+/* ─── EXPERIENCE ANIMATED CARDS ─────── */
+.exp-section{padding:5rem 2.5rem;max-width:1200px;margin:0 auto}
+.exp-cards{display:flex;flex-direction:column;gap:1.5rem;position:relative}
+.exp-cards::before{content:'';position:absolute;left:28px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--coral),var(--indigo),var(--green));border-radius:2px}
+
+.exp-card{display:grid;grid-template-columns:56px 1fr;gap:1.5rem;background:var(--white);border:1px solid var(--border);border-radius:16px;padding:1.75rem 1.75rem 1.75rem .5rem;position:relative;transition:transform .3s,box-shadow .3s,border-color .3s;overflow:hidden}
+.exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--card-color,var(--coral));border-radius:3px 0 0 3px;transform:scaleY(0);transform-origin:top;transition:transform .4s ease}
+.exp-card.visible::before{transform:scaleY(1)}
+.exp-card:hover{transform:translateX(6px);box-shadow:0 8px 32px rgba(26,26,46,.1);border-color:var(--card-color)}
+
+.exp-card-left{display:flex;flex-direction:column;align-items:center;padding-top:.25rem}
+.exp-card-icon{width:44px;height:44px;border-radius:12px;background:var(--card-bg,#fdecea);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;position:relative;z-index:1;transition:transform .3s}
+.exp-card:hover .exp-card-icon{transform:scale(1.1) rotate(-5deg)}
+.exp-card-line{width:2px;flex:1;background:linear-gradient(180deg,var(--card-color,var(--coral)) 0%,transparent 100%);margin-top:.5rem;opacity:.3;border-radius:1px}
+
+.exp-card-body{display:flex;flex-direction:column;gap:.75rem}
+.exp-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.exp-card-role{font-family:'Instrument Serif',serif;font-size:1.2rem;color:var(--ink);line-height:1.2}
+.exp-card-company{font-size:.85rem;color:var(--indigo);font-weight:500;margin-top:.15rem}
+.exp-card-meta{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;flex-shrink:0}
+.exp-card-date{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--ink3)}
+.exp-card-badge{font-size:.65rem;font-weight:600;padding:.2rem .6rem;border-radius:100px}
+.exp-card-skills{display:flex;flex-wrap:wrap;gap:.35rem}
+.exp-skill{font-family:'JetBrains Mono',monospace;font-size:.67rem;background:#f2f1ed;border:1px solid var(--border);color:var(--ink2);padding:.18rem .5rem;border-radius:4px;transition:background .2s,color .2s}
+.exp-card:hover .exp-skill{background:var(--card-bg);color:var(--ink)}
+.exp-card-list{list-style:none;display:flex;flex-direction:column;gap:.5rem;padding-left:.1rem}
+.exp-card-list li{font-size:.88rem;color:var(--ink2);line-height:1.65;padding-left:1rem;position:relative}
+.exp-card-list li::before{content:'';position:absolute;left:0;top:.62rem;width:5px;height:5px;border-radius:50%;background:var(--card-color,var(--coral))}
+
+@media(max-width:900px){
+  .exp-cards::before{left:22px}
+  .exp-card{grid-template-columns:44px 1fr;padding:.1.25rem 1.25rem 1.25rem .25rem}
+  .exp-card-icon{width:38px;height:38px;font-size:1.1rem}
+}
+
+/* ─── ABOUT ─────────────────────────── */
+.about-section{background:var(--white);padding:5rem 2.5rem}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-text p{font-size:1.05rem;color:var(--ink2);line-height:1.8;margin-bottom:1rem}
+.about-text p strong{color:var(--ink)}
+.about-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.about-card{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.ac-num{font-family:'Instrument Serif',serif;font-size:1.7rem;color:var(--coral);line-height:1}
+.ac-label{font-size:.8rem;color:var(--ink3);margin-top:.25rem}
+.about-certs{margin-top:.9rem;display:flex;flex-direction:column;gap:.5rem}
+.cert-pill{display:flex;align-items:center;gap:.7rem;background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:.7rem .9rem;font-size:.82rem;color:var(--ink2)}
+.cert-icon{font-size:1rem;flex-shrink:0}
+
+/* ─── CONTACT ───────────────────────── */
+.contact-section{padding:5rem 2.5rem;max-width:1200px;margin:0 auto}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.contact-headline{font-family:'Instrument Serif',serif;font-size:clamp(2rem,3.5vw,3rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:1rem}
+.contact-headline em{font-style:italic;color:var(--indigo)}
+.contact-note{color:var(--ink3);font-size:.95rem;line-height:1.7;max-width:400px}
+.contact-links{display:flex;flex-direction:column;gap:.75rem}
+.clink{display:flex;align-items:center;gap:1rem;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;text-decoration:none;color:var(--ink);transition:all .2s}
+.clink:hover{border-color:var(--indigo);transform:translateX(4px)}
+.clink-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.ci-coral{background:var(--coral-light)}
+.ci-indigo{background:var(--indigo-light)}
+.ci-green{background:var(--green-light)}
+.clink-label{font-size:.7rem;color:var(--ink3)}
+.clink-value{font-size:.88rem;font-weight:500}
+.clink-arrow{margin-left:auto;color:var(--ink3);font-size:1rem}
+
+/* ─── FOOTER ────────────────────────── */
+footer{background:var(--ink);color:rgba(255,255,255,.5);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;font-size:.8rem}
+.footer-logo{font-family:'Instrument Serif',serif;color:#fff;font-style:italic;font-size:1rem}
+
+/* ─── REVEAL ANIMATION ──────────────── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ─── RESPONSIVE ────────────────────── */
+@media(max-width:900px){
+  nav{padding:.9rem 1.25rem}.nav-links{display:none}
+  .hero{grid-template-columns:1fr;min-height:auto;padding:5.5rem 1.25rem 3rem;gap:2rem}
+  .hero-right{display:none}
+  .section,.exp-section,.contact-section{padding:3.5rem 1.25rem}
+  .bento{grid-template-columns:1fr}
+  .bc-wide,.bc-tall,.bc-med,.bc-3,.bc-6{grid-column:span 1}
+  .about-inner,.contact-grid{grid-template-columns:1fr}
+  .skills-bg{padding:3.5rem 1.25rem}
+  footer{flex-direction:column;gap:.5rem;text-align:center}
+  .exp-cards::before{left:22px}
+  .exp-card{grid-template-columns:44px 1fr;padding:1.25rem 1rem 1.25rem .25rem}
+  .exp-card-icon{width:38px;height:38px;font-size:1rem}
+  .exp-card-header{flex-direction:column;gap:.4rem}
+  .exp-card-meta{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Keerthana K R</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:.6rem">
+    <a href="https://drive.google.com/file/d/your-resume-id/view" target="_blank" class="nav-cv">↓ Resume</a>
+    <a href="mailto:keerthana22r@gmail.com" class="nav-cta">Let's talk →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Available for opportunities
+    </div>
+
+    <h1 class="hero-headline">
+      Building things where <em>AI meets</em> the real world
+    </h1>
+
+    <p class="hero-sub">
+      I build AI-powered products — from LLM-integrated backends to full-stack web apps and shipped ML models. Based in Mysore, ready to contribute from day one.
+    </p>
+
+    <div class="hero-role-row">
+      <div class="typewriter-wrap">
+        <span id="tw-text"></span><span class="tw-cursor">|</span>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#projects" class="btn-dark">View my work ↓</a>
+      <a href="mailto:keerthana22r@gmail.com" class="btn-ghost">Say hello</a>
+      <a href="https://drive.google.com/file/d/your-resume-id/view" target="_blank" class="btn-cv">↓ Download CV</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="character-wrap">
+      <div class="char-bg-blob"></div>
+
+      <!-- Floating skill word pills -->
+      <div class="float-card card1"><span class="fc-dot coral"></span> Django</div>
+      <div class="float-card card2"><span class="fc-dot indigo"></span> Prompt Engineering</div>
+      <div class="float-card card3"><span class="fc-dot green"></span> TensorFlow</div>
+      <div class="float-card card4"><span class="fc-dot amber"></span> UI/UX · Figma</div>
+      <div class="float-card card5"><span class="fc-dot coral"></span> Python</div>
+      <div class="float-card card6"><span class="fc-dot indigo"></span> Power BI</div>
+
+      <!-- Redesigned character SVG — side-profile coder girl, more modern -->
+      <svg class="char-svg" viewBox="0 0 380 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background circle glow -->
+        <circle cx="190" cy="230" r="155" fill="url(#bgGrad)" opacity=".35"/>
+        <defs>
+          <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c4b5fd"/>
+            <stop offset="100%" stop-color="#fdecea" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Laptop base -->
+        <rect x="95" y="310" width="190" height="10" rx="5" fill="#c9c7c0"/>
+        <rect x="75" y="318" width="230" height="8" rx="4" fill="#b5b3ac"/>
+
+        <!-- Laptop screen -->
+        <rect x="105" y="195" width="170" height="118" rx="10" fill="#1e1b2e"/>
+        <rect x="111" y="201" width="158" height="100" rx="7" fill="#0d0b18"/>
+
+        <!-- Animated code on screen -->
+        <!-- Line 1: purple keyword -->
+        <rect x="120" y="210" width="30" height="4" rx="2" fill="#a78bfa" opacity=".9"/>
+        <!-- Line 1: function name -->
+        <rect x="154" y="210" width="55" height="4" rx="2" fill="#38bdf8" opacity=".85">
+          <animate attributeName="width" values="55;75;55" dur="3.2s" repeatCount="indefinite"/>
+        </rect>
+        <!-- Line 2 -->
+        <rect x="128" y="220" width="80" height="3.5" rx="1.8" fill="#34d399" opacity=".7"/>
+        <!-- Line 3 -->
+        <rect x="128" y="230" width="60" height="3.5" rx="1.8" fill="#f87171" opacity=".75"/>
+        <!-- Line 4 -->
+        <rect x="120" y="240" width="90" height="3.5" rx="1.8" fill="#a78bfa" opacity=".6">
+          <animate attributeName="width" values="90;60;90" dur="2.8s" repeatCount="indefinite"/>
+        </rect>
+        <!-- Line 5 -->
+        <rect x="128" y="250" width="45" height="3.5" rx="1.8" fill="#38bdf8" opacity=".6"/>
+        <!-- Line 6 -->
+        <rect x="120" y="260" width="70" height="3.5" rx="1.8" fill="#34d399" opacity=".5"/>
+        <!-- Line 7 -->
+        <rect x="128" y="270" width="35" height="3.5" rx="1.8" fill="#f87171" opacity=".45"/>
+        <!-- Blinking cursor -->
+        <rect x="167" y="270" width="5" height="10" rx="1" fill="#e2e8f0" opacity=".9">
+          <animate attributeName="opacity" values="0.9;0;0.9" dur="1.1s" repeatCount="indefinite"/>
+        </rect>
+        <!-- Terminal prompt -->
+        <text x="120" y="295" font-family="monospace" font-size="8" fill="#34d399" opacity=".7">▶ python train.py</text>
+
+        <!-- Laptop hinge -->
+        <rect x="105" y="311" width="170" height="4" rx="2" fill="#9ca3af"/>
+
+        <!-- Chair back -->
+        <rect x="148" y="255" width="14" height="80" rx="7" fill="#8b5cf6"/>
+        <rect x="218" y="255" width="14" height="80" rx="7" fill="#8b5cf6"/>
+        <rect x="148" y="255" width="84" height="14" rx="7" fill="#7c3aed"/>
+
+        <!-- Chair seat -->
+        <rect x="142" y="330" width="96" height="22" rx="11" fill="#a78bfa"/>
+
+        <!-- Body -->
+        <rect x="158" y="262" width="64" height="52" rx="12" fill="#e85d42"/>
+        <!-- Collar detail -->
+        <path d="M178 262 L190 276 L202 262" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Left arm -->
+        <path d="M158 275 Q130 285 120 305" stroke="#f5c5a3" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <!-- Right arm -->
+        <path d="M222 275 Q250 285 260 305" stroke="#f5c5a3" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <!-- Hands -->
+        <ellipse cx="118" cy="308" rx="11" ry="8" fill="#f5c5a3"/>
+        <ellipse cx="262" cy="308" rx="11" ry="8" fill="#f5c5a3"/>
+
+        <!-- Neck -->
+        <rect x="183" y="250" width="14" height="15" rx="5" fill="#f5c5a3"/>
+
+        <!-- Head -->
+        <ellipse cx="190" cy="228" rx="34" ry="33" fill="#f5c5a3"/>
+
+        <!-- Hair — long dark wavy hair -->
+        <path d="M158 218 Q155 170 190 165 Q225 168 222 218 Q218 185 190 182 Q162 183 158 218Z" fill="#2d1b12"/>
+        <!-- Side hair left -->
+        <path d="M158 215 Q148 235 150 260 Q154 270 158 265 Q155 245 160 230Z" fill="#2d1b12"/>
+        <!-- Side hair right -->
+        <path d="M222 215 Q232 235 230 260 Q226 270 222 265 Q225 245 220 230Z" fill="#2d1b12"/>
+        <!-- Hair top bun -->
+        <ellipse cx="190" cy="167" rx="16" ry="11" fill="#2d1b12"/>
+        <ellipse cx="190" cy="163" rx="9" ry="6" fill="#3d2514"/>
+        <!-- Bun scrunchie -->
+        <ellipse cx="190" cy="170" rx="7" ry="4" fill="#e85d42" opacity=".7"/>
+
+        <!-- Eyes with blink -->
+        <ellipse cx="179" cy="226" rx="4.5" ry="5" fill="#1a1a2e">
+          <animate attributeName="ry" values="5;0.5;5" dur="4.5s" repeatCount="indefinite" begin="1.5s"/>
+        </ellipse>
+        <ellipse cx="201" cy="226" rx="4.5" ry="5" fill="#1a1a2e">
+          <animate attributeName="ry" values="5;0.5;5" dur="4.5s" repeatCount="indefinite" begin="1.5s"/>
+        </ellipse>
+        <!-- Eye shine -->
+        <circle cx="181" cy="224" r="1.5" fill="#fff"/>
+        <circle cx="203" cy="224" r="1.5" fill="#fff"/>
+
+        <!-- Eyebrows -->
+        <path d="M174 219 Q179 216 184 219" stroke="#2d1b12" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M196 219 Q201 216 206 219" stroke="#2d1b12" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+        <!-- Smile -->
+        <path d="M182 236 Q190 243 198 236" stroke="#c0765a" stroke-width="2" fill="none" stroke-linecap="round">
+          <animate attributeName="d" values="M182 236 Q190 243 198 236;M183 235 Q190 244 197 235;M182 236 Q190 243 198 236" dur="6s" repeatCount="indefinite"/>
+        </path>
+
+        <!-- Round glasses -->
+        <circle cx="179" cy="226" r="8" fill="none" stroke="#4b5563" stroke-width="1.8"/>
+        <circle cx="201" cy="226" r="8" fill="none" stroke="#4b5563" stroke-width="1.8"/>
+        <line x1="187" y1="226" x2="193" y2="226" stroke="#4b5563" stroke-width="1.8"/>
+        <line x1="171" y1="225" x2="165" y2="223" stroke="#4b5563" stroke-width="1.8"/>
+        <line x1="209" y1="225" x2="215" y2="223" stroke="#4b5563" stroke-width="1.8"/>
+
+        <!-- Earrings -->
+        <circle cx="157" cy="234" r="3" fill="#e85d42"/>
+        <circle cx="223" cy="234" r="3" fill="#e85d42"/>
+
+        <!-- Floating AI chat bubble near screen -->
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0,0;0,-5;0,0" dur="3s" repeatCount="indefinite"/>
+          <rect x="246" y="155" width="96" height="38" rx="10" fill="#fff" stroke="#e8e6e0" stroke-width="1"/>
+          <polygon points="246,172 238,178 246,182" fill="#fff" stroke="#e8e6e0" stroke-width="1" stroke-linejoin="round"/>
+          <text x="258" y="172" font-family="sans-serif" font-size="8.5" fill="#7c3aed" font-weight="700">🤖 AI response</text>
+          <text x="258" y="184" font-family="monospace" font-size="7.5" fill="#059669">generating...</text>
+          <rect x="258" y="187" width="0" height="3" rx="1.5" fill="#059669">
+            <animate attributeName="width" values="0;55;0" dur="2.4s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- PROJECTS / BENTO -->
+<div class="section reveal" id="projects">
+  <div class="section-label">Selected Work</div>
+  <h2 class="section-title">Projects I've <em>built & shipped</em></h2>
+  <p class="section-sub">From AI interview engines to drug discovery models — real products, real metrics.</p>
+
+  <div class="bento">
+
+    <!-- FEATURED: AI Interview Engine -->
+    <div class="bento-card bc-wide reveal">
+      <div class="card-accent-bar bar-coral"></div>
+      <div class="card-tag tag-coral">⭐ Capstone · Jan–May 2026</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.3rem">
+        <div class="card-title" style="margin-bottom:0">AI-Powered Smart Interview Simulation & Feedback Engine</div>
+        <a href="https://github.com/keerthana22r-oss" target="_blank" class="card-gh-link" title="View on GitHub">⌨ GitHub ↗</a>
+      </div>
+      <div class="card-desc">Full-stack application that conducts live mock interviews, evaluates candidate responses using Claude (Anthropic API), and generates structured, role-specific feedback reports — complete with scoring breakdowns and improvement suggestions. Built this end-to-end at QSpiders as the capstone project.</div>
+      <div class="mini-demo">
+        <div style="font-size:.7rem;color:var(--ink3);margin-bottom:.7rem;font-weight:500">Live scoring engine output</div>
+        <div class="demo-bar-row">
+          <span class="demo-bar-label">Communication</span>
+          <div class="demo-bar-track"><div class="demo-bar-fill" style="width:84%;background:var(--coral);animation:barLoad 1.8s ease forwards"></div></div>
+          <span style="font-size:.7rem;color:var(--ink3);margin-left:.4rem">84%</span>
+        </div>
+        <div class="demo-bar-row">
+          <span class="demo-bar-label">Technical depth</span>
+          <div class="demo-bar-track"><div class="demo-bar-fill" style="width:78%;background:var(--indigo);animation:barLoad 2s ease forwards"></div></div>
+          <span style="font-size:.7rem;color:var(--ink3);margin-left:.4rem">78%</span>
+        </div>
+        <div class="demo-bar-row">
+          <span class="demo-bar-label">Confidence</span>
+          <div class="demo-bar-track"><div class="demo-bar-fill" style="width:91%;background:var(--green);animation:barLoad 1.6s ease forwards"></div></div>
+          <span style="font-size:.7rem;color:var(--ink3);margin-left:.4rem">91%</span>
+        </div>
+      </div>
+      <div class="card-stack">
+        <span class="chip">Django</span><span class="chip">Python</span><span class="chip">Claude API</span><span class="chip">Prompt Engineering</span><span class="chip">Session Mgmt</span><span class="chip">HTML/CSS/JS</span><span class="chip">SQLite</span>
+      </div>
+    </div>
+
+    <!-- Hospital Management System -->
+    <div class="bento-card bc-tall reveal">
+      <div class="card-accent-bar bar-indigo"></div>
+      <div class="card-tag tag-indigo">Full Stack · 2026</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.3rem">
+        <div class="card-title" style="margin-bottom:0">Hospital Management System</div>
+        <a href="https://github.com/keerthana22r-oss" target="_blank" class="card-gh-link">⌨ GitHub ↗</a>
+      </div>
+      <div class="card-desc">Complete patient registration, appointment scheduling, and CRUD-based record management. Responsive frontend with Bootstrap, backend with Django + SQLite. Built at QSpiders internship — full delivery cycle with senior engineers.</div>
+      <div class="hms-visual">
+        <div class="hms-row">
+          <div class="hms-pill hms-a">🏥 Patient Registration</div>
+          <div class="hms-arrow">→</div>
+          <div class="hms-pill hms-b">📅 Appointment</div>
+        </div>
+        <div class="hms-row" style="margin-top:.6rem">
+          <div class="hms-pill hms-c">📋 CRUD Records</div>
+          <div class="hms-arrow">→</div>
+          <div class="hms-pill hms-d">🔔 Notify</div>
+        </div>
+        <div class="hms-stack-label">Django · SQLite · Bootstrap · REST APIs</div>
+      </div>
+      <div class="card-stack" style="margin-top:auto;padding-top:.8rem">
+        <span class="chip">Django</span><span class="chip">SQLite</span><span class="chip">Bootstrap</span><span class="chip">REST APIs</span>
+      </div>
+    </div>
+
+    <!-- Spam Detection -->
+    <div class="bento-card bc-med reveal">
+      <div class="card-accent-bar bar-amber"></div>
+      <div class="card-tag tag-amber">NLP · Oct–Dec 2024</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.3rem">
+        <div class="card-title" style="margin-bottom:0">Social Media Spam Detection</div>
+        <a href="https://github.com/keerthana22r-oss" target="_blank" class="card-gh-link">⌨ GitHub ↗</a>
+      </div>
+      <div class="card-desc">TF-IDF + Logistic Regression classifier on 50K tweets with clickbait heuristics and a Flask inference endpoint.</div>
+      <div class="card-stack">
+        <span class="chip">Python</span><span class="chip">NLP</span><span class="chip">TF-IDF</span><span class="chip">Flask</span>
+      </div>
+    </div>
+
+    <!-- Drug Discovery -->
+    <div class="bento-card bc-med reveal">
+      <div class="card-accent-bar bar-green"></div>
+      <div class="card-tag tag-green">ML Research · 2025–26</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.3rem">
+        <div class="card-title" style="margin-bottom:0">AI Drug Discovery · DTI Prediction</div>
+        <a href="https://github.com/keerthana22r-oss" target="_blank" class="card-gh-link">⌨ GitHub ↗</a>
+      </div>
+      <div class="card-desc">CNN & RNN models on ChEMBL molecular dataset for drug-target interaction. Benchmarked 5 models across 10K+ fingerprints.</div>
+      <div class="card-stack">
+        <span class="chip">TensorFlow</span><span class="chip">CNN</span><span class="chip">RNN</span><span class="chip">ChEMBL</span>
+      </div>
+    </div>
+
+    <!-- Recommendation System -->
+    <div class="bento-card bc-med reveal">
+      <div class="card-accent-bar bar-coral"></div>
+      <div class="card-tag tag-coral">Data Science · 2025</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.3rem">
+        <div class="card-title" style="margin-bottom:0">Retail Recommendation Engine</div>
+        <a href="https://github.com/keerthana22r-oss" target="_blank" class="card-gh-link">⌨ GitHub ↗</a>
+      </div>
+      <div class="card-desc">Collaborative filtering on e-commerce data. Evaluated with Precision@10 and Recall@10. Delivered as Placemantra internship project with Power BI dashboard.</div>
+      <div class="card-stack">
+        <span class="chip">Pandas</span><span class="chip">Scikit-learn</span><span class="chip">Power BI</span>
+      </div>
+    </div>
+
+    <!-- Secure Cloud -->
+    <div class="bento-card bc-3 reveal">
+      <div class="card-accent-bar bar-indigo"></div>
+      <div class="card-tag tag-indigo">Security · 2022</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.3rem">
+        <div class="card-title" style="margin-bottom:0">Secure Cloud Storage</div>
+        <a href="https://github.com/keerthana22r-oss" target="_blank" class="card-gh-link">⌨ GitHub ↗</a>
+      </div>
+      <div class="card-desc">AES-256 encryption + SHA-256 integrity auditing. Built a cloud storage simulation with tamper detection that caught every manipulation in testing.</div>
+      <div class="card-stack">
+        <span class="chip">Python</span><span class="chip">AES-256</span><span class="chip">SHA-256</span>
+      </div>
+    </div>
+
+    <!-- AI Portfolio Website — built with Claude -->
+    <div class="bento-card bc-6 reveal">
+      <div class="card-accent-bar bar-coral"></div>
+      <div class="card-tag tag-coral">✦ Built with Claude · 2026</div>
+      <div class="card-title">AI-Powered Developer Portfolio</div>
+      <div class="card-desc">Designed and shipped this portfolio website using Claude (Anthropic API) as a pair-programming partner — iterating on layout, animations, SVG character illustration, bento-grid project cards, and animated experience timeline entirely through natural language prompting. Demonstrates real-world AI-assisted frontend development.</div>
+      <div class="new-proj-visual">
+        <div class="npv-row">
+          <div class="npv-chip" style="background:#fdecea;color:#b91c1c">💬 Prompt</div>
+          <div class="npv-arrow">→</div>
+          <div class="npv-chip" style="background:#ede9fe;color:#3730a3">🤖 Claude API</div>
+          <div class="npv-arrow">→</div>
+          <div class="npv-chip" style="background:#d1fae5;color:#065f46">🚀 Shipped</div>
+        </div>
+      </div>
+      <div class="card-stack">
+        <span class="chip">HTML/CSS/JS</span><span class="chip">Claude API</span><span class="chip">SVG Animation</span><span class="chip">Prompt Engineering</span><span class="chip">UI/UX</span>
+      </div>
+    </div>
+
+    <!-- VOXORA — Lovable Project -->
+    <div class="bento-card bc-6 reveal">
+      <div class="card-accent-bar" style="background:linear-gradient(90deg,#10b981,#06b6d4)"></div>
+      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.9rem;flex-wrap:wrap">
+        <div class="card-tag tag-green" style="margin-bottom:0">🌐 Lovable · 2026</div>
+        <a href="https://lovable.dev/projects/13852f43-d8f6-4027-a81c-b7545de8d1d3" target="_blank" style="font-size:.7rem;color:#059669;text-decoration:none;border:1px solid #6ee7b7;border-radius:100px;padding:.15rem .55rem;margin-left:auto;white-space:nowrap;background:var(--green-light)">View Live ↗</a>
+      </div>
+      <div class="card-title">Voxora — AI Language Learning App</div>
+      <div class="card-desc">Designed and shipped a full AI-powered language tutor — turns 10 focused minutes a day into real fluency with smart flashcards, pronunciation feedback, streaks & XP, and an AI that talks back. Supports English, Spanish, French, German, Japanese, Hindi, and Kannada.</div>
+
+      <!-- Mini feature preview -->
+      <div class="voxora-preview">
+        <div class="vox-feature"><span class="vox-icon">🃏</span><span>Smart Flashcards</span></div>
+        <div class="vox-feature"><span class="vox-icon">🔥</span><span>Streaks & XP</span></div>
+        <div class="vox-feature"><span class="vox-icon">🎙️</span><span>Pronunciation AI</span></div>
+        <div class="vox-feature"><span class="vox-icon">🌍</span><span>7 Languages</span></div>
+      </div>
+
+      <!-- Language pills -->
+      <div class="vox-langs">
+        <span class="vox-lang">🇬🇧 EN</span>
+        <span class="vox-lang">🇪🇸 ES</span>
+        <span class="vox-lang">🇫🇷 FR</span>
+        <span class="vox-lang">🇩🇪 DE</span>
+        <span class="vox-lang">🇯🇵 JP</span>
+        <span class="vox-lang">🇮🇳 HI</span>
+        <span class="vox-lang">🇮🇳 KN</span>
+      </div>
+
+      <div class="card-stack">
+        <span class="chip">React</span><span class="chip">Lovable AI</span><span class="chip">UI/UX Design</span><span class="chip">AI Integration</span><span class="chip">Gamification</span><span class="chip">Full-Stack</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SKILLS - DARK STRIP -->
+<div class="skills-bg reveal" id="skills">
+  <div class="skills-inner">
+    <div class="section-label">Tech Stack</div>
+    <h2 class="section-title" style="color:#fff;font-family:'Instrument Serif',serif;font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.02em;margin-bottom:.5rem">What I work with</h2>
+    <p class="section-sub" style="margin-bottom:2.5rem">A cross-functional toolkit across AI, backend, and data.</p>
+      <div class="skills-orbit">
+        <div class="skill-zone"><div class="sz-label">Languages</div><div class="sz-tags"><span class="sz-tag">Python</span><span class="sz-tag">JavaScript</span><span class="sz-tag">SQL</span></div></div>
+        <div class="skill-zone"><div class="sz-label">Web & Frameworks</div><div class="sz-tags"><span class="sz-tag">Django</span><span class="sz-tag">REST APIs</span><span class="sz-tag">HTML5</span><span class="sz-tag">CSS3</span><span class="sz-tag">Bootstrap</span></div></div>
+        <div class="skill-zone"><div class="sz-label">AI / ML</div><div class="sz-tags"><span class="sz-tag">TensorFlow</span><span class="sz-tag">Scikit-learn</span><span class="sz-tag">CNN</span><span class="sz-tag">RNN</span><span class="sz-tag">NLP</span><span class="sz-tag">LLM APIs</span></div></div>
+        <div class="skill-zone"><div class="sz-label">Data</div><div class="sz-tags"><span class="sz-tag">Pandas</span><span class="sz-tag">NumPy</span><span class="sz-tag">Power BI</span><span class="sz-tag">Jupyter</span></div></div>
+        <div class="skill-zone"><div class="sz-label">Tools</div><div class="sz-tags"><span class="sz-tag">Git/GitHub</span><span class="sz-tag">Azure AI</span><span class="sz-tag">Figma</span></div></div>
+        <div class="skill-zone"><div class="sz-label">Concepts</div><div class="sz-tags"><span class="sz-tag">Full-Stack</span><span class="sz-tag">Prompt Engineering</span><span class="sz-tag">UI/UX</span><span class="sz-tag">SDLC</span></div></div>
+        <div class="skill-zone" style="grid-column:1/-1;background:rgba(232,93,66,.04);border-top:1px solid rgba(232,93,66,.15)">
+          <div class="sz-label" style="color:var(--coral-mid)">🌱 Currently Exploring</div>
+          <div class="sz-tags"><span class="sz-tag" style="border-color:rgba(232,93,66,.3);color:rgba(255,255,255,.7)">LangChain</span><span class="sz-tag" style="border-color:rgba(232,93,66,.3);color:rgba(255,255,255,.7)">Next.js</span><span class="sz-tag" style="border-color:rgba(232,93,66,.3);color:rgba(255,255,255,.7)">RAG Pipelines</span><span class="sz-tag" style="border-color:rgba(232,93,66,.3);color:rgba(255,255,255,.7)">Vector DBs</span><span class="sz-tag" style="border-color:rgba(232,93,66,.3);color:rgba(255,255,255,.7)">Docker</span></div>
+        </div>
+      </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="exp-section reveal" id="experience">
+  <div class="section-label">Work History</div>
+  <h2 class="section-title">Where I've <em>worked</em></h2>
+  <p class="section-sub" style="margin-bottom:3rem">Internships across AI development, data science, and full-stack engineering.</p>
+
+  <div class="exp-cards">
+
+    <div class="exp-card reveal" style="--card-color:#e85d42;--card-bg:#fdecea">
+      <div class="exp-card-left">
+        <div class="exp-card-icon">🤖</div>
+        <div class="exp-card-line"></div>
+      </div>
+      <div class="exp-card-body">
+        <div class="exp-card-header">
+          <div>
+            <div class="exp-card-role">Python Full Stack Intern</div>
+            <div class="exp-card-company">QSpiders / Test Yantra Software Solutions</div>
+          </div>
+          <div class="exp-card-meta">
+            <span class="exp-card-date">Jan – May 2026</span>
+            <span class="exp-card-badge" style="background:#fdecea;color:#b91c1c">On-site · Mysuru</span>
+          </div>
+        </div>
+        <div class="exp-card-skills">
+          <span class="exp-skill">Django</span><span class="exp-skill">Python</span><span class="exp-skill">Claude API</span><span class="exp-skill">SQLite</span><span class="exp-skill">Bootstrap</span>
+        </div>
+        <ul class="exp-card-list">
+          <li>Independently architected and shipped an AI Interview Simulation Engine using Django and Claude API — full backend, prompt engineering, scoring logic, and UI delivery.</li>
+          <li>Built a Hospital Management System with patient registration, appointment scheduling, and CRUD records.</li>
+          <li>Worked full SDLC with senior engineers — requirements, backend, UI, QA, and code review.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card reveal" style="--card-color:#4f46e5;--card-bg:#ede9fe">
+      <div class="exp-card-left">
+        <div class="exp-card-icon">📊</div>
+        <div class="exp-card-line"></div>
+      </div>
+      <div class="exp-card-body">
+        <div class="exp-card-header">
+          <div>
+            <div class="exp-card-role">Data Science Intern</div>
+            <div class="exp-card-company">Placemantra</div>
+          </div>
+          <div class="exp-card-meta">
+            <span class="exp-card-date">Apr – Jun 2025</span>
+            <span class="exp-card-badge" style="background:#ede9fe;color:#3730a3">Remote</span>
+          </div>
+        </div>
+        <div class="exp-card-skills">
+          <span class="exp-skill">Pandas</span><span class="exp-skill">Scikit-learn</span><span class="exp-skill">Power BI</span><span class="exp-skill">EDA</span>
+        </div>
+        <ul class="exp-card-list">
+          <li>Built a user-based collaborative filtering recommendation engine, evaluated with Precision@10 and Recall@10.</li>
+          <li>Designed end-to-end data pipeline: cleaning → EDA → feature engineering → model evaluation.</li>
+          <li>Delivered a Power BI dashboard of key business insights for non-technical stakeholders.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card reveal" style="--card-color:#10b981;--card-bg:#d1fae5">
+      <div class="exp-card-left">
+        <div class="exp-card-icon">🐍</div>
+      </div>
+      <div class="exp-card-body">
+        <div class="exp-card-header">
+          <div>
+            <div class="exp-card-role">Python & ML Intern</div>
+            <div class="exp-card-company">Infotise IT Solution</div>
+          </div>
+          <div class="exp-card-meta">
+            <span class="exp-card-date">Apr 2022</span>
+            <span class="exp-card-badge" style="background:#d1fae5;color:#065f46">Intensive · On-site</span>
+          </div>
+        </div>
+        <div class="exp-card-skills">
+          <span class="exp-skill">Python</span><span class="exp-skill">OOP</span><span class="exp-skill">ML Fundamentals</span>
+        </div>
+        <ul class="exp-card-list">
+          <li>Hands-on training in Python (OOP, file I/O, error handling) and ML — regression, classification, and model evaluation.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-section reveal" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title" style="margin-bottom:1.5rem">The person behind<br><em>the code</em></h2>
+      <p>I'm a <strong>Computer Science & Design graduate</strong> from ATME College, Mysore who spent the last four years falling in love with the intersection of AI and practical software.</p>
+      <p>My most recent work — building an <strong>AI Interview Engine with Claude API</strong> — got me hooked on how LLMs can be architected into real products with genuine UX. I've gone from training <strong>CNNs on molecular datasets</strong> to shipping Django apps with session management and prompt engineering baked in, to designing full products like Voxora with Lovable.</p>
+      <p>I'm based in <strong>Mysore, Karnataka</strong> — open to on-site, hybrid, or remote roles in software engineering, AI development, or ML anywhere in India.</p>
+
+      <div class="about-certs">
+        <div class="cert-pill"><span class="cert-icon">📜</span> Web Development — 30 Projects in 30 Days · Udemy, Nov 2025</div>
+        <div class="cert-pill"><span class="cert-icon">📜</span> Deep Learning & Generative AI (CNNs, GANs, Transformers) · Udemy, 2025</div>
+        <div class="cert-pill"><span class="cert-icon">📜</span> Advanced Technologies — Azure AI, AR/VR, Power BI · Techshiksha, Jul 2024</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="about-card-grid">
+        <div class="about-card">
+          <div style="font-size:1.4rem;margin-bottom:.4rem">🤖</div>
+          <div class="ac-label" style="color:var(--ink);font-weight:500;font-size:.88rem">AI Application Builder</div>
+          <div class="ac-label">LLM APIs · Prompt Engineering</div>
+        </div>
+        <div class="about-card">
+          <div style="font-size:1.4rem;margin-bottom:.4rem">🧩</div>
+          <div class="ac-label" style="color:var(--ink);font-weight:500;font-size:.88rem">Full Stack Developer</div>
+          <div class="ac-label">Django · REST APIs · SQLite</div>
+        </div>
+        <div class="about-card">
+          <div style="font-size:1.4rem;margin-bottom:.4rem">🎨</div>
+          <div class="ac-label" style="color:var(--ink);font-weight:500;font-size:.88rem">UI/UX Designer</div>
+          <div class="ac-label">Figma · Canva · Design Systems</div>
+        </div>
+        <div class="about-card">
+          <div style="font-size:1.4rem;margin-bottom:.4rem">📊</div>
+          <div class="ac-label" style="color:var(--ink);font-weight:500;font-size:.88rem">Data Scientist</div>
+          <div class="ac-label">Pandas · Power BI · NLP</div>
+        </div>
+      </div>
+
+      <div style="margin-top:1rem;background:var(--indigo-light);border-radius:12px;padding:1.25rem;border:1px solid #c7d2fe">
+        <div style="font-size:.75rem;font-weight:600;color:#3730a3;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.07em">Education</div>
+        <div style="font-size:.92rem;font-weight:500;color:var(--ink)">B.E. Computer Science & Design</div>
+        <div style="font-size:.82rem;color:var(--ink2)">ATME College of Engineering, Mysore — VTU · Graduated Jun 2026</div>
+        <div style="margin-top:.6rem;font-size:.92rem;font-weight:500;color:var(--ink)">Diploma in Computer Science</div>
+        <div style="font-size:.82rem;color:var(--ink2)">Government Polytechnic, Mirle · 2019–2022 · 72.4%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section reveal" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-label">Get in touch</div>
+      <h2 class="contact-headline">Let's build<br>something <em>meaningful</em></h2>
+      <p class="contact-note">Open to full-time roles in software engineering, AI development, and ML. If something in my work caught your eye, I'd love to chat.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem">
+        <div style="display:inline-flex;align-items:center;gap:.4rem;background:var(--indigo-light);border:1px solid var(--indigo-mid);color:#3730a3;border-radius:100px;padding:.35rem .9rem;font-size:.78rem;font-weight:500">📍 Mysore, Karnataka</div>
+        <div style="display:inline-flex;align-items:center;gap:.4rem;background:var(--green-light);border:1px solid #6ee7b7;color:#065f46;border-radius:100px;padding:.35rem .9rem;font-size:.78rem;font-weight:500">✅ Open to On-site · Hybrid · Remote</div>
+        <div style="display:inline-flex;align-items:center;gap:.4rem;background:var(--coral-light);border:1px solid var(--coral-mid);color:#b91c1c;border-radius:100px;padding:.35rem .9rem;font-size:.78rem;font-weight:500">🚀 Available immediately</div>
+      </div>
+      <a href="https://drive.google.com/file/d/your-resume-id/view" target="_blank" style="display:inline-flex;align-items:center;gap:.5rem;margin-top:1.4rem;background:var(--ink);color:#fff;padding:.75rem 1.6rem;border-radius:100px;font-size:.88rem;font-weight:500;text-decoration:none;transition:all .2s" onmouseover="this.style.background='#e85d42'" onmouseout="this.style.background='#1a1a2e'">↓ Download Resume</a>
+    </div>
+
+    <div class="contact-links">
+      <a href="mailto:keerthana22r@gmail.com" class="clink">
+        <div class="clink-icon ci-coral">✉️</div>
+        <div><div class="clink-label">Email</div><div class="clink-value">keerthana22r@gmail.com</div></div>
+        <span class="clink-arrow">↗</span>
+      </a>
+      <a href="tel:+917259976293" class="clink">
+        <div class="clink-icon ci-green">📞</div>
+        <div><div class="clink-label">Phone</div><div class="clink-value">+91 72599 76293</div></div>
+        <span class="clink-arrow">↗</span>
+      </a>
+      <a href="https://github.com/keerthana22r-oss" target="_blank" class="clink">
+        <div class="clink-icon ci-indigo">⌨️</div>
+        <div><div class="clink-label">GitHub</div><div class="clink-value">github.com/keerthana22r-oss</div></div>
+        <span class="clink-arrow">↗</span>
+      </a>
+      <a href="https://linkedin.com/in/keerthana-k-r-9907aa3a8" target="_blank" class="clink">
+        <div class="clink-icon ci-indigo">💼</div>
+        <div><div class="clink-label">LinkedIn</div><div class="clink-value">linkedin.com/in/keerthana-k-r</div></div>
+        <span class="clink-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Keerthana K R</div>
+  <div style="display:flex;gap:1.5rem;align-items:center">
+    <a href="https://github.com/keerthana22r-oss" target="_blank" style="color:rgba(255,255,255,.5);text-decoration:none;font-size:.8rem;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.5)'">GitHub ↗</a>
+    <a href="https://linkedin.com/in/keerthana-k-r-9907aa3a8" target="_blank" style="color:rgba(255,255,255,.5);text-decoration:none;font-size:.8rem;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.5)'">LinkedIn ↗</a>
+    <a href="https://drive.google.com/file/d/your-resume-id/view" target="_blank" style="color:rgba(255,255,255,.5);text-decoration:none;font-size:.8rem;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.5)'">Resume ↓</a>
+  </div>
+  <div>Built with curiosity & Claude API ✦ 2026</div>
+</footer>
+
+<style>
+@keyframes barLoad{from{width:0}to{}}
+</style>
+
+<script>
+// Typewriter
+const roles = ["AI Application Developer","Python Full Stack Engineer","ML & Deep Learning Builder","Django Backend Developer","LLM Integration Specialist"];
+let ri=0,ci=0,del=false;
+const el=document.getElementById('tw-text');
+function tw(){
+  const cur=roles[ri];
+  if(!del){el.textContent=cur.slice(0,++ci);if(ci===cur.length){del=true;setTimeout(tw,1800);return}}
+  else{el.textContent=cur.slice(0,--ci);if(ci===0){del=false;ri=(ri+1)%roles.length}}
+  setTimeout(tw,del?40:75);
+}
+tw();
+
+// Scroll reveal with stagger for exp cards
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+    }
+  });
+},{threshold:.08});
+
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Stagger exp-cards children
+const expObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const cards=e.target.querySelectorAll('.exp-card');
+      cards.forEach((c,i)=>{
+        setTimeout(()=>{
+          c.style.opacity='1';
+          c.style.transform='translateX(0)';
+          c.classList.add('visible');
+        },i*180);
+      });
+      expObs.unobserve(e.target);
+    }
+  });
+},{threshold:.05});
+
+const expContainer=document.querySelector('.exp-cards');
+if(expContainer){
+  expContainer.querySelectorAll('.exp-card').forEach(c=>{
+    c.style.opacity='0';
+    c.style.transform='translateX(-20px)';
+    c.style.transition='opacity .5s ease, transform .5s ease';
+  });
+  expObs.observe(expContainer);
+}
+</script>
+</body>
+</html>
