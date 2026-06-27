@@ -6,7 +6,7 @@ This portfolio showcases my projects, technical skills, internship experience, a
 
 ## 🚀 Live Website
 
-*[(GitHub Pages link will be added after deployment.)](https://keerthana22r-oss.github.io/keerthana-portfolio/)*
+*[(click me.)](https://keerthana22r-oss.github.io/keerthana-portfolio/)*
 
 ## 👩‍💻 About Me
 
