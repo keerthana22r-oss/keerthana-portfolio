@@ -100,13 +100,6 @@ Open **`http://localhost:8080`** in your browser.
 
 ---
 
-## 🚀 GitHub Pages Status
-
-The site is deployed and continuously delivered via **GitHub Pages**:  
-👉 **[https://keerthana22r-oss.github.io/keerthana-portfolio/](https://keerthana22r-oss.github.io/keerthana-portfolio/)**
-
----
-
 ## 👩‍💻 Author & Contact
 
 **Keerthana K R**  
