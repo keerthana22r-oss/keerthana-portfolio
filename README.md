@@ -1,4 +1,4 @@
-# 🌐 Keerthana K R — Interactive 3D Workflow & Systems Portfolio
+# 🌐 Keerthana K R — Interactive 3D Doors & Systems Engineering Portfolio
 
 [![Live 3D Portfolio](https://img.shields.io/badge/Live%20Site-keerthana--portfolio-38bdf8?style=for-the-badge&logo=githubpages&logoColor=white)](https://keerthana22r-oss.github.io/keerthana-portfolio/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/keerthana22r-oss/keerthana-portfolio)
@@ -9,24 +9,29 @@
 
 ## 📌 Executive Overview
 
-This repository hosts the official personal developer portfolio for **Keerthana K R**, showcasing engineering expertise across **Full-Stack Web Architectures**, **Autonomous LLM Agents**, and **Data Analytics Engines**.
+This repository hosts the official developer portfolio for **Keerthana K R**, showcasing production software engineering across **Full-Stack Web Architectures**, **Autonomous LLM Agents**, and **Data Analytics Platforms**.
 
-Engineered with high attention to interactive WebGL 3D graphics, fluid 3D card tilt physics, smooth scrolling, and an interactive **5-Stage Engineering & AI Workflow Pipeline**, this portfolio connects recruiters directly to live production cloud deployments and open-source GitHub codebases.
+Inspired by cutting-edge interactive portfolios, this site integrates:
+- **🚪 "Magic Happens Behind The Doors"**: 4 interactive 3D arched door portals that physically swing open on their hinges with depth perspective, unveiling production codebases and live cloud endpoints.
+- **💡 Tactile Hanging Pull-Cord Light Switch**: A physical hanging pull-cord that dynamically toggles between **Dark Obsidian Cyber Mode** and **Clean Minimalist Studio Light Mode** with synthesized click audio and physics bounce.
+- **📖 3D Spiral Flip-Card Notebook**: A realistic spiral-bound notebook cycling through developer specializations with 3D flip card animations.
+- **👩‍💻 Custom 3D Character Avatar**: Reimagined developer persona wearing modern techwear (charcoal-lavender hoodie with glowing cyan piping and over-ear headphones) modeled faithfully after Keerthana's likeness.
+- **⏳ "Let's Go Back In Time" Chronological Journey**: Interactive career evolution timeline from 2022 to graduation (VTU B.E. CS&D, CGPA 8.21, QSpiders Capstone, and Placemanta).
 
 ---
 
-## 🎯 Live Portfolio & Recruiter Access
+## 🎯 Live Portfolio Access
 
 > [!TIP]
 > **Experience the Live Website:** Navigate to **[keerthana22r-oss.github.io/keerthana-portfolio](https://keerthana22r-oss.github.io/keerthana-portfolio/)**.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
-│  KEERTHANA K R  ·  Full-Stack & Autonomous AI Systems Engineer                         │
+│  KEERTHANA K R  ·  Systems & Autonomous AI Engineer                                    │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
-│  "Crafting high-performance systems and autonomous AI agent workflows."               │
+│  "Magic Happens Behind The Doors — Step into 4 interactive 3D portals."                │
 │                                                                                        │
-│  [ Explore 3D Pipeline ]     [ View Production Apps ]     [ Connect on LinkedIn ]      │
+│  [ Pull Light Switch ]     [ Open 3D Portals ]     [ View Production Work ]            │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
 │  PRODUCTION & CLOUD DEPLOYMENTS                                                        │
 │  1. TaskFlow — React 18 + Vite + Django REST + PostgreSQL on Render                    │
@@ -40,41 +45,30 @@ Engineered with high attention to interactive WebGL 3D graphics, fluid 3D card t
 
 ---
 
-## ✨ Architectural & Design Highlights
+## 🚪 The 4 Interactive 3D Portals
 
-- **🪐 Interactive Three.js 3D WebGL Canvas**:
-  - Real-time particle constellation with custom circular textures and interactive mouse parallax tilt.
-  - Orbiting 3D geometric torus knot mesh with additive glow blending running at a buttery 60 FPS.
-- **🔄 Interactive 5-Phase Engineering & AI Workflow Pipeline**:
-  - **Phase 01: System & Schema Architecture** — Relational schema design, raw SQL optimization, and ACID transactions.
-  - **Phase 02: Autonomous AI & Tool-Calling Agents** — ReAct loop orchestrations with Gemini & Claude APIs.
-  - **Phase 03: Modern Full-Stack & UI Engineering** — React 18, Vite, optimistic UI state, and decoupled Django REST endpoints.
-  - **Phase 04: Data Science & Exploratory Analytics** — Statistical modeling, Pandas dataframes, and Streamlit dashboards.
-  - **Phase 05: Cloud Infrastructure & CI/CD** — Render Blueprint IaC (`render.yaml`), WhiteNoise static caching, and automated deploys.
-- **🎴 3D Perspective Tilt Card Physics**:
-  - Vanilla JavaScript gyroscope calculations calculating real-time dynamic perspective rotation on mouse movement.
-- **📱 100% Mobile & Ultra-Wide Responsive**:
-  - Fluid clamp-based typography and CSS grid layout adapting seamlessly across mobile phones, tablets, and desktop displays.
-- **⚡ Zero External Bundler Overhead**:
-  - Single-file zero-build-step deployment directly hosted on GitHub Pages for blazing-fast load times.
+| Portal | Domain & Specialty | Featured Live Systems |
+|---|---|---|
+| **Door 01 (Cyber Blue)** | **Full-Stack Web Platforms** | [TaskFlow Live on Render ↗](https://taskflow-nwym.onrender.com) · [Foodies Cart on GitHub Pages ↗](https://keerthana22r-oss.github.io/Foodies-food-cart_webpage/) |
+| **Door 02 (Electric Violet)** | **Autonomous AI Agents** | [Autonomous AI Coding Agent on GitHub ↗](https://github.com/keerthana22r-oss/ai-agent) (Gemini & Claude ReAct Loops) |
+| **Door 03 (Warm Gold)** | **FinTech & Capstone** | [Wealthora Live on Render ↗](https://wealthora-g58m.onrender.com) · [AI Interview Simulation Engine ↗](https://github.com/keerthana22r-oss/ai-interview-simulation--engine) |
+| **Door 04 (Emerald Green)** | **Data Science & Analytics** | [Amazon Bestsellers EDA on Streamlit ↗](https://amazon-bestselling-books.streamlit.app/) |
 
 ---
 
-## 🛠️ Tech Stack & Dependencies
+## 🛠️ Technical Stack & Architecture
 
-| Category | Tools & Technologies |
-|---|---|
-| **Core Languages** | Python 3.11, JavaScript (ES6+), SQL, HTML5, CSS3 |
-| **Backend Frameworks** | Django 4.2 LTS, Django REST Framework, Gunicorn WSGI |
-| **Frontend & 3D** | React 18, Vite, Three.js (WebGL), CSS Glassmorphism |
-| **AI & LLM Tooling** | Gemini API, Claude API, ReAct Agent Loops, Prompt Engineering |
-| **Databases** | PostgreSQL, SQLite, Raw SQL Tuning |
-| **Data & Analytics** | Pandas, NumPy, Matplotlib, Seaborn, Streamlit |
-| **Cloud & DevOps** | Render Cloud, WhiteNoise Static Engine, GitHub Pages, Git |
+- **Languages:** Python 3.11, JavaScript (ES6+), SQL, HTML5, CSS3
+- **Frameworks:** Django 4.2 LTS, Django REST Framework, React 18, Vite
+- **3D & Graphics:** Three.js (WebGL particle constellation & rotating torus knot mesh), CSS 3D Transforms (`rotateY`, `perspective`), Gyroscope Tilt Physics
+- **AI Tooling:** Gemini API, Claude API, ReAct Agent Loops, AST Manipulation, Prompt Engineering
+- **Databases:** PostgreSQL, SQLite, Raw SQL Optimization
+- **Data & Analytics:** Pandas, NumPy, Matplotlib, Seaborn, Streamlit Cloud
+- **Cloud & DevOps:** Render Cloud Blueprint IaC (`render.yaml`), WhiteNoise Static Pipeline, Gunicorn WSGI, GitHub Pages CI/CD
 
 ---
 
-## 📬 Contact & Professional Inquiries
+## 📬 Contact & Connect
 
 - **Email:** [keerthana22r@gmail.com](mailto:keerthana22r@gmail.com)
 - **LinkedIn:** [linkedin.com/in/keerthana-k-r-9907aa3a8](http://www.linkedin.com/in/keerthana-k-r-9907aa3a8)
