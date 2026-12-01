@@ -1,8 +1,7 @@
-# 🌐 Keerthana K R — Interactive 3D Doors & Systems Engineering Portfolio
+# 🌐 Keerthana K R — Interactive Architecture Portals & Systems Engineering Portfolio
 
-[![Live 3D Portfolio](https://img.shields.io/badge/Live%20Site-keerthana--portfolio-38bdf8?style=for-the-badge&logo=githubpages&logoColor=white)](https://keerthana22r-oss.github.io/keerthana-portfolio/)
+[![Live Portfolio](https://img.shields.io/badge/Live%20Site-keerthana--portfolio-38bdf8?style=for-the-badge&logo=githubpages&logoColor=white)](https://keerthana22r-oss.github.io/keerthana-portfolio/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/keerthana22r-oss/keerthana-portfolio)
-[![Three.js](https://img.shields.io/badge/Three.js-3D%20WebGL-black?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 ---
@@ -11,12 +10,12 @@
 
 This repository hosts the official developer portfolio for **Keerthana K R**, showcasing production software engineering across **Full-Stack Web Architectures**, **Autonomous LLM Agents**, and **Data Analytics Platforms**.
 
-Inspired by cutting-edge interactive portfolios, this site integrates:
-- **🚪 "Magic Happens Behind The Doors"**: 4 interactive 3D arched door portals that physically swing open on their hinges with depth perspective, unveiling production codebases and live cloud endpoints.
-- **💡 Tactile Hanging Pull-Cord Light Switch**: A physical hanging pull-cord that dynamically toggles between **Dark Obsidian Cyber Mode** and **Clean Minimalist Studio Light Mode** with synthesized click audio and physics bounce.
-- **📖 3D Spiral Flip-Card Notebook**: A realistic spiral-bound notebook cycling through developer specializations with 3D flip card animations.
-- **👩‍💻 Custom 3D Character Avatar**: Reimagined developer persona wearing modern techwear (charcoal-lavender hoodie with glowing cyan piping and over-ear headphones) modeled faithfully after Keerthana's likeness.
-- **⏳ "Let's Go Back In Time" Chronological Journey**: Interactive career evolution timeline from 2022 to graduation (VTU B.E. CS&D, CGPA 8.21, QSpiders Capstone, and Placemanta).
+Key interactive features include:
+- **🚪 Architecture Portals**: 4 interactive arched door portals revealing live system links, interactive Live UI previews, and end-to-end Architecture Workflow diagrams.
+- **🧸 Hanging Teddy Bear Pull-Cord Switch**: A physical hanging teddy bear gripping the cord overhead that toggles between **Dark Mode** and **Light Mode** with audio feedback and spring animation.
+- **⚡ Interactive Role Switcher**: Tactile engineering specialty switcher cycling through core domains.
+- **👩‍💻 Custom Developer Avatar**: Stylized developer persona wearing modern techwear.
+- **⏳ Career Journey & Milestones**: Chronological engineering timeline covering **Diploma in CS (2019–2022)**, **3-Year Lateral-Entry B.E. CS&D at ATME College of Engineering / VTU (2023–2026, CGPA 8.21)**, **Placemantra Data Science Internship (2025)**, and **QSpiders Full-Stack Internship & Capstone (2026)**.
 
 ---
 
