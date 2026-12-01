@@ -3,32 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keerthana K R | 3D Interactive Systems &amp; AI Portfolio</title>
-  <meta name="description" content="Portfolio of Keerthana K R — AI &amp; Full-Stack Systems Engineer. Explore interactive 3D doors, tactile flip-card roles, live cloud deployments, and autonomous LLM pipelines." />
+  <title>Keerthana K R | AI Engineer &amp; Full-Stack Systems Architect</title>
+  <meta name="description" content="Portfolio of Keerthana K R — AI Engineer &amp; Full-Stack Systems Architect. Specializing in high-performance Django architectures, React 18 interfaces, autonomous LLM agent loops, and Render Cloud microservices." />
   
-  <!-- Open Graph / Meta -->
+  <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Keerthana K R | 3D Systems &amp; AI Portfolio" />
-  <meta property="og:description" content="Step behind the 3D doors: explore live production apps, autonomous AI agents, and systems engineering." />
+  <meta property="og:title" content="Keerthana K R | AI Engineer &amp; Full-Stack Systems Architect" />
+  <meta property="og:description" content="Explore live production applications, autonomous AI agent pipelines, and systems engineering." />
   <meta property="og:url" content="https://keerthana22r-oss.github.io/keerthana-portfolio/" />
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  
-  <!-- Three.js for Interactive 3D WebGL Background -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
     /* ==========================================================================
-       THEME VARIABLES (DARK / LIGHT DUAL MODES)
+       DESIGN SYSTEM & THEME TOKENS
        ========================================================================== */
     :root {
       /* Dark Theme (Default) */
-      --bg-base: #06080d;
-      --bg-surface: rgba(13, 17, 28, 0.78);
-      --bg-surface-hover: rgba(20, 26, 42, 0.9);
+      --bg-base: #07090e;
+      --bg-surface: rgba(14, 18, 28, 0.78);
+      --bg-surface-hover: rgba(22, 28, 44, 0.9);
       --bg-card: rgba(15, 20, 32, 0.75);
       --bg-panel: #0a0e17;
       
@@ -50,8 +47,8 @@
       
       --cord-chain: #cbd5e1;
       --cord-handle: #f59e0b;
-      --door-bg: #0d121f;
-      --door-frame: rgba(255, 255, 255, 0.12);
+      --portal-door-surface: #0b0f19;
+      --portal-door-bg: #0d121f;
       
       --font-sans: 'Plus Jakarta Sans', sans-serif;
       --font-display: 'Space Grotesk', sans-serif;
@@ -60,9 +57,9 @@
 
     [data-theme="light"] {
       --bg-base: #f8fafc;
-      --bg-surface: rgba(255, 255, 255, 0.85);
+      --bg-surface: rgba(255, 255, 255, 0.88);
       --bg-surface-hover: #ffffff;
-      --bg-card: rgba(255, 255, 255, 0.9);
+      --bg-card: rgba(255, 255, 255, 0.92);
       --bg-panel: #f1f5f9;
       
       --text-primary: #0f172a;
@@ -70,18 +67,17 @@
       --text-muted: #64748b;
       
       --border-subtle: rgba(0, 0, 0, 0.08);
-      --border-strong: rgba(0, 0, 0, 0.16);
+      --border-strong: rgba(0, 0, 0, 0.15);
       
       --grad-glow: linear-gradient(135deg, #0284c7, #6366f1, #059669);
       --shadow-ambient: 0 15px 40px rgba(0, 0, 0, 0.08);
       
       --cord-chain: #475569;
       --cord-handle: #d97706;
-      --door-bg: #e2e8f0;
-      --door-frame: rgba(0, 0, 0, 0.12);
+      --portal-door-surface: #e2e8f0;
+      --portal-door-bg: #f8fafc;
     }
 
-    /* Reset & Base Setup */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -94,13 +90,13 @@
       color: var(--text-primary);
       font-family: var(--font-sans);
       overflow-x: hidden;
-      transition: background-color 0.4s ease, color 0.4s ease;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     body {
       min-height: 100vh;
       line-height: 1.6;
-      background: radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.08) 0%, transparent 60%);
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.06) 0%, transparent 60%);
       position: relative;
       overflow-x: hidden;
     }
@@ -119,20 +115,23 @@
       width: 0%;
       background: var(--grad-glow);
       z-index: 9999;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
       transition: width 0.1s ease-out;
     }
 
-    /* 3D WebGL Canvas Backdrop */
-    #three-canvas {
+    /* Subtle Interactive Mouse Spotlight Glow */
+    #spotlight-glow {
       position: fixed;
       top: 0;
       left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.06) 0%, transparent 70%);
       pointer-events: none;
-      opacity: 0.75;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease;
     }
 
     .container {
@@ -144,90 +143,98 @@
     }
 
     /* ==========================================================================
-       TACTILE HANGING PULL-CORD SWITCH (LIGHT / DARK THEME TOGGLE)
+       TACTILE HANGING TEDDY PULL-CORD SWITCH (LIGHT / DARK THEME TOGGLE)
        ========================================================================== */
     .pull-cord-wrapper {
       position: fixed;
       top: 0;
-      right: 3rem;
+      right: 2.25rem;
       z-index: 2000;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: top center;
       user-select: none;
     }
 
     .pull-cord-wrapper:hover {
-      transform: translateY(4px);
+      animation: teddySway 1.6s ease-in-out infinite;
+    }
+
+    .pull-cord-wrapper:active .cord-string,
+    .pull-cord-wrapper.pulled .cord-string {
+      height: 82px;
     }
 
     .pull-cord-wrapper:active {
-      transform: translateY(18px);
+      transform: translateY(8px);
+    }
+
+    @keyframes teddySway {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(3.5deg); }
+      70% { transform: rotate(-3deg); }
     }
 
     .cord-plate {
-      width: 22px;
+      width: 24px;
       height: 10px;
       background: #334155;
-      border-radius: 0 0 4px 4px;
+      border-radius: 0 0 5px 5px;
       border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
     }
 
     .cord-string {
-      width: 2px;
-      height: 75px;
+      width: 3px;
+      height: 62px;
       background: repeating-linear-gradient(
         180deg,
         var(--cord-chain) 0px,
-        var(--cord-chain) 3px,
-        transparent 3px,
-        transparent 6px
+        var(--cord-chain) 4px,
+        rgba(148, 163, 184, 0.35) 4px,
+        rgba(148, 163, 184, 0.35) 7px
       );
+      border-radius: 999px;
       margin: 0 auto;
-      position: relative;
+      transition: height 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .cord-handle {
-      width: 18px;
-      height: 28px;
-      background: radial-gradient(circle at 35% 35%, #fef08a, var(--cord-handle));
-      border-radius: 9px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 10px rgba(245, 158, 11, 0.4);
+      width: 64px;
+      height: 74px;
+      margin-top: -2px;
+      background: none;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
       position: relative;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .cord-handle-glow {
-      position: absolute;
-      inset: -4px;
-      border-radius: 12px;
-      background: rgba(245, 158, 11, 0.3);
-      filter: blur(4px);
-      opacity: 0.8;
-      pointer-events: none;
+    .pull-cord-wrapper:hover .cord-handle {
+      filter: drop-shadow(0 8px 18px rgba(245, 158, 11, 0.35));
     }
 
     .cord-tip-label {
-      position: absolute;
-      top: 100%;
-      margin-top: 6px;
+      margin-top: 2px;
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       text-transform: uppercase;
       letter-spacing: 0.06em;
       white-space: nowrap;
       background: var(--bg-card);
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
       border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(8px);
       pointer-events: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
     }
 
     /* ==========================================================================
@@ -243,7 +250,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 1.1rem 4rem;
-      background: rgba(6, 8, 13, 0.8);
+      background: rgba(7, 9, 14, 0.85);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-subtle);
@@ -251,13 +258,13 @@
     }
 
     [data-theme="light"] nav {
-      background: rgba(248, 250, 252, 0.85);
+      background: rgba(248, 250, 252, 0.88);
       border-bottom-color: rgba(0, 0, 0, 0.08);
     }
 
     nav.scrolled {
       padding: 0.8rem 4rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     }
 
     .nav-brand {
@@ -281,12 +288,7 @@
       font-weight: 700;
       font-size: 0.88rem;
       color: var(--accent-blue);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
-      transition: transform 0.3s ease;
-    }
-
-    .nav-brand:hover .brand-cube {
-      transform: rotate(15deg) scale(1.05);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
     }
 
     .brand-text {
@@ -314,7 +316,7 @@
       align-items: center;
       gap: 2.2rem;
       list-style: none;
-      margin-right: 4.5rem; /* Space for pull-cord */
+      margin-right: 6.2rem;
     }
 
     .nav-links a {
@@ -415,15 +417,15 @@
       background-clip: text;
     }
 
-    /* 3D SPIRAL FLIP-CARD NOTEBOOK (Direct Inspiration from Reel 1) */
-    .spiral-notebook-card {
+    /* Tactile Role Switcher Card */
+    .role-switcher-card {
       width: 100%;
       max-width: 520px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 1.4rem 1.8rem 1.4rem 2rem;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      padding: 1.35rem 1.8rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
       position: relative;
       margin-bottom: 2rem;
       backdrop-filter: blur(14px);
@@ -431,38 +433,19 @@
       transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
-    .spiral-notebook-card:hover {
+    .role-switcher-card:hover {
       transform: translateY(-2px);
       border-color: var(--accent-blue);
     }
 
-    /* Top Spiral Rings */
-    .spiral-rings {
-      position: absolute;
-      top: -10px;
-      left: 1.8rem;
-      right: 1.8rem;
-      display: flex;
-      justify-content: space-between;
-      pointer-events: none;
-    }
-
-    .spiral-ring {
-      width: 10px;
-      height: 20px;
-      background: linear-gradient(90deg, #94a3b8, #cbd5e1, #64748b);
-      border-radius: 6px;
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
-    }
-
-    .notebook-meta {
+    .role-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
     }
 
-    .notebook-tag {
+    .role-tag {
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--text-muted);
@@ -470,7 +453,7 @@
       letter-spacing: 0.08em;
     }
 
-    .notebook-hint {
+    .role-hint {
       font-family: var(--font-mono);
       font-size: 0.65rem;
       color: var(--accent-blue);
@@ -479,29 +462,21 @@
       gap: 0.35rem;
     }
 
-    .flip-role-container {
-      perspective: 800px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-    }
-
-    .flip-role-text {
+    .role-text-display {
       font-family: var(--font-display);
       font-size: clamp(1.3rem, 2.8vw, 1.85rem);
       font-weight: 800;
       color: var(--accent-blue);
       line-height: 1.1;
-      transform-origin: top center;
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+      transition: opacity 0.25s ease, transform 0.25s ease;
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
 
-    .flip-role-text.flipping {
-      transform: rotateX(90deg);
+    .role-text-display.switching {
       opacity: 0;
+      transform: translateY(6px);
     }
 
     .hero-bio {
@@ -567,7 +542,7 @@
       transform: translateY(-3px);
     }
 
-    /* 3D AVATAR CARD WITH KEERTHANA'S REAL LIKENESS */
+    /* AVATAR HERO CARD */
     .hero-character-card {
       position: relative;
       display: flex;
@@ -575,7 +550,7 @@
       align-items: center;
     }
 
-    .character-card-3d {
+    .character-card-box {
       width: 100%;
       max-width: 440px;
       aspect-ratio: 1/1;
@@ -585,13 +560,13 @@
       border: 1px solid var(--border-strong);
       backdrop-filter: blur(20px);
       box-shadow: var(--shadow-ambient);
-      transform-style: preserve-3d;
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
       position: relative;
     }
 
-    .character-card-3d:hover {
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(56, 189, 248, 0.3);
+    .character-card-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 35px rgba(56, 189, 248, 0.25);
     }
 
     .character-frame {
@@ -609,11 +584,11 @@
       object-fit: cover;
       object-position: center 20%;
       display: block;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .character-card-3d:hover .character-img {
-      transform: scale(1.05);
+    .character-card-box:hover .character-img {
+      transform: scale(1.04);
     }
 
     /* Floating Badges Around Avatar */
@@ -653,9 +628,9 @@
     }
 
     /* ==========================================================================
-       SECTION: "MAGIC HAPPENS BEHIND THE DOORS" (Direct Inspiration from Reel 1)
+       SECTION: ARCHITECTURE PORTALS (UPGRADED IN-PLACE EXPERIENCE)
        ========================================================================== */
-    .doors-section {
+    .portals-section {
       padding: 7rem 0 5rem;
       position: relative;
     }
@@ -700,96 +675,86 @@
       margin-bottom: 3.5rem;
     }
 
-    /* 3D Door Portal Grid */
+    /* 4 Door Portals Grid */
     .doors-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 2rem;
-      perspective: 1200px;
-      margin-bottom: 3.5rem;
+      gap: 1.8rem;
+      margin-bottom: 3rem;
     }
 
-    .door-portal-unit {
+    .door-unit-card {
       display: flex;
       flex-direction: column;
       align-items: center;
       cursor: pointer;
       position: relative;
+      border-radius: 120px 120px 18px 18px;
+      background: var(--portal-door-bg);
+      border: 2px solid var(--border-strong);
+      padding: 8px;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     }
 
-    /* The Arched Door Frame */
-    .door-frame-3d {
-      width: 100%;
-      height: 360px;
-      background: var(--door-bg);
-      border: 2px solid var(--portal-color, var(--accent-blue));
-      border-radius: 120px 120px 16px 16px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
-      transform-style: preserve-3d;
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    .door-unit-card:hover {
+      border-color: var(--portal-color);
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35), 0 0 25px var(--portal-glow);
     }
 
-    .door-portal-unit:hover .door-frame-3d,
-    .door-portal-unit.active .door-frame-3d {
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 35px var(--portal-glow);
+    .door-unit-card.active {
+      border-color: var(--portal-color);
+      background: var(--bg-surface);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4), 0 0 30px var(--portal-glow);
       transform: translateY(-6px);
     }
 
-    /* The Swinging Door Leaf */
-    .door-leaf {
-      position: absolute;
-      inset: 6px;
-      border-radius: 114px 114px 10px 10px;
-      background: linear-gradient(180deg, var(--portal-door-surface), #0b0f19);
-      border: 1px solid var(--border-strong);
-      transform-origin: left center;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-      z-index: 2;
+    .door-leaf-inner {
+      width: 100%;
+      height: 310px;
+      border-radius: 112px 112px 12px 12px;
+      background: linear-gradient(180deg, var(--portal-surface), var(--bg-panel));
+      border: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
       text-align: center;
-      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
+      position: relative;
+      transition: transform 0.4s ease, background 0.35s ease;
     }
 
-    .door-portal-unit:hover .door-leaf,
-    .door-portal-unit.active .door-leaf {
-      transform: rotateY(-80deg);
+    [data-theme="light"] .door-leaf-inner {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), var(--bg-panel));
     }
 
-    /* Metallic Door Handle */
-    .door-knob {
-      position: absolute;
-      right: 18px;
-      top: 55%;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fef08a, #d97706);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    [data-theme="light"] .door-status-pill {
+      background: rgba(15, 23, 42, 0.06);
     }
 
-    .door-icon-emblem {
-      font-size: 2.5rem;
+    .door-unit-card.active .door-leaf-inner {
+      border-color: var(--portal-color);
+    }
+
+    .door-emblem {
+      font-size: 2.4rem;
       margin-bottom: 1rem;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
     }
 
-    .door-title-plate {
+    .door-heading {
       font-family: var(--font-display);
       font-size: 1.15rem;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-primary);
       line-height: 1.25;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
-    .door-sub-tag {
+    .door-tag {
       font-family: var(--font-mono);
       font-size: 0.68rem;
       color: var(--portal-color);
@@ -798,43 +763,28 @@
       letter-spacing: 0.05em;
     }
 
-    /* The Room Behind the Door (Visible when open) */
-    .door-interior-glow {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 50%, var(--portal-glow), transparent 70%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      text-align: center;
-      z-index: 1;
-    }
-
-    .interior-portal-text {
+    .door-status-pill {
+      margin-top: 1.2rem;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.65rem;
       font-weight: 700;
-      color: #ffffff;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.4rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      transition: all 0.3s ease;
     }
 
-    .interior-action-btn {
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.35rem 0.8rem;
-      border-radius: 6px;
-      background: #ffffff;
+    .door-unit-card.active .door-status-pill {
+      background: var(--portal-color);
       color: #0f172a;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      border-color: var(--portal-color);
+      box-shadow: 0 0 12px var(--portal-color);
     }
 
-    /* Active Portal Showcase Window */
-    .portal-active-showcase {
+    /* Active Portal Chamber (Direct in-place viewing below the doors) */
+    .portal-chamber-box {
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       border-radius: 24px;
@@ -846,7 +796,7 @@
       overflow: hidden;
     }
 
-    .portal-active-showcase::before {
+    .portal-chamber-box::before {
       content: '';
       position: absolute;
       top: 0;
@@ -856,14 +806,53 @@
       background: var(--active-portal-color, var(--accent-blue));
     }
 
-    .showcase-content-grid {
+    /* Project Tabs inside active portal chamber */
+    .chamber-tabs-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2.2rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .chamber-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.2rem;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .chamber-tab-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--active-portal-color, var(--accent-blue));
+    }
+
+    .chamber-tab-btn.active {
+      background: var(--active-portal-color, var(--accent-blue));
+      color: #0f172a;
+      border-color: var(--active-portal-color, var(--accent-blue));
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+    }
+
+    .chamber-body-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 3rem;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2.5rem;
       align-items: center;
     }
 
-    .showcase-header-tag {
+    .chamber-tagline {
       font-family: var(--font-mono);
       font-size: 0.75rem;
       color: var(--active-portal-color, var(--accent-blue));
@@ -873,7 +862,7 @@
       margin-bottom: 0.5rem;
     }
 
-    .showcase-heading {
+    .chamber-title {
       font-family: var(--font-display);
       font-size: 2rem;
       font-weight: 800;
@@ -882,14 +871,14 @@
       line-height: 1.2;
     }
 
-    .showcase-p {
+    .chamber-desc {
       color: var(--text-secondary);
       font-size: 1.05rem;
       line-height: 1.75;
       margin-bottom: 1.8rem;
     }
 
-    .showcase-spec-list {
+    .chamber-specs-list {
       list-style: none;
       display: flex;
       flex-direction: column;
@@ -897,7 +886,7 @@
       margin-bottom: 2rem;
     }
 
-    .showcase-spec-list li {
+    .chamber-specs-list li {
       display: flex;
       align-items: center;
       gap: 0.75rem;
@@ -905,67 +894,568 @@
       color: var(--text-primary);
     }
 
-    .showcase-spec-list li::before {
+    .chamber-specs-list li::before {
       content: '✓';
       color: var(--accent-emerald);
       font-weight: 800;
       font-size: 1rem;
     }
 
-    .showcase-button-row {
+    .chamber-btn-row {
       display: flex;
       align-items: center;
       gap: 1rem;
       flex-wrap: wrap;
     }
 
-    .showcase-preview-box {
+    /* ==========================================================================
+       PROJECT VISUAL MOCKUP & WORKFLOW STYLES
+       ========================================================================== */
+    .project-visual-mockup {
       background: var(--bg-panel);
       border: 1px solid var(--border-strong);
       border-radius: 16px;
-      padding: 1.8rem;
-      font-family: var(--font-mono);
+      padding: 1.35rem;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
     }
 
-    .preview-header {
+    .mockup-browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .mockup-dots { display: flex; gap: 5px; }
+    .m-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .m-red { background: #ef4444; }
+    .m-yel { background: #f59e0b; }
+    .m-grn { background: #10b981; }
+
+    .mockup-url-bar {
+      flex: 1;
+      min-width: 140px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 0.28rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mockup-mode-switch {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mockup-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mockup-mode-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .mockup-mode-btn.active {
+      background: var(--active-portal-color, var(--accent-blue));
+      color: #0f172a;
+    }
+
+    .mockup-status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 6px var(--accent-emerald);
+      flex-shrink: 0;
+    }
+
+    .mockup-content {
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .workflow-pipeline-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .workflow-step-card {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.58rem 0.8rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .workflow-step-card:hover,
+    .workflow-step-card.active-node {
+      border-color: var(--active-portal-color, var(--accent-blue));
+      transform: translateX(3px);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.12);
+    }
+
+    .workflow-step-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .workflow-step-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .workflow-step-title {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .workflow-step-desc {
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      color: var(--text-muted);
+    }
+
+    .workflow-step-badge {
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      font-weight: 700;
+      padding: 0.16rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      white-space: nowrap;
+    }
+
+    .workflow-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: var(--active-portal-color, var(--accent-blue));
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    /* Kanban Board Mockup */
+    .kanban-mockup {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+
+    .kanban-col {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.6rem;
+    }
+
+    .kanban-col-header {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .kanban-card-mini {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.55rem;
+      margin-bottom: 0.4rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      cursor: default;
+    }
+
+    .kanban-card-mini:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+    }
+
+    .kanban-card-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .kanban-card-pill {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      padding: 0.12rem 0.4rem;
+      border-radius: 4px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .pill-urgent { background: rgba(244,63,94,0.15); color: #f43f5e; border: 1px solid rgba(244,63,94,0.3); }
+    .pill-medium { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
+    .pill-low { background: rgba(52,211,153,0.15); color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
+
+    /* FinTech Dashboard Mockup */
+    .fintech-mockup {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .fintech-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .fintech-stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.7rem;
+      text-align: center;
+    }
+
+    .fintech-stat-value {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .fintech-stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 0.15rem;
+    }
+
+    .fintech-chart-area {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.8rem;
+      min-height: 100px;
+    }
+
+    .fintech-chart-title {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Agent Workflow Mockup */
+    .agent-flow-mockup {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      align-items: center;
+    }
+
+    .flow-node {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      text-align: center;
+      width: 85%;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .flow-node:hover {
+      border-color: var(--accent-violet);
+      box-shadow: 0 0 12px rgba(129, 140, 248, 0.2);
+    }
+
+    .flow-node-label {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .flow-node-sub {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .flow-arrow {
+      width: 2px;
+      height: 18px;
+      background: linear-gradient(180deg, var(--accent-violet), var(--accent-blue));
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .flow-arrow::after {
+      content: '▼';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.55rem;
+      color: var(--accent-blue);
+    }
+
+    /* Radar / Interview Mockup */
+    .interview-mockup {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .interview-score-overall {
+      text-align: center;
+      padding: 0.8rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+
+    .interview-big-score {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f59e0b, #f43f5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .interview-metric-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      width: 100px;
+      text-align: right;
+    }
+
+    .metric-track {
+      flex: 1;
+      height: 8px;
+      background: var(--bg-surface);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .metric-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      width: 32px;
+    }
+
+    /* Streamlit Analytics Mockup */
+    .analytics-mockup {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .analytics-filter-bar {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .analytics-filter-chip {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: default;
+      transition: all 0.2s ease;
+    }
+
+    .analytics-filter-chip.active-filter {
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.1);
+    }
+
+    .analytics-chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 90px;
+      padding: 0.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+
+    .chart-bar-item {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      transition: height 0.4s ease;
+      min-width: 8px;
+    }
+
+    /* Food Cart Mockup */
+    .foodcart-mockup {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .foodcart-menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .food-item-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+      cursor: default;
+    }
+
+    .food-item-card:hover {
+      border-color: var(--accent-gold);
+      transform: scale(1.02);
+    }
+
+    .food-emoji { font-size: 1.5rem; }
+
+    .food-info { flex: 1; }
+
+    .food-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .food-price {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--accent-emerald);
+      font-weight: 600;
+    }
+
+    .food-add-btn {
+      width: 22px; height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .foodcart-summary {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.7rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 0.8rem;
-      margin-bottom: 1.2rem;
     }
 
-    .preview-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .p-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-    }
-    .p-red { background: #ef4444; }
-    .p-yellow { background: #f59e0b; }
-    .p-green { background: #10b981; }
-
-    .preview-code-body {
-      font-size: 0.82rem;
-      line-height: 1.65;
+    .cart-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
       color: var(--text-primary);
-      max-height: 260px;
-      overflow-y: auto;
     }
 
-    .syntax-kw { color: #f43f5e; font-weight: 600; }
-    .syntax-fn { color: #38bdf8; }
-    .syntax-str { color: #34d399; }
-    .syntax-comment { color: var(--text-muted); font-style: italic; }
+    .cart-count {
+      background: var(--accent-blue);
+      color: #0f172a;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      font-weight: 800;
+    }
+
+    .cart-total {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+    }
 
     /* ==========================================================================
-       SECTION: "LET'S GO BACK IN TIME" (Chronological Timeline from Reel 1 & 2)
+       SECTION: CAREER JOURNEY & EDUCATION
        ========================================================================== */
     .timeline-section {
       padding: 7rem 0 5rem;
@@ -990,7 +1480,7 @@
       background: linear-gradient(180deg, var(--accent-blue), var(--accent-violet), var(--accent-emerald));
     }
 
-    .timeline-card {
+    .timeline-item {
       display: grid;
       grid-template-columns: 72px 1fr;
       gap: 2rem;
@@ -998,7 +1488,7 @@
       position: relative;
     }
 
-    .timeline-node-circle {
+    .timeline-marker {
       width: 52px;
       height: 52px;
       border-radius: 16px;
@@ -1016,7 +1506,7 @@
       z-index: 2;
     }
 
-    .timeline-content-card {
+    .timeline-card-content {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
@@ -1026,12 +1516,12 @@
       transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
-    .timeline-content-card:hover {
+    .timeline-card-content:hover {
       transform: translateX(6px);
       border-color: var(--accent-blue);
     }
 
-    .timeline-time-badge {
+    .timeline-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
@@ -1046,7 +1536,7 @@
       margin-bottom: 0.8rem;
     }
 
-    .timeline-heading {
+    .timeline-role-title {
       font-family: var(--font-display);
       font-size: 1.45rem;
       font-weight: 800;
@@ -1054,27 +1544,27 @@
       margin-bottom: 0.4rem;
     }
 
-    .timeline-org {
+    .timeline-company {
       font-size: 0.95rem;
       font-weight: 600;
       color: var(--accent-violet);
       margin-bottom: 1rem;
     }
 
-    .timeline-desc {
+    .timeline-text {
       color: var(--text-secondary);
       font-size: 0.95rem;
       line-height: 1.7;
       margin-bottom: 1.25rem;
     }
 
-    .timeline-tags {
+    .timeline-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
     }
 
-    .timeline-tag {
+    .timeline-chip {
       font-family: var(--font-mono);
       font-size: 0.68rem;
       padding: 0.2rem 0.6rem;
@@ -1085,7 +1575,7 @@
     }
 
     /* ==========================================================================
-       SECTION: FLAGSHIP PRODUCTION PROJECTS (3D TILT CARDS)
+       SECTION: FLAGSHIP PRODUCTION PROJECTS
        ========================================================================== */
     .projects-section {
       padding: 7rem 0 5rem;
@@ -1098,7 +1588,7 @@
       gap: 2rem;
     }
 
-    .project-card-3d {
+    .project-showcase-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
@@ -1108,24 +1598,23 @@
       position: relative;
       overflow: hidden;
       backdrop-filter: blur(16px);
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease-out;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
     }
 
-    .project-card-3d:hover {
+    .project-showcase-card:hover {
       border-color: var(--accent-blue);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 0 30px rgba(56, 189, 248, 0.2);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 0 25px rgba(56, 189, 248, 0.15);
+      transform: translateY(-4px);
     }
 
-    .card-top-row {
+    .project-meta-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 1.25rem;
     }
 
-    .live-badge {
+    .live-status-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
@@ -1138,25 +1627,25 @@
       letter-spacing: 0.05em;
     }
 
-    .badge-green {
+    .pill-green {
       background: rgba(52, 211, 153, 0.12);
       border: 1px solid rgba(52, 211, 153, 0.3);
       color: var(--accent-emerald);
     }
 
-    .badge-blue {
+    .pill-blue {
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.3);
       color: var(--accent-blue);
     }
 
-    .badge-amber {
+    .pill-amber {
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.3);
       color: var(--accent-gold);
     }
 
-    .card-title {
+    .project-heading {
       font-family: var(--font-display);
       font-size: 1.45rem;
       font-weight: 800;
@@ -1165,7 +1654,7 @@
       line-height: 1.2;
     }
 
-    .card-desc {
+    .project-summary {
       color: var(--text-secondary);
       font-size: 0.92rem;
       line-height: 1.65;
@@ -1173,7 +1662,7 @@
       flex-grow: 1;
     }
 
-    .card-features {
+    .project-highlights-list {
       list-style: none;
       display: flex;
       flex-direction: column;
@@ -1185,7 +1674,7 @@
       border-radius: 10px;
     }
 
-    .card-features li {
+    .project-highlights-list li {
       font-size: 0.8rem;
       color: var(--text-primary);
       display: flex;
@@ -1193,20 +1682,20 @@
       gap: 0.5rem;
     }
 
-    .card-features li::before {
+    .project-highlights-list li::before {
       content: '▹';
       color: var(--accent-blue);
       font-weight: bold;
     }
 
-    .card-tech-chips {
+    .project-stack-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
       margin-bottom: 1.75rem;
     }
 
-    .tech-chip {
+    .stack-tag {
       font-family: var(--font-mono);
       font-size: 0.68rem;
       padding: 0.2rem 0.55rem;
@@ -1216,14 +1705,14 @@
       color: var(--text-secondary);
     }
 
-    .card-action-btns {
+    .project-btn-group {
       display: flex;
       align-items: center;
       gap: 0.85rem;
       margin-top: auto;
     }
 
-    .btn-card-primary {
+    .btn-project-live {
       flex: 1;
       display: inline-flex;
       align-items: center;
@@ -1240,12 +1729,12 @@
       transition: all 0.25s ease;
     }
 
-    .btn-card-primary:hover {
+    .btn-project-live:hover {
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
     }
 
-    .btn-card-ghost {
+    .btn-project-gh {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1261,7 +1750,7 @@
       transition: all 0.25s ease;
     }
 
-    .btn-card-ghost:hover {
+    .btn-project-gh:hover {
       background: var(--bg-surface-hover);
       border-color: var(--accent-blue);
       color: var(--accent-blue);
@@ -1269,14 +1758,14 @@
     }
 
     /* ==========================================================================
-       SECTION: SKILLS MATRIX & CREDENTIALS
+       SECTION: SKILLS MATRIX
        ========================================================================== */
     .skills-section {
       padding: 6rem 0;
       position: relative;
     }
 
-    .skills-filter-nav {
+    .skills-nav-tabs {
       display: flex;
       justify-content: center;
       gap: 0.75rem;
@@ -1284,7 +1773,7 @@
       margin-bottom: 3.5rem;
     }
 
-    .filter-pill {
+    .skills-tab-pill {
       padding: 0.55rem 1.4rem;
       border-radius: 9999px;
       background: var(--bg-surface);
@@ -1296,25 +1785,25 @@
       transition: all 0.25s ease;
     }
 
-    .filter-pill:hover {
+    .skills-tab-pill:hover {
       color: var(--text-primary);
       border-color: var(--accent-blue);
     }
 
-    .filter-pill.active {
+    .skills-tab-pill.active {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.25));
       border-color: var(--accent-blue);
       color: var(--accent-blue);
       box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
     }
 
-    .skills-grid {
+    .skills-cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.5rem;
     }
 
-    .skill-box-card {
+    .skill-metric-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
@@ -1326,25 +1815,25 @@
       transition: all 0.3s ease;
     }
 
-    .skill-box-card:hover {
+    .skill-metric-card:hover {
       border-color: var(--accent-blue);
       transform: translateY(-3px);
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
     }
 
-    .skill-top {
+    .skill-card-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .skill-name-icon {
+    .skill-icon-title {
       display: flex;
       align-items: center;
       gap: 0.75rem;
     }
 
-    .skill-icon-wrap {
+    .skill-icon-container {
       width: 40px;
       height: 40px;
       border-radius: 10px;
@@ -1356,14 +1845,14 @@
       font-size: 1.25rem;
     }
 
-    .skill-h4 {
+    .skill-title-text {
       font-family: var(--font-display);
       font-size: 1.05rem;
       font-weight: 700;
       color: var(--text-primary);
     }
 
-    .skill-level-tag {
+    .skill-badge-tag {
       font-family: var(--font-mono);
       font-size: 0.65rem;
       color: var(--accent-blue);
@@ -1373,7 +1862,7 @@
       border-radius: 4px;
     }
 
-    .skill-summary {
+    .skill-summary-p {
       font-size: 0.85rem;
       color: var(--text-secondary);
       line-height: 1.55;
@@ -1557,7 +2046,7 @@
         padding: 1rem 2rem;
       }
       .nav-links {
-        margin-right: 3rem;
+        margin-right: 5.5rem;
       }
       .hero-grid {
         grid-template-columns: 1fr;
@@ -1574,7 +2063,7 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 1.5rem;
       }
-      .showcase-content-grid {
+      .chamber-body-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
       }
@@ -1588,7 +2077,7 @@
         display: none;
       }
       .pull-cord-wrapper {
-        right: 1.5rem;
+        right: 0.75rem;
       }
       .container {
         padding: 0 1.25rem;
@@ -1598,24 +2087,24 @@
       }
       .doors-grid {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
+        gap: 1.2rem;
       }
-      .door-frame-3d {
-        height: 280px;
+      .door-leaf-inner {
+        height: 240px;
       }
-      .portal-active-showcase {
+      .portal-chamber-box {
         padding: 1.75rem;
       }
-      .timeline-card {
+      .timeline-item {
         grid-template-columns: 48px 1fr;
         gap: 1rem;
       }
-      .timeline-node-circle {
+      .timeline-marker {
         width: 42px;
         height: 42px;
         font-size: 0.75rem;
       }
-      .timeline-content-card {
+      .timeline-card-content {
         padding: 1.5rem;
       }
       .projects-grid {
@@ -1628,6 +2117,9 @@
         flex-direction: column;
         text-align: center;
       }
+      .avatar-float-pill {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -1636,35 +2128,117 @@
   <!-- Top Scroll Progress Bar -->
   <div id="progress-bar"></div>
 
-  <!-- Interactive 3D WebGL Canvas Backdrop -->
-  <div id="three-canvas"></div>
+  <!-- Interactive Subtle Spotlight Glow -->
+  <div id="spotlight-glow"></div>
 
-  <!-- TACTILE HANGING PULL-CORD THEME SWITCH (Reel 1 Inspiration) -->
-  <div class="pull-cord-wrapper" onclick="toggleTheme()" title="Pull cord to toggle Day / Night Mode">
+  <!-- TACTILE HANGING TEDDY PULL-CORD THEME SWITCH -->
+  <div class="pull-cord-wrapper" id="pull-cord-switch" onclick="toggleTheme()" title="Pull Teddy Bear cord to toggle Light / Dark Mode" role="button" tabindex="0" aria-label="Toggle Light and Dark Theme">
     <div class="cord-plate"></div>
     <div class="cord-string"></div>
     <div class="cord-handle">
-      <div class="cord-handle-glow"></div>
-      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+      <!-- Plush Teddy Bear holding the rope in one raised hand -->
+      <svg width="64" height="74" viewBox="0 0 76 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="teddyFur" cx="38%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#dfad7f"/>
+            <stop offset="65%" stop-color="#c28550"/>
+            <stop offset="100%" stop-color="#9c6234"/>
+          </radialGradient>
+          <radialGradient id="teddyPlushInner" cx="45%" cy="40%" r="65%">
+            <stop offset="0%" stop-color="#f9e6d5"/>
+            <stop offset="100%" stop-color="#e5bfa0"/>
+          </radialGradient>
+          <linearGradient id="teddyScarf" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#6366f1"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Rope tail continuing into gripping paw & tiny brass stopper -->
+        <line x1="38" y1="0" x2="38" y2="16" stroke="var(--cord-chain)" stroke-width="2.5" stroke-dasharray="3 2" stroke-linecap="round"/>
+        <circle cx="38" cy="16" r="2.2" fill="#f59e0b"/>
+
+        <!-- Left arm reaching up cleanly around the head to grip the rope -->
+        <path d="M36 52 C24 44, 22 22, 36 10" stroke="#9c6234" stroke-width="10.5" stroke-linecap="round" fill="none"/>
+        <path d="M36 52 C24 44, 22 22, 36 10" stroke="url(#teddyFur)" stroke-width="8.5" stroke-linecap="round" fill="none"/>
+
+        <!-- Ears -->
+        <circle cx="37.5" cy="24" r="5.8" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.2"/>
+        <circle cx="37.5" cy="24" r="3.1" fill="url(#teddyPlushInner)"/>
+        <circle cx="59.5" cy="24" r="5.8" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.2"/>
+        <circle cx="59.5" cy="24" r="3.1" fill="url(#teddyPlushInner)"/>
+
+        <!-- Dangling Feet (behind lower body) -->
+        <g transform="rotate(-10 40 76)">
+          <ellipse cx="40" cy="76" rx="6.2" ry="4.5" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.2"/>
+          <ellipse cx="40" cy="76.5" rx="3.8" ry="2.6" fill="url(#teddyPlushInner)"/>
+        </g>
+        <g transform="rotate(10 57 76)">
+          <ellipse cx="57" cy="76" rx="6.2" ry="4.5" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.2"/>
+          <ellipse cx="57" cy="76.5" rx="3.8" ry="2.6" fill="url(#teddyPlushInner)"/>
+        </g>
+
+        <!-- Waving Free Right Arm -->
+        <path d="M59 53 C68 50, 71 57, 65.5 62" stroke="#8c5429" stroke-width="9.5" stroke-linecap="round" fill="none"/>
+        <path d="M59 53 C68 50, 71 57, 65.5 62" stroke="url(#teddyFur)" stroke-width="7.8" stroke-linecap="round" fill="none"/>
+        <circle cx="65.5" cy="62" r="4.2" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.1"/>
+        <circle cx="65.5" cy="62.3" r="2.2" fill="url(#teddyPlushInner)"/>
+
+        <!-- Torso -->
+        <ellipse cx="48.5" cy="61" rx="13.2" ry="14.2" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.2"/>
+        <ellipse cx="48.5" cy="61.8" rx="8.4" ry="9.8" fill="url(#teddyPlushInner)"/>
+        <!-- Subtle belly stitch -->
+        <line x1="48.5" y1="54" x2="48.5" y2="69" stroke="#c28550" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.55"/>
+
+        <!-- Cute Tech Bowtie / Collar -->
+        <path d="M43 49 L48.5 51.5 L43 54 Z" fill="url(#teddyScarf)"/>
+        <path d="M54 49 L48.5 51.5 L54 54 Z" fill="url(#teddyScarf)"/>
+        <circle cx="48.5" cy="51.5" r="1.8" fill="#fef08a"/>
+
+        <!-- Head -->
+        <ellipse cx="48.5" cy="36.5" rx="14.2" ry="13.2" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.2"/>
+        <!-- Muzzle -->
+        <ellipse cx="48.5" cy="39.8" rx="6.6" ry="5.1" fill="url(#teddyPlushInner)"/>
+        <!-- Rosy Cheeks -->
+        <ellipse cx="38.8" cy="39" rx="2.6" ry="1.6" fill="#fb7185" opacity="0.45"/>
+        <ellipse cx="58.2" cy="39" rx="2.6" ry="1.6" fill="#fb7185" opacity="0.45"/>
+        <!-- Glossy Eyes -->
+        <circle cx="42.8" cy="34.2" r="2.3" fill="#23140b"/>
+        <circle cx="43.5" cy="33.4" r="0.85" fill="#ffffff"/>
+        <circle cx="54.2" cy="34.2" r="2.3" fill="#23140b"/>
+        <circle cx="54.9" cy="33.4" r="0.85" fill="#ffffff"/>
+        <!-- Nose & Smile -->
+        <ellipse cx="48.5" cy="37.8" rx="2.4" ry="1.65" fill="#4a2816"/>
+        <ellipse cx="47.8" cy="37.3" rx="0.7" ry="0.4" fill="#ffffff" opacity="0.6"/>
+        <path d="M48.5 39.4 L48.5 41.2 M45.8 41.2 Q47.2 42.8 48.5 41.2 Q49.8 42.8 51.2 41.2" stroke="#5c321a" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+
+        <!-- Gripping Left Paw OVER the rope at (38, 9) -->
+        <circle cx="38" cy="9" r="5" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.2"/>
+        <ellipse cx="38" cy="9.4" rx="2.7" ry="2.2" fill="url(#teddyPlushInner)"/>
+        <!-- Tiny paw fingers wrapping rope -->
+        <circle cx="35.6" cy="7.2" r="1.2" fill="#e5bfa0"/>
+        <circle cx="38" cy="6.6" r="1.2" fill="#e5bfa0"/>
+        <circle cx="40.4" cy="7.2" r="1.2" fill="#e5bfa0"/>
+      </svg>
     </div>
-    <span class="cord-tip-label" id="cord-label">LIGHT SWITCH</span>
+    <span class="cord-tip-label" id="cord-label">PULL · LIGHT MODE</span>
   </div>
 
   <!-- NAVIGATION BAR -->
   <nav id="navbar">
     <a href="#home" class="nav-brand">
-      <div class="brand-cube">&lt;K/&gt;</div>
+      <div class="brand-cube">&lt;KR/&gt;</div>
       <div class="brand-text">
         <span class="brand-name">Keerthana K R</span>
-        <span class="brand-role">Systems &amp; AI Engineer</span>
+        <span class="brand-role">Systems &amp; AI Architect</span>
       </div>
     </a>
     
     <ul class="nav-links">
-      <li><a href="#doors">3D Portals</a></li>
-      <li><a href="#timeline">My Story</a></li>
-      <li><a href="#projects">Live Work</a></li>
-      <li><a href="#skills">Skills Stack</a></li>
+      <li><a href="#portals">Architecture Portals</a></li>
+      <li><a href="#timeline">Career Journey</a></li>
+      <li><a href="#projects">Production Work</a></li>
+      <li><a href="#skills">Skills Matrix</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -1675,7 +2249,7 @@
       <div class="container">
         <div class="hero-grid">
           
-          <!-- Left: Hero Text & 3D Spiral Flip-Card Notebook -->
+          <!-- Left: Hero Text & Tactile Role Switcher -->
           <div class="hero-content">
             <div class="status-badge">
               <span class="status-dot"></span>
@@ -1686,61 +2260,48 @@
               Hi, I'm <span class="name-gradient">Keerthana K R</span>
             </h1>
 
-            <!-- 3D SPIRAL FLIP-CARD NOTEBOOK (Reel 1 Inspiration) -->
-            <div class="spiral-notebook-card" onclick="flipRoleManually()" title="Click to flip through roles">
-              <div class="spiral-rings">
-                <div class="spiral-ring"></div>
-                <div class="spiral-ring"></div>
-                <div class="spiral-ring"></div>
-                <div class="spiral-ring"></div>
-                <div class="spiral-ring"></div>
-                <div class="spiral-ring"></div>
-                <div class="spiral-ring"></div>
-                <div class="spiral-ring"></div>
-              </div>
-
-              <div class="notebook-meta">
-                <span class="notebook-tag">I specialize as a</span>
-                <span class="notebook-hint">
+            <!-- Interactive Role Switcher Card -->
+            <div class="role-switcher-card" onclick="flipRoleManually()" title="Click to cycle through specialties">
+              <div class="role-meta">
+                <span class="role-tag">Engineering Specialty</span>
+                <span class="role-hint">
                   <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                  Click to Flip
+                  Click to Switch
                 </span>
               </div>
 
-              <div class="flip-role-container">
-                <div class="flip-role-text" id="role-flip-display">
-                  Full-Stack Systems Engineer ⚡
-                </div>
+              <div class="role-text-display" id="role-display-box">
+                Full-Stack Systems Engineer ⚡
               </div>
             </div>
 
             <p class="hero-bio">
-              A <strong>Computer Science &amp; Design Engineer</strong> passionate about building 
-              <strong>high-availability web architectures</strong>, <strong>autonomous AI tool agents</strong>, 
-              and <strong>data analytics engines</strong>. Turning complex engineering problems into clean, deployed cloud software.
+              A <strong>Computer Science &amp; Design Engineer</strong> focused on 
+              <strong>high-availability web architectures</strong>, <strong>autonomous AI agent pipelines</strong>, 
+              and <strong>data analytics systems</strong>. Transforming complex requirements into clean, deployed cloud infrastructure.
             </p>
 
             <div class="hero-actions">
-              <a href="#doors" class="btn-glow">
-                Step Behind The Doors
+              <a href="#portals" class="btn-glow">
+                Step Into Portals
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </a>
               <a href="#projects" class="btn-outline">
-                Live Production Apps
+                View Production Work
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
               </a>
             </div>
           </div>
 
-          <!-- Right: 3D Character Card (Featuring Keerthana's Exact Likeness in Tech Attire) -->
+          <!-- Right: Hero Avatar Card (Featuring Keerthana's Exact Likeness in Modern Tech Attire) -->
           <div class="hero-character-card">
-            <div class="character-card-3d" id="character-card" data-tilt>
+            <div class="character-card-box">
               
               <!-- Floating Badge 1 -->
               <div class="avatar-float-pill pill-top-left">
                 <span style="font-size: 1.1rem;">🤖</span>
                 <div>
-                  <div style="font-size: 0.65rem; color: var(--accent-blue);">AGENTIC LOOPS</div>
+                  <div style="font-size: 0.65rem; color: var(--accent-blue);">AGENT LOOPS</div>
                   <div>Claude &amp; Gemini APIs</div>
                 </div>
               </div>
@@ -1755,10 +2316,10 @@
               </div>
 
               <div class="character-frame">
-                <!-- Custom 3D Character Image -->
+                <!-- Custom Avatar Image -->
                 <img 
                   src="assets/developer_3d.jpg" 
-                  alt="Keerthana K R — 3D Character Avatar" 
+                  alt="Keerthana K R — Software Engineer Avatar" 
                   class="character-img"
                   onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/keerthana22r-oss/keerthana-portfolio/main/assets/developer_3d.jpg';"
                 />
@@ -1770,190 +2331,166 @@
       </div>
     </section>
 
-    <!-- SECTION: "MAGIC HAPPENS BEHIND THE DOORS" (Direct Inspiration from Reel 1) -->
-    <section class="doors-section" id="doors">
+    <!-- SECTION: ARCHITECTURE PORTALS (UPGRADED IN-PLACE EXPERIENCE) -->
+    <section class="portals-section" id="portals">
       <div class="container">
         
         <div style="text-align: center; margin-bottom: 3.5rem;">
           <div class="section-eyebrow">
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            Interactive 3D Portals
+            Interactive Portals
           </div>
-          <h2 class="section-title">Magic Happens <span class="grad-text">Behind The Doors</span></h2>
+          <h2 class="section-title">Architecture <span class="grad-text">Portals</span></h2>
           <p class="section-desc" style="margin: 0 auto;">
-            Hover or click any 3D arched door to swing it open. Step inside to inspect live cloud services, codebases, and production architectures.
+            Click any portal below to immediately unlock its live systems, production links, and architecture specifications right here.
           </p>
         </div>
 
-        <!-- 4 3D Arched Doors Grid -->
+        <!-- 4 Arched Door Portals Grid -->
         <div class="doors-grid">
           
-          <!-- Door 1: Full-Stack Web -->
-          <div class="door-portal-unit active" onclick="activateDoorPortal(0)" id="door-unit-0"
-               style="--portal-color: #38bdf8; --portal-glow: rgba(56, 189, 248, 0.4); --portal-door-surface: #0a1324;">
-            <div class="door-frame-3d">
-              <div class="door-interior-glow">
-                <span class="interior-portal-text">PORTAL OPEN</span>
-                <span class="interior-action-btn">Inspect ↗</span>
-              </div>
-              <div class="door-leaf">
-                <div class="door-knob"></div>
-                <div class="door-icon-emblem">🌐</div>
-                <div class="door-title-plate">Full-Stack Platforms</div>
-                <div class="door-sub-tag">React 18 · Vite · Django REST</div>
-              </div>
+          <!-- Portal 1: Full-Stack Platforms -->
+          <div class="door-unit-card active" onclick="selectPortal(0)" id="door-card-0"
+               style="--portal-color: #38bdf8; --portal-glow: rgba(56, 189, 248, 0.4); --portal-surface: #0a1324;">
+            <div class="door-leaf-inner">
+              <div class="door-emblem">🌐</div>
+              <div class="door-heading">Full-Stack Platforms</div>
+              <div class="door-tag">React 18 · Vite · Django REST</div>
+              <span class="door-status-pill">OPEN &amp; ACTIVE</span>
             </div>
           </div>
 
-          <!-- Door 2: Autonomous AI Agents -->
-          <div class="door-portal-unit" onclick="activateDoorPortal(1)" id="door-unit-1"
-               style="--portal-color: #818cf8; --portal-glow: rgba(129, 140, 248, 0.4); --portal-door-surface: #11112b;">
-            <div class="door-frame-3d">
-              <div class="door-interior-glow">
-                <span class="interior-portal-text">PORTAL OPEN</span>
-                <span class="interior-action-btn">Inspect ↗</span>
-              </div>
-              <div class="door-leaf">
-                <div class="door-knob"></div>
-                <div class="door-icon-emblem">🤖</div>
-                <div class="door-title-plate">Autonomous AI Agents</div>
-                <div class="door-sub-tag">ReAct Loops · Tool Calling</div>
-              </div>
+          <!-- Portal 2: Autonomous AI Agents -->
+          <div class="door-unit-card" onclick="selectPortal(1)" id="door-card-1"
+               style="--portal-color: #818cf8; --portal-glow: rgba(129, 140, 248, 0.4); --portal-surface: #11112b;">
+            <div class="door-leaf-inner">
+              <div class="door-emblem">🤖</div>
+              <div class="door-heading">Autonomous AI Agents</div>
+              <div class="door-tag">ReAct Loops · Tool Calling</div>
+              <span class="door-status-pill">CLICK TO OPEN</span>
             </div>
           </div>
 
-          <!-- Door 3: FinTech & Capstone -->
-          <div class="door-portal-unit" onclick="activateDoorPortal(2)" id="door-unit-2"
-               style="--portal-color: #f59e0b; --portal-glow: rgba(245, 158, 11, 0.4); --portal-door-surface: #1f1807;">
-            <div class="door-frame-3d">
-              <div class="door-interior-glow">
-                <span class="interior-portal-text">PORTAL OPEN</span>
-                <span class="interior-action-btn">Inspect ↗</span>
-              </div>
-              <div class="door-leaf">
-                <div class="door-knob"></div>
-                <div class="door-icon-emblem">⭐</div>
-                <div class="door-title-plate">FinTech &amp; Capstone</div>
-                <div class="door-sub-tag">Wealthora &amp; AI Simulation</div>
-              </div>
+          <!-- Portal 3: FinTech & Capstone -->
+          <div class="door-unit-card" onclick="selectPortal(2)" id="door-card-2"
+               style="--portal-color: #f59e0b; --portal-glow: rgba(245, 158, 11, 0.4); --portal-surface: #1f1807;">
+            <div class="door-leaf-inner">
+              <div class="door-emblem">⭐</div>
+              <div class="door-heading">FinTech &amp; Capstone</div>
+              <div class="door-tag">Wealthora &amp; AI Simulation</div>
+              <span class="door-status-pill">CLICK TO OPEN</span>
             </div>
           </div>
 
-          <!-- Door 4: Data Science & Analytics -->
-          <div class="door-portal-unit" onclick="activateDoorPortal(3)" id="door-unit-3"
-               style="--portal-color: #34d399; --portal-glow: rgba(52, 211, 153, 0.4); --portal-door-surface: #0a1f18;">
-            <div class="door-frame-3d">
-              <div class="door-interior-glow">
-                <span class="interior-portal-text">PORTAL OPEN</span>
-                <span class="interior-action-btn">Inspect ↗</span>
-              </div>
-              <div class="door-leaf">
-                <div class="door-knob"></div>
-                <div class="door-icon-emblem">📊</div>
-                <div class="door-title-plate">Data Science &amp; EDA</div>
-                <div class="door-sub-tag">Pandas · Streamlit Cloud</div>
-              </div>
+          <!-- Portal 4: Data Science & Analytics -->
+          <div class="door-unit-card" onclick="selectPortal(3)" id="door-card-3"
+               style="--portal-color: #34d399; --portal-glow: rgba(52, 211, 153, 0.4); --portal-surface: #0a1f18;">
+            <div class="door-leaf-inner">
+              <div class="door-emblem">📊</div>
+              <div class="door-heading">Data Science &amp; EDA</div>
+              <div class="door-tag">Pandas · Streamlit Cloud</div>
+              <span class="door-status-pill">CLICK TO OPEN</span>
             </div>
           </div>
 
         </div>
 
-        <!-- Dynamic Active Portal Showcase Window -->
-        <div class="portal-active-showcase" id="portal-showcase-box">
+        <!-- In-Place Active Chamber (Directly below the doors with tabs) -->
+        <div class="portal-chamber-box" id="portal-chamber-display">
           <!-- Populated by JavaScript -->
         </div>
 
       </div>
     </section>
 
-    <!-- SECTION: "LET'S GO BACK IN TIME" (Chronological Timeline from Reel 1 & 2) -->
+    <!-- SECTION: CAREER JOURNEY & EDUCATION -->
     <section class="timeline-section" id="timeline">
       <div class="container">
         
         <div class="section-eyebrow">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          Chronological Evolution
+          Career Evolution
         </div>
-        <h2 class="section-title">Let's Go <span class="grad-text">Back In Time</span></h2>
+        <h2 class="section-title">My Journey &amp; <span class="grad-text">Milestones</span></h2>
         <p class="section-desc">
-          Tracing my journey from foundational Computer Science &amp; Design coursework to shipping production software and autonomous AI agents.
+          Tracing my path from core Computer Science &amp; Design foundations to production cloud systems and autonomous AI agent architectures.
         </p>
 
         <div class="timeline-wrapper">
           
           <!-- Milestone 1: 2022 -->
-          <div class="timeline-card">
-            <div class="timeline-node-circle">2022</div>
-            <div class="timeline-content-card">
-              <span class="timeline-time-badge">Foundations &amp; Academic Inception</span>
-              <h3 class="timeline-heading">B.E. in Computer Science &amp; Design</h3>
-              <div class="timeline-org">Visvesvaraya Technological University (VTU) · CGPA: 8.21 / 10.0</div>
-              <p class="timeline-desc">
+          <div class="timeline-item">
+            <div class="timeline-marker">2022</div>
+            <div class="timeline-card-content">
+              <span class="timeline-badge">Academic Foundations</span>
+              <h3 class="timeline-role-title">B.E. in Computer Science &amp; Design</h3>
+              <div class="timeline-company">Visvesvaraya Technological University (VTU) · CGPA: 8.21 / 10.0</div>
+              <p class="timeline-text">
                 Immersed in core algorithmic problem solving, relational database management systems (DBMS), Object-Oriented System Design, computer networking, and human-computer design principles.
               </p>
-              <div class="timeline-tags">
-                <span class="timeline-tag">Data Structures</span>
-                <span class="timeline-tag">SQL &amp; Relational Design</span>
-                <span class="timeline-tag">Algorithms</span>
-                <span class="timeline-tag">OOP System Design</span>
+              <div class="timeline-chips">
+                <span class="timeline-chip">Data Structures</span>
+                <span class="timeline-chip">SQL &amp; Relational Design</span>
+                <span class="timeline-chip">Algorithms</span>
+                <span class="timeline-chip">OOP System Design</span>
               </div>
             </div>
           </div>
 
           <!-- Milestone 2: 2024 -->
-          <div class="timeline-card">
-            <div class="timeline-node-circle">2024</div>
-            <div class="timeline-content-card">
-              <span class="timeline-time-badge">Hands-On Full-Stack Engineering</span>
-              <h3 class="timeline-heading">Full-Stack Development Intern</h3>
-              <div class="timeline-org">Placemanta</div>
-              <p class="timeline-desc">
+          <div class="timeline-item">
+            <div class="timeline-marker">2024</div>
+            <div class="timeline-card-content">
+              <span class="timeline-badge">Hands-On Full-Stack Engineering</span>
+              <h3 class="timeline-role-title">Full-Stack Development Intern</h3>
+              <div class="timeline-company">Placemanta</div>
+              <p class="timeline-text">
                 Engineered production web components, optimized database query performance, integrated responsive UI workflows, and collaborated directly within agile development sprints.
               </p>
-              <div class="timeline-tags">
-                <span class="timeline-tag">Web Development</span>
-                <span class="timeline-tag">Query Optimization</span>
-                <span class="timeline-tag">UI/UX Polish</span>
-                <span class="timeline-tag">Agile Sprints</span>
+              <div class="timeline-chips">
+                <span class="timeline-chip">Web Development</span>
+                <span class="timeline-chip">Query Optimization</span>
+                <span class="timeline-chip">UI/UX Polish</span>
+                <span class="timeline-chip">Agile Sprints</span>
               </div>
             </div>
           </div>
 
           <!-- Milestone 3: 2025-2026 -->
-          <div class="timeline-card">
-            <div class="timeline-node-circle">2025</div>
-            <div class="timeline-content-card">
-              <span class="timeline-time-badge">AI Systems &amp; Capstone Project</span>
-              <h3 class="timeline-heading">Software Developer Intern · Capstone Project</h3>
-              <div class="timeline-org">QSpiders</div>
-              <p class="timeline-desc">
+          <div class="timeline-item">
+            <div class="timeline-marker">2025</div>
+            <div class="timeline-card-content">
+              <span class="timeline-badge">AI Systems &amp; Capstone Project</span>
+              <h3 class="timeline-role-title">Software Developer Intern · Capstone Project</h3>
+              <div class="timeline-company">QSpiders</div>
+              <p class="timeline-text">
                 Spearheaded the development of the <strong>AI Interview Simulation Engine</strong> using Claude API, engineered automated candidate telemetry rubrics, and published the system. Concurrently designed and deployed <strong>Wealthora</strong> and <strong>TaskFlow</strong> to Render Cloud using automated Infrastructure as Code.
               </p>
-              <div class="timeline-tags">
-                <span class="timeline-tag">Claude LLM API</span>
-                <span class="timeline-tag">Django 4.2 LTS</span>
-                <span class="timeline-tag">Render Cloud IaC</span>
-                <span class="timeline-tag">PostgreSQL</span>
+              <div class="timeline-chips">
+                <span class="timeline-chip">Claude LLM API</span>
+                <span class="timeline-chip">Django 4.2 LTS</span>
+                <span class="timeline-chip">Render Cloud IaC</span>
+                <span class="timeline-chip">PostgreSQL</span>
               </div>
             </div>
           </div>
 
           <!-- Milestone 4: 2026 Present -->
-          <div class="timeline-card">
-            <div class="timeline-node-circle" style="border-color: var(--accent-emerald); color: var(--accent-emerald);">2026</div>
-            <div class="timeline-content-card" style="border-color: rgba(52, 211, 153, 0.3);">
-              <span class="timeline-time-badge" style="background: rgba(52, 211, 153, 0.12); color: var(--accent-emerald); border-color: rgba(52, 211, 153, 0.3);">
+          <div class="timeline-item">
+            <div class="timeline-marker" style="border-color: var(--accent-emerald); color: var(--accent-emerald);">2026</div>
+            <div class="timeline-card-content" style="border-color: rgba(52, 211, 153, 0.3);">
+              <span class="timeline-badge" style="background: rgba(52, 211, 153, 0.12); color: var(--accent-emerald); border-color: rgba(52, 211, 153, 0.3);">
                 Present · Graduation &amp; Career Impact
               </span>
-              <h3 class="timeline-heading">Graduated with 8.21 CGPA · 6+ Shipped Cloud Apps</h3>
-              <div class="timeline-org">Mysuru / Bengaluru, Karnataka, India</div>
-              <p class="timeline-desc">
+              <h3 class="timeline-role-title">Graduated with 8.21 CGPA · 6+ Shipped Cloud Apps</h3>
+              <div class="timeline-company">Mysuru / Bengaluru, Karnataka, India</div>
+              <p class="timeline-text">
                 Active in open-source software and ready to step into full-time roles as a <strong>Full-Stack Software Engineer</strong>, <strong>AI/ML Developer</strong>, or <strong>Backend Systems Builder</strong>.
               </p>
-              <div class="timeline-tags">
-                <span class="timeline-tag">Available Immediately</span>
-                <span class="timeline-tag">Full-Time Opportunities</span>
-                <span class="timeline-tag">High-Impact Engineering</span>
+              <div class="timeline-chips">
+                <span class="timeline-chip">Available Immediately</span>
+                <span class="timeline-chip">Full-Time Opportunities</span>
+                <span class="timeline-chip">High-Impact Engineering</span>
               </div>
             </div>
           </div>
@@ -1970,202 +2507,202 @@
         <div style="text-align: center; margin-bottom: 3.5rem;">
           <div class="section-eyebrow">
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            Live &amp; Deployed
+            Shipped &amp; Tested
           </div>
           <h2 class="section-title">Flagship <span class="grad-text">Production</span> Apps</h2>
           <p class="section-desc" style="margin: 0 auto;">
-            Explore live production cloud endpoints and open-source GitHub repositories.
+            Explore live production cloud endpoints, responsive web applications, and open-source GitHub codebases.
           </p>
         </div>
 
         <div class="projects-grid">
           
           <!-- Project 1: TaskFlow -->
-          <div class="project-card-3d" data-tilt>
-            <div class="card-top-row">
-              <span class="live-badge badge-green">🟢 Live on Render</span>
+          <div class="project-showcase-card">
+            <div class="project-meta-top">
+              <span class="live-status-pill pill-green">🟢 Live on Render</span>
               <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted);">Cloud App</span>
             </div>
-            <h3 class="card-title">TaskFlow Productivity Hub</h3>
-            <p class="card-desc">
+            <h3 class="project-heading">TaskFlow Productivity Hub</h3>
+            <p class="project-summary">
               High-performance Kanban board with optimistic client state updates, raw SQL optimizations, and decoupled dual-host microservices on Render.
             </p>
-            <ul class="card-features">
+            <ul class="project-highlights-list">
               <li>Optimistic UI state updates with zero latency</li>
               <li>Decoupled React Vite client + Django REST backend</li>
               <li>PostgreSQL database with atomic rollback protection</li>
             </ul>
-            <div class="card-tech-chips">
-              <span class="tech-chip">React 18</span>
-              <span class="tech-chip">Vite</span>
-              <span class="tech-chip">Django REST</span>
-              <span class="tech-chip">PostgreSQL</span>
-              <span class="tech-chip">Render Cloud</span>
+            <div class="project-stack-tags">
+              <span class="stack-tag">React 18</span>
+              <span class="stack-tag">Vite</span>
+              <span class="stack-tag">Django REST</span>
+              <span class="stack-tag">PostgreSQL</span>
+              <span class="stack-tag">Render Cloud</span>
             </div>
-            <div class="card-action-btns">
-              <a href="https://taskflow-nwym.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-card-primary">
+            <div class="project-btn-group">
+              <a href="https://taskflow-nwym.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-project-live">
                 Live App ↗
               </a>
-              <a href="https://github.com/keerthana22r-oss/taskflow" target="_blank" rel="noopener noreferrer" class="btn-card-ghost">
+              <a href="https://github.com/keerthana22r-oss/taskflow" target="_blank" rel="noopener noreferrer" class="btn-project-gh">
                 GitHub ↗
               </a>
             </div>
           </div>
 
           <!-- Project 2: Wealthora -->
-          <div class="project-card-3d" data-tilt>
-            <div class="card-top-row">
-              <span class="live-badge badge-green">🟢 Live on Render</span>
+          <div class="project-showcase-card">
+            <div class="project-meta-top">
+              <span class="live-status-pill pill-green">🟢 Live on Render</span>
               <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted);">FinTech Platform</span>
             </div>
-            <h3 class="card-title">Wealthora Financial Intelligence</h3>
-            <p class="card-desc">
+            <h3 class="project-heading">Wealthora Financial Intelligence</h3>
+            <p class="project-summary">
               Personal finance intelligence system featuring automated budget forecasting, WhiteNoise static compression, and Render Blueprint IaC deployment.
             </p>
-            <ul class="card-features">
+            <ul class="project-highlights-list">
               <li>Automated PostgreSQL provisioning via render.yaml</li>
               <li>WhiteNoise static compression for instant load times</li>
               <li>Interactive cashflow analytics with Chart.js</li>
             </ul>
-            <div class="card-tech-chips">
-              <span class="tech-chip">Django 4.2 LTS</span>
-              <span class="tech-chip">PostgreSQL</span>
-              <span class="tech-chip">WhiteNoise</span>
-              <span class="tech-chip">Chart.js</span>
-              <span class="tech-chip">Gunicorn</span>
+            <div class="project-stack-tags">
+              <span class="stack-tag">Django 4.2 LTS</span>
+              <span class="stack-tag">PostgreSQL</span>
+              <span class="stack-tag">WhiteNoise</span>
+              <span class="stack-tag">Chart.js</span>
+              <span class="stack-tag">Gunicorn</span>
             </div>
-            <div class="card-action-btns">
-              <a href="https://wealthora-g58m.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-card-primary">
+            <div class="project-btn-group">
+              <a href="https://wealthora-g58m.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-project-live">
                 Live App ↗
               </a>
-              <a href="https://github.com/keerthana22r-oss/wealthora" target="_blank" rel="noopener noreferrer" class="btn-card-ghost">
+              <a href="https://github.com/keerthana22r-oss/wealthora" target="_blank" rel="noopener noreferrer" class="btn-project-gh">
                 GitHub ↗
               </a>
             </div>
           </div>
 
           <!-- Project 3: Amazon Bestsellers EDA -->
-          <div class="project-card-3d" data-tilt>
-            <div class="card-top-row">
-              <span class="live-badge badge-blue">🟢 Live on Streamlit</span>
+          <div class="project-showcase-card">
+            <div class="project-meta-top">
+              <span class="live-status-pill pill-blue">🟢 Live on Streamlit</span>
               <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted);">Data Science</span>
             </div>
-            <h3 class="card-title">Amazon Bestsellers EDA Platform</h3>
-            <p class="card-desc">
+            <h3 class="project-heading">Amazon Bestsellers EDA Platform</h3>
+            <p class="project-summary">
               Statistical analytics dashboard investigating 10+ years of Amazon book market records. Analyzes price elasticity, rating shifts, and author trends.
             </p>
-            <ul class="card-features">
+            <ul class="project-highlights-list">
               <li>Dynamic filtering by genre, price, and rating brackets</li>
               <li>High-dimensional correlation heatmaps &amp; distributions</li>
               <li>Real-time pandas data aggregation</li>
             </ul>
-            <div class="card-tech-chips">
-              <span class="tech-chip">Python 3.11</span>
-              <span class="tech-chip">Streamlit</span>
-              <span class="tech-chip">Pandas</span>
-              <span class="tech-chip">Matplotlib</span>
-              <span class="tech-chip">Seaborn</span>
+            <div class="project-stack-tags">
+              <span class="stack-tag">Python 3.11</span>
+              <span class="stack-tag">Streamlit</span>
+              <span class="stack-tag">Pandas</span>
+              <span class="stack-tag">Matplotlib</span>
+              <span class="stack-tag">Seaborn</span>
             </div>
-            <div class="card-action-btns">
-              <a href="https://amazon-bestselling-books.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn-card-primary">
+            <div class="project-btn-group">
+              <a href="https://amazon-bestselling-books.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn-project-live">
                 Live App ↗
               </a>
-              <a href="https://github.com/keerthana22r-oss/amazon-bestselling-books" target="_blank" rel="noopener noreferrer" class="btn-card-ghost">
+              <a href="https://github.com/keerthana22r-oss/amazon-bestselling-books" target="_blank" rel="noopener noreferrer" class="btn-project-gh">
                 GitHub ↗
               </a>
             </div>
           </div>
 
           <!-- Project 4: Autonomous AI Agent -->
-          <div class="project-card-3d" data-tilt>
-            <div class="card-top-row">
-              <span class="live-badge badge-blue">⚙️ Agent Engine</span>
+          <div class="project-showcase-card">
+            <div class="project-meta-top">
+              <span class="live-status-pill pill-blue">⚙️ Agent Engine</span>
               <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted);">Generative AI</span>
             </div>
-            <h3 class="card-title">Autonomous AI Coding Agent</h3>
-            <p class="card-desc">
+            <h3 class="project-heading">Autonomous AI Coding Agent</h3>
+            <p class="project-summary">
               Multi-step code synthesis and refactoring tool using Gemini and Claude APIs. Implements ReAct reasoning loops, file editing, and test verification.
             </p>
-            <ul class="card-features">
+            <ul class="project-highlights-list">
               <li>Autonomous file inspection, patching &amp; git diffing</li>
               <li>Self-healing execution loop correcting syntax errors</li>
               <li>Bounded sandbox permissions preventing environment leaks</li>
             </ul>
-            <div class="card-tech-chips">
-              <span class="tech-chip">Python</span>
-              <span class="tech-chip">Gemini API</span>
-              <span class="tech-chip">ReAct Loop</span>
-              <span class="tech-chip">AST Parsing</span>
-              <span class="tech-chip">Tool Calling</span>
+            <div class="project-stack-tags">
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">Gemini API</span>
+              <span class="stack-tag">ReAct Loop</span>
+              <span class="stack-tag">AST Parsing</span>
+              <span class="stack-tag">Tool Calling</span>
             </div>
-            <div class="card-action-btns">
-              <a href="https://github.com/keerthana22r-oss/ai-agent" target="_blank" rel="noopener noreferrer" class="btn-card-primary">
+            <div class="project-btn-group">
+              <a href="https://github.com/keerthana22r-oss/ai-agent" target="_blank" rel="noopener noreferrer" class="btn-project-live">
                 Inspect Code ↗
               </a>
-              <a href="https://github.com/keerthana22r-oss/ai-agent" target="_blank" rel="noopener noreferrer" class="btn-card-ghost">
+              <a href="https://github.com/keerthana22r-oss/ai-agent" target="_blank" rel="noopener noreferrer" class="btn-project-gh">
                 GitHub ↗
               </a>
             </div>
           </div>
 
           <!-- Project 5: AI Interview Simulation Engine -->
-          <div class="project-card-3d" data-tilt>
-            <div class="card-top-row">
-              <span class="live-badge badge-amber">⭐ Capstone Project</span>
+          <div class="project-showcase-card">
+            <div class="project-meta-top">
+              <span class="live-status-pill pill-amber">⭐ Capstone Project</span>
               <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted);">AI Evaluation</span>
             </div>
-            <h3 class="card-title">AI Interview Simulation Engine</h3>
-            <p class="card-desc">
+            <h3 class="project-heading">AI Interview Simulation Engine</h3>
+            <p class="project-summary">
               Mock interview platform built at QSpiders conducting dynamic technical and behavioral question flows with real-time Claude evaluation rubrics.
             </p>
-            <ul class="card-features">
+            <ul class="project-highlights-list">
               <li>Claude API prompt orchestrator with multi-turn stages</li>
               <li>Multi-dimensional evaluation: technical depth, clarity, tone</li>
               <li>Comprehensive candidate feedback scoring breakdowns</li>
             </ul>
-            <div class="card-tech-chips">
-              <span class="tech-chip">Django</span>
-              <span class="tech-chip">Claude API</span>
-              <span class="tech-chip">Prompt Engineering</span>
-              <span class="tech-chip">SQLite</span>
-              <span class="tech-chip">Chart.js</span>
+            <div class="project-stack-tags">
+              <span class="stack-tag">Django</span>
+              <span class="stack-tag">Claude API</span>
+              <span class="stack-tag">Prompt Engineering</span>
+              <span class="stack-tag">SQLite</span>
+              <span class="stack-tag">Chart.js</span>
             </div>
-            <div class="card-action-btns">
-              <a href="https://github.com/keerthana22r-oss/ai-interview-simulation--engine" target="_blank" rel="noopener noreferrer" class="btn-card-primary">
+            <div class="project-btn-group">
+              <a href="https://github.com/keerthana22r-oss/ai-interview-simulation--engine" target="_blank" rel="noopener noreferrer" class="btn-project-live">
                 Inspect Code ↗
               </a>
-              <a href="https://github.com/keerthana22r-oss/ai-interview-simulation--engine" target="_blank" rel="noopener noreferrer" class="btn-card-ghost">
+              <a href="https://github.com/keerthana22r-oss/ai-interview-simulation--engine" target="_blank" rel="noopener noreferrer" class="btn-project-gh">
                 GitHub ↗
               </a>
             </div>
           </div>
 
           <!-- Project 6: Foodies Gourmet Food Cart -->
-          <div class="project-card-3d" data-tilt>
-            <div class="card-top-row">
-              <span class="live-badge badge-green">🟢 Live on GitHub Pages</span>
+          <div class="project-showcase-card">
+            <div class="project-meta-top">
+              <span class="live-status-pill pill-green">🟢 Live on GitHub Pages</span>
               <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted);">Web Experience</span>
             </div>
-            <h3 class="card-title">Foodies Gourmet Food Cart</h3>
-            <p class="card-desc">
+            <h3 class="project-heading">Foodies Gourmet Food Cart</h3>
+            <p class="project-summary">
               Vibrant online ordering storefront featuring real-time cart state management, glassmorphic UI cards, dynamic subtotal calculations, and mobile-first design.
             </p>
-            <ul class="card-features">
+            <ul class="project-highlights-list">
               <li>Reactive cart state with localStorage persistence</li>
               <li>Micro-animations and smooth scroll category filters</li>
               <li>Zero-dependency vanilla JavaScript architecture</li>
             </ul>
-            <div class="card-tech-chips">
-              <span class="tech-chip">HTML5</span>
-              <span class="tech-chip">CSS3 Glassmorphism</span>
-              <span class="tech-chip">JavaScript ES6+</span>
-              <span class="tech-chip">GitHub Pages</span>
+            <div class="project-stack-tags">
+              <span class="stack-tag">HTML5</span>
+              <span class="stack-tag">CSS3 Glassmorphism</span>
+              <span class="stack-tag">JavaScript ES6+</span>
+              <span class="stack-tag">GitHub Pages</span>
             </div>
-            <div class="card-action-btns">
-              <a href="https://keerthana22r-oss.github.io/Foodies-food-cart_webpage/" target="_blank" rel="noopener noreferrer" class="btn-card-primary">
+            <div class="project-btn-group">
+              <a href="https://keerthana22r-oss.github.io/Foodies-food-cart_webpage/" target="_blank" rel="noopener noreferrer" class="btn-project-live">
                 Live App ↗
               </a>
-              <a href="https://github.com/keerthana22r-oss/Foodies-food-cart_webpage" target="_blank" rel="noopener noreferrer" class="btn-card-ghost">
+              <a href="https://github.com/keerthana22r-oss/Foodies-food-cart_webpage" target="_blank" rel="noopener noreferrer" class="btn-project-gh">
                 GitHub ↗
               </a>
             </div>
@@ -2191,102 +2728,102 @@
           </p>
         </div>
 
-        <div class="skills-filter-nav">
-          <button class="filter-pill active" onclick="filterSkillsCategory('all', this)">All Technologies</button>
-          <button class="filter-pill" onclick="filterSkillsCategory('backend', this)">Backend &amp; APIs</button>
-          <button class="filter-pill" onclick="filterSkillsCategory('frontend', this)">Frontend &amp; 3D</button>
-          <button class="filter-pill" onclick="filterSkillsCategory('ai', this)">AI, LLMs &amp; Data</button>
-          <button class="filter-pill" onclick="filterSkillsCategory('devops', this)">Cloud &amp; DevOps</button>
+        <div class="skills-nav-tabs">
+          <button class="skills-tab-pill active" onclick="filterSkills('all', this)">All Technologies</button>
+          <button class="skills-tab-pill" onclick="filterSkills('backend', this)">Backend &amp; APIs</button>
+          <button class="skills-tab-pill" onclick="filterSkills('frontend', this)">Frontend &amp; UI</button>
+          <button class="skills-tab-pill" onclick="filterSkills('ai', this)">AI, LLMs &amp; Data</button>
+          <button class="skills-tab-pill" onclick="filterSkills('devops', this)">Cloud &amp; DevOps</button>
         </div>
 
-        <div class="skills-grid" id="skills-matrix">
+        <div class="skills-cards-grid" id="skills-grid-container">
           
-          <div class="skill-box-card" data-cat="backend ai">
-            <div class="skill-top">
-              <div class="skill-name-icon">
-                <div class="skill-icon-wrap">🐍</div>
-                <h4 class="skill-h4">Python 3.11</h4>
+          <div class="skill-metric-card" data-cat="backend ai">
+            <div class="skill-card-top-row">
+              <div class="skill-icon-title">
+                <div class="skill-icon-container">🐍</div>
+                <h4 class="skill-title-text">Python 3.11</h4>
               </div>
-              <span class="skill-level-tag">Core Mastery</span>
+              <span class="skill-badge-tag">Core Mastery</span>
             </div>
-            <p class="skill-summary">Asynchronous programming, AST parsing, Object-Oriented design patterns, and unit test suites.</p>
+            <p class="skill-summary-p">Asynchronous programming, AST parsing, Object-Oriented design patterns, and unit test suites.</p>
           </div>
 
-          <div class="skill-box-card" data-cat="backend">
-            <div class="skill-top">
-              <div class="skill-name-icon">
-                <div class="skill-icon-wrap">🦄</div>
-                <h4 class="skill-h4">Django 4.2 LTS &amp; DRF</h4>
+          <div class="skill-metric-card" data-cat="backend">
+            <div class="skill-card-top-row">
+              <div class="skill-icon-title">
+                <div class="skill-icon-container">🦄</div>
+                <h4 class="skill-title-text">Django 4.2 LTS &amp; DRF</h4>
               </div>
-              <span class="skill-level-tag">Production</span>
+              <span class="skill-badge-tag">Production</span>
             </div>
-            <p class="skill-summary">RESTful API architecture, JWT authentication, WhiteNoise static caching, and ORM query optimization.</p>
+            <p class="skill-summary-p">RESTful API architecture, JWT authentication, WhiteNoise static caching, and ORM query optimization.</p>
           </div>
 
-          <div class="skill-box-card" data-cat="frontend">
-            <div class="skill-top">
-              <div class="skill-name-icon">
-                <div class="skill-icon-wrap">⚛️</div>
-                <h4 class="skill-h4">React 18 &amp; Vite</h4>
+          <div class="skill-metric-card" data-cat="frontend">
+            <div class="skill-card-top-row">
+              <div class="skill-icon-title">
+                <div class="skill-icon-container">⚛️</div>
+                <h4 class="skill-title-text">React 18 &amp; Vite</h4>
               </div>
-              <span class="skill-level-tag">Production</span>
+              <span class="skill-badge-tag">Production</span>
             </div>
-            <p class="skill-summary">Component-driven architecture, custom hooks, optimistic UI state triage, and lightning-fast Vite bundling.</p>
+            <p class="skill-summary-p">Component-driven architecture, custom hooks, optimistic UI state triage, and lightning-fast Vite bundling.</p>
           </div>
 
-          <div class="skill-box-card" data-cat="ai">
-            <div class="skill-top">
-              <div class="skill-name-icon">
-                <div class="skill-icon-wrap">🤖</div>
-                <h4 class="skill-h4">Agentic AI &amp; LLMs</h4>
+          <div class="skill-metric-card" data-cat="ai">
+            <div class="skill-card-top-row">
+              <div class="skill-icon-title">
+                <div class="skill-icon-container">🤖</div>
+                <h4 class="skill-title-text">Agentic AI &amp; LLMs</h4>
               </div>
-              <span class="skill-level-tag">Specialization</span>
+              <span class="skill-badge-tag">Specialization</span>
             </div>
-            <p class="skill-summary">ReAct agent architectures, structured tool-calling with Gemini &amp; Claude APIs, and dynamic rubric scoring engines.</p>
+            <p class="skill-summary-p">ReAct agent architectures, structured tool-calling with Gemini &amp; Claude APIs, and dynamic rubric scoring engines.</p>
           </div>
 
-          <div class="skill-box-card" data-cat="backend devops">
-            <div class="skill-top">
-              <div class="skill-name-icon">
-                <div class="skill-icon-wrap">🗄️</div>
-                <h4 class="skill-h4">PostgreSQL &amp; Raw SQL</h4>
+          <div class="skill-metric-card" data-cat="backend devops">
+            <div class="skill-card-top-row">
+              <div class="skill-icon-title">
+                <div class="skill-icon-container">🗄️</div>
+                <h4 class="skill-title-text">PostgreSQL &amp; Raw SQL</h4>
               </div>
-              <span class="skill-level-tag">Core Mastery</span>
+              <span class="skill-badge-tag">Core Mastery</span>
             </div>
-            <p class="skill-summary">Normalized relational modeling, index tuning, constraint validation, and ACID transactional guarantees.</p>
+            <p class="skill-summary-p">Normalized relational modeling, index tuning, constraint validation, and ACID transactional guarantees.</p>
           </div>
 
-          <div class="skill-box-card" data-cat="frontend">
-            <div class="skill-top">
-              <div class="skill-name-icon">
-                <div class="skill-icon-wrap">🌐</div>
-                <h4 class="skill-h4">Three.js &amp; 3D WebGL</h4>
+          <div class="skill-metric-card" data-cat="frontend">
+            <div class="skill-card-top-row">
+              <div class="skill-icon-title">
+                <div class="skill-icon-container">🎨</div>
+                <h4 class="skill-title-text">Modern UI &amp; Glassmorphism</h4>
               </div>
-              <span class="skill-level-tag">Interactive</span>
+              <span class="skill-badge-tag">Interactive</span>
             </div>
-            <p class="skill-summary">Scene graph orchestration, particle constellation shaders, mouse parallax tilt, and 60 FPS performance.</p>
+            <p class="skill-summary-p">Responsive CSS Grid, flex layouts, dynamic backdrop blur, subtle micro-interactions, and 60 FPS performance.</p>
           </div>
 
-          <div class="skill-box-card" data-cat="ai">
-            <div class="skill-top">
-              <div class="skill-name-icon">
-                <div class="skill-icon-wrap">📊</div>
-                <h4 class="skill-h4">Pandas &amp; Streamlit</h4>
+          <div class="skill-metric-card" data-cat="ai">
+            <div class="skill-card-top-row">
+              <div class="skill-icon-title">
+                <div class="skill-icon-container">📊</div>
+                <h4 class="skill-title-text">Pandas &amp; Streamlit</h4>
               </div>
-              <span class="skill-level-tag">Analytics</span>
+              <span class="skill-badge-tag">Analytics</span>
             </div>
-            <p class="skill-summary">Exploratory Data Analysis, statistical distribution modeling, correlation heatmaps, and cloud deployment.</p>
+            <p class="skill-summary-p">Exploratory Data Analysis, statistical distribution modeling, correlation heatmaps, and cloud deployment.</p>
           </div>
 
-          <div class="skill-box-card" data-cat="devops">
-            <div class="skill-top">
-              <div class="skill-name-icon">
-                <div class="skill-icon-wrap">☁️</div>
-                <h4 class="skill-h4">Render Cloud &amp; IaC</h4>
+          <div class="skill-metric-card" data-cat="devops">
+            <div class="skill-card-top-row">
+              <div class="skill-icon-title">
+                <div class="skill-icon-container">☁️</div>
+                <h4 class="skill-title-text">Render Cloud &amp; IaC</h4>
               </div>
-              <span class="skill-level-tag">DevOps</span>
+              <span class="skill-badge-tag">DevOps</span>
             </div>
-            <p class="skill-summary">Infrastructure as Code blueprints (render.yaml), WhiteNoise static compression, and Git-driven CI/CD.</p>
+            <p class="skill-summary-p">Infrastructure as Code blueprints (render.yaml), WhiteNoise static compression, and Git-driven CI/CD.</p>
           </div>
 
         </div>
@@ -2316,7 +2853,7 @@
               Send Me An Email
             </a>
             
-            <button class="btn-copy-mail" onclick="copyEmailToClipboard()">
+            <button class="btn-copy-mail" onclick="copyEmail()">
               <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
               <span>Copy Email Address</span>
             </button>
@@ -2353,7 +2890,7 @@
         <div>
           <strong style="font-family: var(--font-display); font-size: 1.05rem;">Keerthana K R</strong>
           <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">
-            © 2026 · Designed with Interactive 3D Doors &amp; WebGL Physics
+            © 2026 · AI Engineer &amp; Full-Stack Systems Architect
           </div>
         </div>
         <div>
@@ -2366,11 +2903,11 @@
   </footer>
 
   <!-- ==========================================================================
-       SCRIPTS: THREE.JS 3D CANVAS, DOOR PORTAL SYSTEM, SPIRAL FLIP & TILT
-       ========================================================================== */ -->
+       SCRIPTS: PORTAL CHAMBER CONTROLLER, ROLE SWITCHER, SPOTLIGHT & THEME
+       ========================================================================== -->
   <script>
     /* --------------------------------------------------------------------------
-       1. SCROLL PROGRESS
+       1. SCROLL PROGRESS & SPOTLIGHT GLOW
        -------------------------------------------------------------------------- */
     window.addEventListener('scroll', () => {
       const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
@@ -2386,17 +2923,38 @@
       }
     });
 
+    const spotlight = document.getElementById('spotlight-glow');
+    document.addEventListener('mousemove', (e) => {
+      if (spotlight) {
+        spotlight.style.left = e.clientX + 'px';
+        spotlight.style.top = e.clientY + 'px';
+      }
+    });
+
     /* --------------------------------------------------------------------------
-       2. TACTILE HANGING PULL-CORD THEME TOGGLE (Reel 1 Inspiration)
+       2. TACTILE TEDDY PULL-CORD THEME TOGGLE
        -------------------------------------------------------------------------- */
+    function updateCordLabel(theme) {
+      const label = document.getElementById('cord-label');
+      if (label) {
+        label.textContent = theme === 'dark' ? 'PULL · LIGHT MODE' : 'PULL · DARK MODE';
+      }
+    }
+
     function toggleTheme() {
       const html = document.documentElement;
-      const current = html.getAttribute('data-theme');
+      const current = html.getAttribute('data-theme') || 'dark';
       const next = current === 'dark' ? 'light' : 'dark';
       html.setAttribute('data-theme', next);
       localStorage.setItem('portfolio_theme', next);
+      updateCordLabel(next);
 
-      // Play soft click synthesis via Web Audio API
+      const cord = document.getElementById('pull-cord-switch');
+      if (cord) {
+        cord.classList.add('pulled');
+        setTimeout(() => cord.classList.remove('pulled'), 240);
+      }
+
       try {
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = audioCtx.createOscillator();
@@ -2410,261 +2968,719 @@
         osc.start();
         osc.stop(audioCtx.currentTime + 0.12);
       } catch (e) {}
-
-      // Update Three.js particles
-      if (window.updateSceneTheme) {
-        window.updateSceneTheme(next);
-      }
     }
 
-    // Load saved theme
-    const savedTheme = localStorage.getItem('portfolio_theme');
-    if (savedTheme) {
-      document.documentElement.setAttribute('data-theme', savedTheme);
+    const savedTheme = localStorage.getItem('portfolio_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateCordLabel(savedTheme);
+
+    const cordSwitchEl = document.getElementById('pull-cord-switch');
+    if (cordSwitchEl) {
+      cordSwitchEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleTheme();
+        }
+      });
     }
 
     /* --------------------------------------------------------------------------
-       3. 3D SPIRAL FLIP-CARD NOTEBOOK LOGIC (Reel 1 Inspiration)
+       3. TACTILE ROLE SWITCHER
        -------------------------------------------------------------------------- */
-    const roleList = [
+    const roles = [
       "Full-Stack Systems Engineer ⚡",
       "Autonomous AI Agent Developer 🤖",
       "Backend & Cloud Architect ☁️",
       "Data Science & EDA Builder 📊"
     ];
-    let currentRoleIndex = 0;
+    let roleIdx = 0;
 
-    function flipToRole(index) {
-      const display = document.getElementById('role-flip-display');
+    function flipRole(index) {
+      const display = document.getElementById('role-display-box');
       if (!display) return;
-      display.classList.add('flipping');
+      display.classList.add('switching');
       setTimeout(() => {
-        display.textContent = roleList[index];
-        display.classList.remove('flipping');
-      }, 350);
+        display.textContent = roles[index];
+        display.classList.remove('switching');
+      }, 250);
     }
 
     function flipRoleManually() {
-      currentRoleIndex = (currentRoleIndex + 1) % roleList.length;
-      flipToRole(currentRoleIndex);
+      roleIdx = (roleIdx + 1) % roles.length;
+      flipRole(roleIdx);
     }
 
-    // Auto flip every 3.8s
     setInterval(() => {
-      currentRoleIndex = (currentRoleIndex + 1) % roleList.length;
-      flipToRole(currentRoleIndex);
+      roleIdx = (roleIdx + 1) % roles.length;
+      flipRole(roleIdx);
     }, 3800);
 
     /* --------------------------------------------------------------------------
-       4. "MAGIC HAPPENS BEHIND THE DOORS" PORTAL CONTROLLER (Reel 1 Inspiration)
+       4. UPGRADED ARCHITECTURE PORTAL CHAMBER CONTROLLER
        -------------------------------------------------------------------------- */
     const portalData = [
       {
-        portalName: "Door 01 · Full-Stack Platforms",
+        portalId: 0,
+        portalTitle: "Full-Stack Platforms & Responsive Apps",
         portalColor: "#38bdf8",
-        heading: "TaskFlow Productivity Hub & Responsive Frontends",
-        desc: "Engineered high-performance web applications using React 18, Vite, and Django REST Framework. Solves real-world productivity challenges with optimistic UI state updates, zero-latency drag-and-drop Kanban triage, and PostgreSQL transactional integrity.",
-        specs: [
-          "Decoupled microservice architecture: React 18 SPA + Django REST API on Render",
-          "Optimistic UI updates delivering instantaneous drag-and-drop task triage",
-          "PostgreSQL database with normalized constraints and ACID transaction rollback"
-        ],
-        codeSnippet: `<span class="syntax-comment">// React 18 Optimistic State Updates</span>
-<span class="syntax-kw">const</span> <span class="syntax-fn">handleStatusTransition</span> = <span class="syntax-kw">async</span> (taskId, nextStatus) => {
-  <span class="syntax-comment">// 1. Optimistic UI Update immediately</span>
-  setTasks(prev => prev.map(t => t.id === taskId ? { ...t, status: nextStatus } : t));
-  <span class="syntax-kw">try</span> {
-    <span class="syntax-comment">// 2. Sync with live Django REST API</span>
-    <span class="syntax-kw">await</span> api.patch(<span class="syntax-str">\`/api/tasks/\${taskId}/\`</span>, { status: nextStatus });
-  } <span class="syntax-kw">catch</span> (err) {
-    setTasks(rollbackTasks); <span class="syntax-comment">// Revert on failure</span>
-  }
-};`,
-        primaryLink: "https://taskflow-nwym.onrender.com",
-        primaryText: "Launch TaskFlow Live ↗",
-        githubLink: "https://github.com/keerthana22r-oss/taskflow"
+        projects: [
+          {
+            tabLabel: "TaskFlow Platform",
+            tagline: "Live Dual-Service Cloud Architecture",
+            title: "TaskFlow Kanban & Distributed API",
+            desc: "Designed and shipped a high-performance productivity application on Render. Utilizes React 18 with Vite for optimistic client-side UI updates, connected to a robust Django REST backend with atomic PostgreSQL transactions and zero latency.",
+            specs: [
+              "Decoupled React 18 SPA client + Django REST backend on Render Cloud",
+              "Optimistic UI state mutations delivering instant drag-and-drop task triage",
+              "Normalized PostgreSQL relational schema with ACID rollback guarantees"
+            ],
+            liveUrl: "https://taskflow-nwym.onrender.com",
+            liveText: "Launch Live App ↗",
+            apiUrl: "https://taskflow-1-7apv.onrender.com",
+            apiText: "Live API ↗",
+            ghUrl: "https://github.com/keerthana22r-oss/taskflow",
+            visual: "kanban"
+          },
+          {
+            tabLabel: "Foodies Gourmet Cart",
+            tagline: "High-Performance Client Application",
+            title: "Foodies E-Commerce Ordering Storefront",
+            desc: "Interactive culinary web storefront featuring responsive real-time cart state management, glassmorphic UI design, price computation algorithms, and zero-dependency vanilla JavaScript deployment on GitHub Pages.",
+            specs: [
+              "Reactive client-side cart persistence with zero runtime framework bloat",
+              "Micro-animations and smooth category scrolling for touch and desktop",
+              "Mobile-first responsive layout with fast performance metrics"
+            ],
+            liveUrl: "https://keerthana22r-oss.github.io/Foodies-food-cart_webpage/",
+            liveText: "Launch Live App ↗",
+            ghUrl: "https://github.com/keerthana22r-oss/Foodies-food-cart_webpage",
+            visual: "foodcart"
+          }
+        ]
       },
       {
-        portalName: "Door 02 · Autonomous AI & Agents",
+        portalId: 1,
+        portalTitle: "Autonomous AI Agents & Reasoning Loops",
         portalColor: "#818cf8",
-        heading: "Autonomous Coding Agent & ReAct Tool Loops",
-        desc: "Constructing multi-turn autonomous agent loops leveraging Gemini and Claude LLM APIs. Goes beyond basic text generation to autonomous tool invocation: file system manipulation, AST parsing, automated test verification, and self-healing syntax correction loops.",
-        specs: [
-          "ReAct loop implementation: Thought -> Tool Action -> Observation -> Response",
-          "Automated self-healing execution loop that catches and repairs syntax errors",
-          "Safety-enforced sandbox with bounded tool permissions and git diff logging"
-        ],
-        codeSnippet: `<span class="syntax-comment"># Autonomous Agent ReAct Loop</span>
-<span class="syntax-kw">class</span> <span class="syntax-fn">AutonomousCodingAgent</span>:
-    <span class="syntax-kw">def</span> <span class="syntax-fn">solve_objective</span>(self, task: str):
-        history = [SystemMessage(<span class="syntax-str">"Execute tools until unit tests PASS"</span>)]
-        <span class="syntax-kw">while</span> True:
-            decision = self.engine.generate_thought_action(history)
-            <span class="syntax-kw">if</span> decision.is_complete:
-                <span class="syntax-kw">return</span> decision.final_output
-            
-            <span class="syntax-comment"># Sandboxed execution & observation</span>
-            observation = self.registry[decision.tool].execute(decision.args)
-            history.append(ToolObservation(observation))`,
-        primaryLink: "https://github.com/keerthana22r-oss/ai-agent",
-        primaryText: "Inspect AI Agent Code ↗",
-        githubLink: "https://github.com/keerthana22r-oss/ai-agent"
+        projects: [
+          {
+            tabLabel: "AI Coding Agent",
+            tagline: "ReAct Agent Loop & Self-Healing Synthesis",
+            title: "Autonomous Tool-Using Coding Agent",
+            desc: "Constructing multi-turn autonomous agent loops leveraging Gemini and Claude LLM APIs. Goes beyond basic completions to self-directed tool calling: file system manipulation, AST parsing, automated test verification, and self-healing syntax execution loops.",
+            specs: [
+              "ReAct loop implementation: Thought -> Tool Action -> Observation -> Response",
+              "Automated self-healing execution loop correcting syntax errors dynamically",
+              "Safety-enforced sandbox with bounded tool permissions and git diff logging"
+            ],
+            liveUrl: "https://github.com/keerthana22r-oss/ai-agent",
+            liveText: "Inspect Source Code ↗",
+            ghUrl: "https://github.com/keerthana22r-oss/ai-agent",
+            visual: "agent-flow"
+          }
+        ]
       },
       {
-        portalName: "Door 03 · FinTech & Capstone",
+        portalId: 2,
+        portalTitle: "FinTech & Capstone Simulation",
         portalColor: "#f59e0b",
-        heading: "Wealthora Financial Intelligence & QSpiders Capstone",
-        desc: "Enterprise financial tracking platform built with Django 4.2 LTS, automated PostgreSQL provisioning, and WhiteNoise static compression. Alongside the AI Interview Simulation Engine capstone project built at QSpiders for real-time candidate assessment.",
-        specs: [
-          "Automated PostgreSQL provisioning and environment bootstrapping via render.yaml",
-          "Production WhiteNoise static pipeline delivering sub-second cached asset loading",
-          "Claude API multi-dimensional rubric scoring across communication and technical depth"
-        ],
-        codeSnippet: `<span class="syntax-comment"># Render Cloud Infrastructure as Code Blueprint</span>
-<span class="syntax-kw">services</span>:
-  - <span class="syntax-kw">type</span>: <span class="syntax-str">web</span>
-    <span class="syntax-kw">name</span>: <span class="syntax-str">wealthora-app</span>
-    <span class="syntax-kw">buildCommand</span>: <span class="syntax-str">"pip install -r requirements.txt && python manage.py collectstatic --no-input"</span>
-    <span class="syntax-kw">startCommand</span>: <span class="syntax-str">"gunicorn wealthora.wsgi:application"</span>
-    <span class="syntax-kw">envVars</span>:
-      - <span class="syntax-kw">key</span>: <span class="syntax-str">DATABASE_URL</span>
-        <span class="syntax-kw">fromDatabase</span>:
-          <span class="syntax-kw">name</span>: <span class="syntax-str">wealthora-db</span>
-          <span class="syntax-kw">property</span>: <span class="syntax-str">connectionString</span>`,
-        primaryLink: "https://wealthora-g58m.onrender.com",
-        primaryText: "Launch Wealthora Live ↗",
-        githubLink: "https://github.com/keerthana22r-oss/wealthora"
+        projects: [
+          {
+            tabLabel: "Wealthora FinTech",
+            tagline: "Enterprise Cloud Financial Tracker",
+            title: "Wealthora Financial Intelligence Platform",
+            desc: "Comprehensive personal finance platform built with Django 4.2 LTS, automated PostgreSQL provisioning, and WhiteNoise static compression. Includes Render IaC blueprint specification for one-click reproducible cloud deployments.",
+            specs: [
+              "Automated PostgreSQL provisioning and environment bootstrapping via render.yaml",
+              "WhiteNoise static asset pipeline delivering instant cached loading",
+              "Interactive cashflow analytics with Chart.js and AES-256 encrypted fields"
+            ],
+            liveUrl: "https://wealthora-g58m.onrender.com",
+            liveText: "Launch Live App ↗",
+            ghUrl: "https://github.com/keerthana22r-oss/wealthora",
+            visual: "fintech"
+          },
+          {
+            tabLabel: "AI Interview Simulation",
+            tagline: "QSpiders Capstone Project",
+            title: "AI Interview Simulation & Feedback Engine",
+            desc: "Full-stack candidate evaluation platform built at QSpiders as a capstone project. Conducts multi-turn technical and behavioral mock interviews with live Claude evaluation rubrics and PDF report generation.",
+            specs: [
+              "Multi-turn interview orchestrator with dynamic difficulty adaptation",
+              "Claude API rubric evaluation: technical accuracy, communication, and tone",
+              "Comprehensive candidate feedback telemetry and scoring breakdowns"
+            ],
+            liveUrl: "https://github.com/keerthana22r-oss/ai-interview-simulation--engine",
+            liveText: "Inspect Source Code ↗",
+            ghUrl: "https://github.com/keerthana22r-oss/ai-interview-simulation--engine",
+            visual: "interview"
+          }
+        ]
       },
       {
-        portalName: "Door 04 · Data Science & Analytics",
+        portalId: 3,
+        portalTitle: "Data Science & Exploratory Analytics",
         portalColor: "#34d399",
-        heading: "Amazon Bestsellers EDA & Statistical Modeling",
-        desc: "End-to-end exploratory data science dashboard analyzing 10+ years of Amazon bestseller records. Leverages Python, Pandas, Matplotlib, and Streamlit Cloud to compute price-elasticity metrics and author ranking trajectories.",
-        specs: [
-          "Dynamic interactive filtering by genre, rating tiers, and pricing brackets",
-          "Statistical distribution modeling with correlation heatmaps and boxplots",
-          "Serverless deployment on Streamlit Cloud with zero configuration overhead"
-        ],
-        codeSnippet: `<span class="syntax-comment"># Streamlit Statistical Analytics Engine</span>
-<span class="syntax-kw">import</span> streamlit <span class="syntax-kw">as</span> st
-<span class="syntax-kw">import</span> pandas <span class="syntax-kw">as</span> pd
-
-<span class="syntax-kw">@st.cache_data</span>
-<span class="syntax-kw">def</span> <span class="syntax-fn">load_bestseller_analytics</span>():
-    df = pd.read_csv(<span class="syntax-str">'bestsellers.csv'</span>)
-    df[<span class="syntax-str">'Rating_Tier'</span>] = pd.qcut(df[<span class="syntax-str">'User Rating'</span>], q=4, labels=[<span class="syntax-str">'Low'</span>, <span class="syntax-str">'Mid'</span>, <span class="syntax-str">'High'</span>, <span class="syntax-str">'Top'</span>])
-    <span class="syntax-kw">return</span> df
-
-df = load_bestseller_analytics()
-st.title(<span class="syntax-str">"Amazon Bestselling Books: Price Elasticity Analysis"</span>)
-st.plotly_chart(generate_price_rating_correlation(df))`,
-        primaryLink: "https://amazon-bestselling-books.streamlit.app/",
-        primaryText: "Launch Streamlit App ↗",
-        githubLink: "https://github.com/keerthana22r-oss/amazon-bestselling-books"
+        projects: [
+          {
+            tabLabel: "Amazon Bestsellers EDA",
+            tagline: "Streamlit Cloud Data Science",
+            title: "Amazon Bestselling Books Statistical Analysis",
+            desc: "End-to-end data analytics platform investigating 10+ years of Amazon book market records. Utilizes Python, Pandas, Matplotlib, and Streamlit Cloud to analyze price elasticity, rating shifts, and author popularity trajectories.",
+            specs: [
+              "Multi-parameter filtering by genre, rating brackets, and price points",
+              "Statistical distribution modeling with correlation heatmaps and boxplots",
+              "Serverless deployment on Streamlit Cloud with real-time slicing"
+            ],
+            liveUrl: "https://amazon-bestselling-books.streamlit.app/",
+            liveText: "Launch Live App ↗",
+            ghUrl: "https://github.com/keerthana22r-oss/amazon-bestselling-books",
+            visual: "analytics"
+          }
+        ]
       }
     ];
 
-    function activateDoorPortal(index) {
-      document.querySelectorAll('.door-portal-unit').forEach((unit, i) => {
-        if (i === index) {
-          unit.classList.add('active');
+    let currentPortalIdx = 0;
+    let currentProjectIdx = 0;
+    let currentVisualMode = 'preview';
+
+    // Interactive Preview States
+    const previewState = {
+      kanbanTasks: [
+        { id: 1, title: 'Design API schema', tag: 'Urgent', pill: 'pill-urgent', col: 'todo' },
+        { id: 2, title: 'Auth middleware', tag: 'Medium', pill: 'pill-medium', col: 'todo' },
+        { id: 3, title: 'React Vite client', tag: 'Urgent', pill: 'pill-urgent', col: 'doing' },
+        { id: 4, title: 'PostgreSQL ORM', tag: 'Medium', pill: 'pill-medium', col: 'doing' },
+        { id: 5, title: 'Render deploy', tag: 'Shipped', pill: 'pill-low', col: 'done' },
+        { id: 6, title: 'CORS config', tag: 'Shipped', pill: 'pill-low', col: 'done' }
+      ],
+      foodCart: [
+        { id: 'burger', emoji: '🍔', name: 'Smash Burger', price: 249, qty: 1 },
+        { id: 'pizza', emoji: '🍕', name: 'Margherita', price: 199, qty: 1 },
+        { id: 'tacos', emoji: '🌮', name: 'Loaded Tacos', price: 179, qty: 0 },
+        { id: 'ramen', emoji: '🍜', name: 'Spicy Ramen', price: 299, qty: 1 }
+      ],
+      agentStep: 1,
+      fintechRange: 'monthly',
+      interviewRound: 'technical',
+      edaGenre: 'all'
+    };
+
+    function selectPortal(portalIndex, shouldScroll = true) {
+      currentPortalIdx = portalIndex;
+      currentProjectIdx = 0;
+      const defaultType = portalData[portalIndex].projects[0].visual;
+      currentVisualMode = defaultType === 'agent-flow' ? 'workflow' : 'preview';
+
+      // Update door cards active states
+      document.querySelectorAll('.door-unit-card').forEach((card, i) => {
+        const pill = card.querySelector('.door-status-pill');
+        if (i === portalIndex) {
+          card.classList.add('active');
+          if (pill) pill.textContent = 'OPEN & ACTIVE';
         } else {
-          unit.classList.remove('active');
+          card.classList.remove('active');
+          if (pill) pill.textContent = 'CLICK TO OPEN';
         }
       });
 
-      const p = portalData[index];
-      const box = document.getElementById('portal-showcase-box');
-      if (!box) return;
+      renderChamberContent();
 
-      box.style.opacity = '0';
-      box.style.transform = 'translateY(12px)';
-
-      setTimeout(() => {
-        box.style.setProperty('--active-portal-color', p.portalColor);
-        box.innerHTML = `
-          <div class="showcase-content-grid">
-            <div>
-              <div class="showcase-header-tag">${p.portalName}</div>
-              <h3 class="showcase-heading">${p.heading}</h3>
-              <p class="showcase-p">${p.desc}</p>
-              <ul class="showcase-spec-list">
-                ${p.specs.map(s => `<li>${s}</li>`).join('')}
-              </ul>
-              <div class="showcase-button-row">
-                <a href="${p.primaryLink}" target="_blank" rel="noopener noreferrer" class="btn-glow" style="padding: 0.8rem 1.8rem; font-size: 0.9rem;">
-                  ${p.primaryText}
-                </a>
-                <a href="${p.githubLink}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding: 0.8rem 1.6rem; font-size: 0.9rem;">
-                  GitHub Repository ↗
-                </a>
-              </div>
-            </div>
-            
-            <div>
-              <div class="showcase-preview-box">
-                <div class="preview-header">
-                  <div class="preview-dots">
-                    <div class="p-dot p-red"></div>
-                    <div class="p-dot p-yellow"></div>
-                    <div class="p-dot p-green"></div>
-                  </div>
-                  <span style="font-size: 0.72rem; color: var(--text-muted);">architecture_spec.py</span>
-                  <span style="font-size: 0.65rem; color: var(--accent-emerald);">● LIVE</span>
-                </div>
-                <div class="preview-code-body">
-                  <pre><code>${p.codeSnippet}</code></pre>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-
-        box.style.opacity = '1';
-        box.style.transform = 'translateY(0)';
-      }, 180);
+      if (shouldScroll) {
+        const chamber = document.getElementById('portal-chamber-display');
+        if (chamber) {
+          const yOffset = -90;
+          const y = chamber.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
     }
 
-    // Initialize with Portal 0
+    function switchProjectTab(projectIndex) {
+      currentProjectIdx = projectIndex;
+      const type = portalData[currentPortalIdx].projects[projectIndex].visual;
+      currentVisualMode = type === 'agent-flow' ? 'workflow' : 'preview';
+      renderChamberContent();
+    }
+
+    function switchVisualMode(mode) {
+      currentVisualMode = mode;
+      renderChamberContent();
+    }
+
+    function moveKanbanTask(taskId) {
+      const order = ['todo', 'doing', 'done'];
+      const task = previewState.kanbanTasks.find(t => t.id === taskId);
+      if (task) {
+        task.col = order[(order.indexOf(task.col) + 1) % order.length];
+        renderChamberContent();
+      }
+    }
+
+    function updateCartQty(itemId, delta) {
+      const item = previewState.foodCart.find(i => i.id === itemId);
+      if (item) {
+        item.qty = Math.max(0, Math.min(9, item.qty + delta));
+        renderChamberContent();
+      }
+    }
+
+    function setAgentStep(step) {
+      previewState.agentStep = step;
+      renderChamberContent();
+    }
+
+    function setFintechRange(range) {
+      previewState.fintechRange = range;
+      renderChamberContent();
+    }
+
+    function setInterviewRound(round) {
+      previewState.interviewRound = round;
+      renderChamberContent();
+    }
+
+    function setEdaGenre(genre) {
+      previewState.edaGenre = genre;
+      renderChamberContent();
+    }
+
+    function renderChamberContent() {
+      const portal = portalData[currentPortalIdx];
+      const project = portal.projects[currentProjectIdx] || portal.projects[0];
+      const chamber = document.getElementById('portal-chamber-display');
+      if (!chamber) return;
+
+      chamber.style.setProperty('--active-portal-color', portal.portalColor);
+
+      const tabsHtml = portal.projects.length > 1 ? `
+        <div class="chamber-tabs-nav">
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-right: 0.5rem;">Select Project:</span>
+          ${portal.projects.map((p, i) => `
+            <button class="chamber-tab-btn ${i === currentProjectIdx ? 'active' : ''}" onclick="switchProjectTab(${i})">
+              ${p.tabLabel}
+            </button>
+          `).join('')}
+        </div>
+      ` : '';
+
+      chamber.innerHTML = `
+        ${tabsHtml}
+        <div class="chamber-body-grid">
+          <div>
+            <div class="chamber-tagline">${project.tagline}</div>
+            <h3 class="chamber-title">${project.title}</h3>
+            <p class="chamber-desc">${project.desc}</p>
+            <ul class="chamber-specs-list">
+              ${project.specs.map(s => `<li>${s}</li>`).join('')}
+            </ul>
+            <div class="chamber-btn-row">
+              <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-glow" style="padding: 0.8rem 1.8rem; font-size: 0.9rem;">
+                ${project.liveText}
+              </a>
+              ${project.apiUrl ? `
+                <a href="${project.apiUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding: 0.8rem 1.4rem; font-size: 0.9rem;">
+                  ${project.apiText}
+                </a>
+              ` : ''}
+              <a href="${project.ghUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding: 0.8rem 1.6rem; font-size: 0.9rem;">
+                GitHub Repository ↗
+              </a>
+            </div>
+          </div>
+          
+          <div>
+            ${renderProjectVisual(project.visual, portal.portalColor)}
+          </div>
+        </div>
+      `;
+    }
+
+    /* --------------------------------------------------------------------------
+       INTERACTIVE LIVE UI PREVIEWS & ARCHITECTURE WORKFLOWS
+       -------------------------------------------------------------------------- */
+    function renderProjectVisual(type, accentColor) {
+      const modeLabelA = type === 'agent-flow' ? 'Trace' : 'Live UI';
+      const browserBar = `
+        <div class="mockup-browser-bar">
+          <div class="mockup-dots">
+            <div class="m-dot m-red"></div>
+            <div class="m-dot m-yel"></div>
+            <div class="m-dot m-grn"></div>
+          </div>
+          <div class="mockup-url-bar">${getVisualUrl(type)}</div>
+          <div class="mockup-mode-switch" role="tablist" aria-label="Visual mode toggle">
+            <button class="mockup-mode-btn ${currentVisualMode === 'preview' ? 'active' : ''}" onclick="switchVisualMode('preview')">${modeLabelA}</button>
+            <button class="mockup-mode-btn ${currentVisualMode === 'workflow' ? 'active' : ''}" onclick="switchVisualMode('workflow')">Workflow</button>
+          </div>
+          <div class="mockup-status-dot" title="Active system"></div>
+        </div>`;
+
+      const bodyHtml = currentVisualMode === 'workflow'
+        ? renderWorkflowPipeline(type)
+        : getVisualContent(type, accentColor);
+
+      return `
+        <div class="project-visual-mockup">
+          ${browserBar}
+          <div class="mockup-content">
+            ${bodyHtml}
+          </div>
+        </div>`;
+    }
+
+    function getVisualUrl(type) {
+      const urls = {
+        'kanban': 'taskflow-nwym.onrender.com',
+        'foodcart': 'keerthana22r-oss.github.io/Foodies-food-cart',
+        'agent-flow': 'github.com/keerthana22r-oss/ai-agent',
+        'fintech': 'wealthora-g58m.onrender.com',
+        'interview': 'ai-interview-simulation-engine',
+        'analytics': 'amazon-bestselling-books.streamlit.app'
+      };
+      return urls[type] || '';
+    }
+
+    function renderWorkflowPipeline(type) {
+      const pipelines = {
+        'kanban': [
+          { icon: '⚛️', title: 'React 18 + Vite UI', desc: 'Optimistic board card mutation on drag/click', badge: 'Client' },
+          { icon: '🔗', title: 'HTTPS PATCH /api/tasks/', desc: 'Decoupled REST request to Render API service', badge: 'REST API' },
+          { icon: '🦄', title: 'Django REST ViewSet', desc: 'Serializer validation & permission guard', badge: 'Backend' },
+          { icon: '🗄️', title: 'PostgreSQL ACID Tx', desc: 'Atomic commit or clean UI state rollback', badge: 'Database' }
+        ],
+        'foodcart': [
+          { icon: '🍔', title: 'Menu Catalog Action', desc: 'User taps + or − on culinary item card', badge: 'DOM Event' },
+          { icon: '🛒', title: 'CartEngine State', desc: 'Updates item quantities & active cart array', badge: 'ES6 State' },
+          { icon: '🧮', title: 'Subtotal Calculator', desc: 'Recomputes order count & live ₹ total', badge: 'Reactive' },
+          { icon: '💾', title: 'localStorage Persistence', desc: 'Saves cart state cleanly across reloads', badge: 'Storage' }
+        ],
+        'agent-flow': [
+          { icon: '🧑‍💻', title: '1. User Objective', desc: 'Task goal ingested with bounded workspace rules', badge: 'Input' },
+          { icon: '🧠', title: '2. ReAct Reasoner (Gemini / Claude)', desc: 'Generates Thought + structured Tool Action', badge: 'LLM Loop' },
+          { icon: '🔧', title: '3. AST Parser & File Sandbox', desc: 'Inspects definitions & applies targeted diff', badge: 'Tool Call' },
+          { icon: '🧪', title: '4. Automated Test Verifier', desc: 'Runs test suite; self-heals on syntax/assert fail', badge: 'Verify' },
+          { icon: '✅', title: '5. Verified Git Patch', desc: 'Returns clean diff after passing checks', badge: 'Complete' }
+        ],
+        'fintech': [
+          { icon: '🌐', title: 'Client Financial Entry', desc: 'Income, expense & category updates via HTTPS', badge: 'UI / Chart.js' },
+          { icon: '⚡', title: 'Gunicorn + WhiteNoise', desc: 'Compressed cached static delivery on Render', badge: 'WSGI Server' },
+          { icon: '🔐', title: 'Django 4.2 LTS Core', desc: 'Budget forecasting & AES-256 encrypted fields', badge: 'Business Logic' },
+          { icon: '🗄️', title: 'Render IaC (render.yaml)', desc: 'Auto-provisioned PostgreSQL DATABASE_URL', badge: 'PostgreSQL' }
+        ],
+        'interview': [
+          { icon: '🎙️', title: 'Multi-Turn Question Flow', desc: 'Technical & behavioral prompt progression', badge: 'Orchestrator' },
+          { icon: '✍️', title: 'Candidate Response Capture', desc: 'Stores structured turn context in Django/SQLite', badge: 'Session' },
+          { icon: '🤖', title: 'Claude API Rubric Engine', desc: 'Evaluates depth, clarity, code & communication', badge: 'AI Scoring' },
+          { icon: '📊', title: 'Chart.js Feedback Telemetry', desc: 'Renders score breakdown & actionable summary', badge: 'Report' }
+        ],
+        'analytics': [
+          { icon: '📄', title: '10-Year Bestseller Dataset', desc: 'Historical pricing, user ratings & genre records', badge: 'CSV Source' },
+          { icon: '🐼', title: 'Pandas Aggregation & Binning', desc: 'Quantile tiers, correlation & genre slicing', badge: 'Pipeline' },
+          { icon: '📈', title: 'Matplotlib & Seaborn Plots', desc: 'Elasticity scatter, boxplots & heatmaps', badge: 'Visuals' },
+          { icon: '☁️', title: 'Streamlit Cloud App', desc: 'Live interactive sidebar filter slicing', badge: 'Production' }
+        ]
+      };
+
+      const steps = pipelines[type] || [];
+      return `
+        <div class="workflow-pipeline-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.25rem;">
+            <span style="font-family:var(--font-mono);font-size:0.62rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;">
+              ${type === 'agent-flow' ? 'Interactive ReAct Agent Pipeline (Click any stage)' : 'System Architecture Workflow'}
+            </span>
+            <span style="font-family:var(--font-mono);font-size:0.58rem;color:var(--accent-emerald);">● END-TO-END FLOW</span>
+          </div>
+          ${steps.map((s, idx) => `
+            <div class="workflow-step-card ${type === 'agent-flow' && previewState.agentStep === idx + 1 ? 'active-node' : ''}"
+                 ${type === 'agent-flow' ? `onclick="setAgentStep(${idx + 1})"` : ''}>
+              <div class="workflow-step-icon">${s.icon}</div>
+              <div class="workflow-step-body">
+                <div class="workflow-step-title">${s.title}</div>
+                <div class="workflow-step-desc">${s.desc}</div>
+              </div>
+              <span class="workflow-step-badge">${s.badge}</span>
+            </div>
+            ${idx < steps.length - 1 ? '<div class="workflow-connector">↓</div>' : ''}
+          `).join('')}
+        </div>`;
+    }
+
+    function getVisualContent(type, accent) {
+      switch(type) {
+        case 'kanban': return renderKanbanMockup();
+        case 'foodcart': return renderFoodCartMockup();
+        case 'agent-flow': return renderAgentTraceMockup();
+        case 'fintech': return renderFintechMockup();
+        case 'interview': return renderInterviewMockup();
+        case 'analytics': return renderAnalyticsMockup();
+        default: return '';
+      }
+    }
+
+    function renderKanbanMockup() {
+      const cols = [
+        { key: 'todo', label: '📋 To Do', color: '#f43f5e' },
+        { key: 'doing', label: '⚡ Doing', color: '#38bdf8' },
+        { key: 'done', label: '✅ Done', color: '#34d399' }
+      ];
+      return `
+        <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--text-muted);margin-bottom:0.5rem;display:flex;justify-content:space-between;">
+          <span>Interactive Board · Click any card to move status</span>
+          <span style="color:var(--accent-emerald);">Optimistic UI ●</span>
+        </div>
+        <div class="kanban-mockup">
+          ${cols.map(col => {
+            const items = previewState.kanbanTasks.filter(t => t.col === col.key);
+            return `
+              <div class="kanban-col">
+                <div class="kanban-col-header" style="color: ${col.color};">
+                  ${col.label} <span style="opacity:0.6; font-size:0.58rem; margin-left:auto;">${items.length}</span>
+                </div>
+                ${items.map(t => `
+                  <div class="kanban-card-mini" style="cursor:pointer; ${col.key === 'doing' ? 'border-left: 2px solid #38bdf8;' : ''} ${col.key === 'done' ? 'opacity: 0.8;' : ''}" onclick="moveKanbanTask(${t.id})" title="Click to advance stage">
+                    <div class="kanban-card-title">${t.title}</div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.25rem;">
+                      <span class="kanban-card-pill ${t.pill}">${col.key === 'done' ? 'Shipped' : t.tag}</span>
+                      <span style="font-size:0.6rem;color:var(--text-muted);">→</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    function renderFoodCartMockup() {
+      const totalItems = previewState.foodCart.reduce((acc, item) => acc + item.qty, 0);
+      const totalPrice = previewState.foodCart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      return `
+        <div class="foodcart-mockup">
+          <div style="font-family:var(--font-display);font-size:0.88rem;font-weight:800;color:var(--text-primary);display:flex;align-items:center;gap:0.4rem;">
+            🍕 Foodies Interactive Menu
+            <span style="font-family:var(--font-mono);font-size:0.58rem;color:var(--accent-gold);margin-left:auto;">Tap + / − to test cart</span>
+          </div>
+          <div class="foodcart-menu-grid">
+            ${previewState.foodCart.map(item => `
+              <div class="food-item-card">
+                <div class="food-emoji">${item.emoji}</div>
+                <div class="food-info">
+                  <div class="food-name">${item.name}</div>
+                  <div class="food-price">₹${item.price}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <button class="food-add-btn" style="border:none;cursor:pointer;background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border-subtle);" onclick="updateCartQty('${item.id}', -1)" aria-label="Remove ${item.name}">−</button>
+                  <span style="font-family:var(--font-mono);font-size:0.68rem;font-weight:700;min-width:12px;text-align:center;">${item.qty}</span>
+                  <button class="food-add-btn" style="border:none;cursor:pointer;" onclick="updateCartQty('${item.id}', 1)" aria-label="Add ${item.name}">+</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="foodcart-summary">
+            <div class="cart-badge">
+              🛒 Cart Items <div class="cart-count">${totalItems}</div>
+            </div>
+            <div class="cart-total">₹${totalPrice}</div>
+          </div>
+        </div>`;
+    }
+
+    function renderAgentTraceMockup() {
+      const traces = [
+        { step: '01', stage: 'THOUGHT', detail: 'Locate parser error & inspect AST tree', status: 'DONE', color: '#818cf8' },
+        { step: '02', stage: 'ACTION', detail: 'patch_file(path, surgical_diff)', status: 'APPLIED', color: '#38bdf8' },
+        { step: '03', stage: 'OBSERVE', detail: 'Run pytest verification in sandbox', status: 'CHECKED', color: '#f59e0b' },
+        { step: '04', stage: 'RESULT', detail: 'All syntax & unit checks verified green', status: 'PASS ✓', color: '#34d399' }
+      ];
+      return `
+        <div class="workflow-pipeline-card">
+          <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--text-muted);margin-bottom:0.35rem;display:flex;justify-content:space-between;">
+            <span>SANDBOXED AGENT EXECUTION TRACE</span>
+            <span style="color:var(--accent-emerald);">GUARDRAILS ACTIVE</span>
+          </div>
+          ${traces.map(t => `
+            <div class="workflow-step-card">
+              <div class="workflow-step-icon" style="font-family:var(--font-mono);font-size:0.68rem;font-weight:800;color:${t.color};">${t.step}</div>
+              <div class="workflow-step-body">
+                <div class="workflow-step-title" style="color:${t.color};">${t.stage}</div>
+                <div class="workflow-step-desc">${t.detail}</div>
+              </div>
+              <span class="workflow-step-badge" style="color:${t.color};border-color:${t.color};background:transparent;">${t.status}</span>
+            </div>
+          `).join('')}
+        </div>`;
+    }
+
+    function renderFintechMockup() {
+      const isQ = previewState.fintechRange === 'quarterly';
+      const stats = isQ
+        ? { inc: '₹73.5K', exp: '₹24.6K', sav: '₹48.9K', path: 'M0 64 L40 52 L80 48 L120 34 L160 36 L200 22 L240 18 L300 10' }
+        : { inc: '₹24.5K', exp: '₹8.2K', sav: '₹16.3K', path: 'M0 60 L30 50 L60 55 L90 35 L120 40 L150 25 L180 30 L210 15 L240 20 L270 10 L300 12' };
+
+      return `
+        <div class="fintech-mockup">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-family:var(--font-mono);font-size:0.6rem;color:var(--text-muted);">ILLUSTRATIVE DASHBOARD PREVIEW</span>
+            <div style="display:flex;gap:0.3rem;">
+              <button class="analytics-filter-chip ${!isQ ? 'active-filter' : ''}" style="cursor:pointer;" onclick="setFintechRange('monthly')">Monthly</button>
+              <button class="analytics-filter-chip ${isQ ? 'active-filter' : ''}" style="cursor:pointer;" onclick="setFintechRange('quarterly')">Quarterly</button>
+            </div>
+          </div>
+          <div class="fintech-stat-row">
+            <div class="fintech-stat-card">
+              <div class="fintech-stat-value" style="color:#34d399;">${stats.inc}</div>
+              <div class="fintech-stat-label">Income</div>
+            </div>
+            <div class="fintech-stat-card">
+              <div class="fintech-stat-value" style="color:#f43f5e;">${stats.exp}</div>
+              <div class="fintech-stat-label">Expenses</div>
+            </div>
+            <div class="fintech-stat-card">
+              <div class="fintech-stat-value" style="color:#38bdf8;">${stats.sav}</div>
+              <div class="fintech-stat-label">Savings</div>
+            </div>
+          </div>
+          <div class="fintech-chart-area">
+            <div class="fintech-chart-title">📈 ${isQ ? 'Quarterly' : 'Monthly'} Cashflow Forecast (Chart.js)</div>
+            <svg width="100%" height="74" viewBox="0 0 300 80" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="cashGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#34d399" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="${stats.path} L300 80 L0 80Z" fill="url(#cashGrad)"/>
+              <path d="${stats.path}" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="240" cy="18" r="4" fill="#34d399" stroke="var(--bg-panel)" stroke-width="2"/>
+            </svg>
+          </div>
+          <div style="display:flex;gap:0.5rem;">
+            <div style="flex:1;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:8px;padding:0.45rem;text-align:center;">
+              <div style="font-size:0.58rem;color:var(--text-muted);font-family:var(--font-mono);">FOOD</div>
+              <div style="font-size:0.82rem;font-weight:700;color:#f59e0b;">34%</div>
+            </div>
+            <div style="flex:1;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:8px;padding:0.45rem;text-align:center;">
+              <div style="font-size:0.58rem;color:var(--text-muted);font-family:var(--font-mono);">RENT</div>
+              <div style="font-size:0.82rem;font-weight:700;color:#818cf8;">28%</div>
+            </div>
+            <div style="flex:1;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:8px;padding:0.45rem;text-align:center;">
+              <div style="font-size:0.58rem;color:var(--text-muted);font-family:var(--font-mono);">UTILS</div>
+              <div style="font-size:0.82rem;font-weight:700;color:#38bdf8;">18%</div>
+            </div>
+            <div style="flex:1;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:8px;padding:0.45rem;text-align:center;">
+              <div style="font-size:0.58rem;color:var(--text-muted);font-family:var(--font-mono);">SAVED</div>
+              <div style="font-size:0.82rem;font-weight:700;color:#34d399;">20%</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderInterviewMockup() {
+      const isBeh = previewState.interviewRound === 'behavioral';
+      const score = isBeh ? '93.2' : '91.4';
+      const bars = isBeh
+        ? [
+            { label: 'Clarity & Tone', val: 96, grad: 'linear-gradient(90deg,#34d399,#38bdf8)' },
+            { label: 'STAR Structure', val: 94, grad: 'linear-gradient(90deg,#38bdf8,#818cf8)' },
+            { label: 'Leadership', val: 90, grad: 'linear-gradient(90deg,#f59e0b,#f43f5e)' },
+            { label: 'Ownership', val: 93, grad: 'linear-gradient(90deg,#818cf8,#34d399)' }
+          ]
+        : [
+            { label: 'Tech Depth', val: 92, grad: 'linear-gradient(90deg,#38bdf8,#818cf8)' },
+            { label: 'Communication', val: 95, grad: 'linear-gradient(90deg,#34d399,#38bdf8)' },
+            { label: 'Problem Solving', val: 88, grad: 'linear-gradient(90deg,#f59e0b,#f43f5e)' },
+            { label: 'Code Quality', val: 90, grad: 'linear-gradient(90deg,#818cf8,#34d399)' }
+          ];
+
+      return `
+        <div class="interview-mockup">
+          <div style="display:flex;gap:0.4rem;justify-content:center;">
+            <button class="analytics-filter-chip ${!isBeh ? 'active-filter' : ''}" style="cursor:pointer;" onclick="setInterviewRound('technical')">Technical Stage</button>
+            <button class="analytics-filter-chip ${isBeh ? 'active-filter' : ''}" style="cursor:pointer;" onclick="setInterviewRound('behavioral')">Behavioral Stage</button>
+          </div>
+          <div class="interview-score-overall">
+            <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--text-muted);margin-bottom:0.15rem;">CLAUDE RUBRIC EVALUATION PREVIEW</div>
+            <div class="interview-big-score">${score}</div>
+            <div style="font-family:var(--font-mono);font-size:0.6rem;color:var(--accent-emerald);margin-top:0.1rem;">⭐ Adaptive Evaluation Complete</div>
+          </div>
+          <div style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:10px;padding:0.75rem;">
+            ${bars.map(b => `
+              <div class="interview-metric-bar">
+                <div class="metric-label">${b.label}</div>
+                <div class="metric-track"><div class="metric-fill" style="width:${b.val}%;background:${b.grad};"></div></div>
+                <div class="metric-value">${b.val}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderAnalyticsMockup() {
+      const datasets = {
+        all: {
+          heights: [45, 72, 58, 85, 65, 48, 92, 70, 55, 78, 62, 88, 42, 75, 68],
+          count: '550+', rating: '4.6 ★', span: '2009–2019'
+        },
+        fiction: {
+          heights: [62, 84, 71, 90, 77, 68, 95, 81, 64, 86, 74, 91],
+          count: '240', rating: '4.65 ★', span: 'Fiction'
+        },
+        nonfiction: {
+          heights: [38, 60, 52, 74, 58, 44, 80, 62, 49, 68, 55, 76],
+          count: '310', rating: '4.59 ★', span: 'Non-Fiction'
+        }
+      };
+      const cur = datasets[previewState.edaGenre] || datasets.all;
+      const colors = ['#34d399','#38bdf8','#818cf8','#34d399','#f59e0b','#38bdf8','#34d399','#818cf8','#f43f5e','#38bdf8','#34d399','#818cf8','#f59e0b','#34d399','#38bdf8'];
+
+      return `
+        <div class="analytics-mockup">
+          <div style="font-family:var(--font-display);font-size:0.85rem;font-weight:700;color:var(--text-primary);display:flex;align-items:center;gap:0.4rem;">
+            📊 Price vs Rating Distribution
+            <span style="font-family:var(--font-mono);font-size:0.55rem;color:var(--accent-emerald);margin-left:auto;">STREAMLIT UI</span>
+          </div>
+          <div class="analytics-filter-bar">
+            <button class="analytics-filter-chip ${previewState.edaGenre === 'all' ? 'active-filter' : ''}" style="cursor:pointer;" onclick="setEdaGenre('all')">All Genres</button>
+            <button class="analytics-filter-chip ${previewState.edaGenre === 'fiction' ? 'active-filter' : ''}" style="cursor:pointer;" onclick="setEdaGenre('fiction')">Fiction</button>
+            <button class="analytics-filter-chip ${previewState.edaGenre === 'nonfiction' ? 'active-filter' : ''}" style="cursor:pointer;" onclick="setEdaGenre('nonfiction')">Non-Fiction</button>
+          </div>
+          <div class="analytics-chart-bars">
+            ${cur.heights.map((h, i) => `<div class="chart-bar-item" style="height:${h}%;background:${colors[i % colors.length]};opacity:0.85;"></div>`).join('')}
+          </div>
+          <div style="display:flex;gap:0.5rem;">
+            <div style="flex:1;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:8px;padding:0.48rem;text-align:center;">
+              <div style="font-size:1.0rem;font-weight:800;color:var(--text-primary);">${cur.count}</div>
+              <div style="font-size:0.56rem;color:var(--text-muted);font-family:var(--font-mono);">RECORDS</div>
+            </div>
+            <div style="flex:1;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:8px;padding:0.48rem;text-align:center;">
+              <div style="font-size:1.0rem;font-weight:800;color:var(--accent-emerald);">${cur.rating}</div>
+              <div style="font-size:0.56rem;color:var(--text-muted);font-family:var(--font-mono);">RATING</div>
+            </div>
+            <div style="flex:1;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:8px;padding:0.48rem;text-align:center;">
+              <div style="font-size:1.0rem;font-weight:800;color:var(--accent-blue);">${cur.span}</div>
+              <div style="font-size:0.56rem;color:var(--text-muted);font-family:var(--font-mono);">SCOPE</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // Initialize portal display on page load without scrolling away from Hero
     document.addEventListener('DOMContentLoaded', () => {
-      activateDoorPortal(0);
+      selectPortal(0, false);
     });
 
     /* --------------------------------------------------------------------------
-       5. 3D TILT EFFECT (Vanilla JS Gyroscope Calculations)
+       5. SKILLS FILTER LOGIC
        -------------------------------------------------------------------------- */
-    function initCardTilt() {
-      const cards = document.querySelectorAll('[data-tilt]');
-      cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
-          const rotateX = ((y - centerY) / centerY) * -8;
-          const rotateY = ((x - centerX) / centerX) * 8;
-          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-        });
-
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-        });
-      });
-    }
-    initCardTilt();
-
-    /* --------------------------------------------------------------------------
-       6. SKILLS CATEGORY FILTER
-       -------------------------------------------------------------------------- */
-    function filterSkillsCategory(category, btn) {
-      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+    function filterSkills(cat, btn) {
+      document.querySelectorAll('.skills-tab-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-      const cards = document.querySelectorAll('.skill-box-card');
+      const cards = document.querySelectorAll('.skill-metric-card');
       cards.forEach(card => {
-        const cat = card.getAttribute('data-cat');
-        if (category === 'all' || cat.includes(category)) {
+        const cardCat = card.getAttribute('data-cat');
+        if (cat === 'all' || cardCat.includes(cat)) {
           card.style.display = 'flex';
         } else {
           card.style.display = 'none';
@@ -2673,9 +3689,9 @@ st.plotly_chart(generate_price_rating_correlation(df))`,
     }
 
     /* --------------------------------------------------------------------------
-       7. COPY EMAIL TO CLIPBOARD WITH TOAST
+       6. COPY EMAIL
        -------------------------------------------------------------------------- */
-    function copyEmailToClipboard() {
+    function copyEmail() {
       const email = 'keerthana22r@gmail.com';
       navigator.clipboard.writeText(email).then(() => {
         const toast = document.getElementById('copy-toast');
@@ -2685,132 +3701,6 @@ st.plotly_chart(generate_price_rating_correlation(df))`,
         }, 3200);
       });
     }
-
-    /* --------------------------------------------------------------------------
-       8. THREE.JS 3D PARTICLE CONSTELLATION & PARALLAX SCENE
-       -------------------------------------------------------------------------- */
-    (function initThreeScene() {
-      const container = document.getElementById('three-canvas');
-      if (!container || typeof THREE === 'undefined') return;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-      camera.position.z = 50;
-
-      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      container.appendChild(renderer.domElement);
-
-      const group = new THREE.Group();
-      scene.add(group);
-
-      const count = window.innerWidth < 768 ? 220 : 480;
-      const geo = new THREE.BufferGeometry();
-      const pos = new Float32Array(count * 3);
-      const cols = new Float32Array(count * 3);
-
-      const palette = [
-        new THREE.Color(0x38bdf8),
-        new THREE.Color(0x818cf8),
-        new THREE.Color(0x34d399),
-        new THREE.Color(0xf59e0b)
-      ];
-
-      for (let i = 0; i < count; i++) {
-        pos[i * 3] = (Math.random() - 0.5) * 120;
-        pos[i * 3 + 1] = (Math.random() - 0.5) * 100;
-        pos[i * 3 + 2] = (Math.random() - 0.5) * 70;
-
-        const c = palette[Math.floor(Math.random() * palette.length)];
-        cols[i * 3] = c.r;
-        cols[i * 3 + 1] = c.g;
-        cols[i * 3 + 2] = c.b;
-      }
-
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
-
-      // Circular texture
-      const canvas = document.createElement('canvas');
-      canvas.width = 64;
-      canvas.height = 64;
-      const ctx = canvas.getContext('2d');
-      const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-      grad.addColorStop(0, 'rgba(255,255,255,1)');
-      grad.addColorStop(0.3, 'rgba(255,255,255,0.7)');
-      grad.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(32, 32, 32, 0, Math.PI * 2);
-      ctx.fill();
-      const pTex = new THREE.CanvasTexture(canvas);
-
-      const mat = new THREE.PointsMaterial({
-        size: 1.8,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.8,
-        map: pTex,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      });
-
-      const pPoints = new THREE.Points(geo, mat);
-      group.add(pPoints);
-
-      // Rotating geometric torus mesh
-      const torusGeo = new THREE.TorusKnotGeometry(11, 2.8, 80, 16);
-      const torusMat = new THREE.MeshBasicMaterial({
-        color: 0x38bdf8,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.1
-      });
-      const torusMesh = new THREE.Mesh(torusGeo, torusMat);
-      torusMesh.position.set(24, 6, -15);
-      scene.add(torusMesh);
-
-      // Mouse Parallax
-      let mouseX = 0, mouseY = 0;
-      let targetX = 0, targetY = 0;
-      const halfX = window.innerWidth / 2;
-      const halfY = window.innerHeight / 2;
-
-      document.addEventListener('mousemove', (e) => {
-        mouseX = (e.clientX - halfX) * 0.04;
-        mouseY = (e.clientY - halfY) * 0.04;
-      });
-
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-
-      window.updateSceneTheme = (theme) => {
-        mat.opacity = theme === 'dark' ? 0.8 : 0.45;
-        torusMat.opacity = theme === 'dark' ? 0.1 : 0.05;
-      };
-
-      const clock = new THREE.Clock();
-      function animate() {
-        requestAnimationFrame(animate);
-        const elapsed = clock.getElapsedTime();
-
-        targetX += (mouseX - targetX) * 0.05;
-        targetY += (mouseY - targetY) * 0.05;
-
-        group.rotation.y = elapsed * 0.035 + targetX * 0.01;
-        group.rotation.x = targetY * 0.01;
-
-        torusMesh.rotation.x = elapsed * 0.1;
-        torusMesh.rotation.y = elapsed * 0.12;
-
-        renderer.render(scene, camera);
-      }
-      animate();
-    })();
   </script>
 </body>
 </html>
