@@ -143,9 +143,9 @@
     }
 
     /* ==========================================================================
-       TACTILE HANGING TEDDY PULL-CORD SWITCH (LIGHT / DARK THEME TOGGLE)
+       HANGING SUNFLOWER THEME SWITCH (LIGHT / DARK TOGGLE)
        ========================================================================== */
-    .pull-cord-wrapper {
+    .theme-cord-wrapper {
       position: fixed;
       top: 0;
       right: 2.25rem;
@@ -159,28 +159,28 @@
       user-select: none;
     }
 
-    .pull-cord-wrapper:hover {
-      animation: teddySway 1.6s ease-in-out infinite;
+    .theme-cord-wrapper:hover {
+      animation: sunflowerSway 1.6s ease-in-out infinite;
     }
 
-    .pull-cord-wrapper:active .cord-string,
-    .pull-cord-wrapper.pulled .cord-string {
-      height: 82px;
+    .theme-cord-wrapper:active .cord-string,
+    .theme-cord-wrapper.toggled .cord-string {
+      height: 76px;
     }
 
-    .pull-cord-wrapper:active {
-      transform: translateY(8px);
+    .theme-cord-wrapper:active {
+      transform: translateY(6px);
     }
 
-    @keyframes teddySway {
+    @keyframes sunflowerSway {
       0%, 100% { transform: rotate(0deg); }
-      30% { transform: rotate(3.5deg); }
-      70% { transform: rotate(-3deg); }
+      30% { transform: rotate(4deg); }
+      70% { transform: rotate(-3.5deg); }
     }
 
     .cord-plate {
-      width: 24px;
-      height: 10px;
+      width: 20px;
+      height: 8px;
       background: #334155;
       border-radius: 0 0 5px 5px;
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -188,8 +188,8 @@
     }
 
     .cord-string {
-      width: 3px;
-      height: 62px;
+      width: 2.5px;
+      height: 58px;
       background: repeating-linear-gradient(
         180deg,
         var(--cord-chain) 0px,
@@ -203,38 +203,39 @@
     }
 
     .cord-handle {
-      width: 64px;
-      height: 74px;
+      width: 40px;
+      height: 46px;
       margin-top: -2px;
       background: none;
       display: flex;
       align-items: flex-start;
       justify-content: center;
       position: relative;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.35));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
     }
 
-    .pull-cord-wrapper:hover .cord-handle {
-      filter: drop-shadow(0 8px 18px rgba(245, 158, 11, 0.35));
+    .theme-cord-wrapper:hover .cord-handle {
+      filter: drop-shadow(0 6px 16px rgba(250, 204, 21, 0.45));
+      transform: scale(1.06);
     }
 
     .cord-tip-label {
       margin-top: 2px;
       font-family: var(--font-mono);
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       font-weight: 700;
       color: var(--text-secondary);
       text-transform: uppercase;
       letter-spacing: 0.06em;
       white-space: nowrap;
       background: var(--bg-card);
-      padding: 0.16rem 0.5rem;
+      padding: 0.14rem 0.48rem;
       border-radius: 999px;
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(8px);
       pointer-events: none;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
     }
 
     /* ==========================================================================
@@ -355,14 +356,14 @@
       min-height: 100vh;
       display: flex;
       align-items: center;
-      padding: 9rem 0 5rem;
+      padding: 8.5rem 0 4.5rem;
       position: relative;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 4rem;
+      grid-template-columns: 1fr minmax(290px, 370px) 1fr;
+      gap: 2.5rem;
       align-items: center;
     }
 
@@ -370,6 +371,42 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+    }
+
+    .hero-side-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .hero-mini-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    .hero-highlight-chip {
+      padding: 0.7rem 0.9rem;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-highlight-sub {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
 
     .status-badge {
@@ -542,7 +579,7 @@
       transform: translateY(-3px);
     }
 
-    /* AVATAR HERO CARD */
+    /* AVATAR HERO STAGE (CENTERED) */
     .hero-character-card {
       position: relative;
       display: flex;
@@ -552,27 +589,31 @@
 
     .character-card-box {
       width: 100%;
-      max-width: 440px;
+      max-width: 370px;
       aspect-ratio: 1/1;
-      border-radius: 28px;
-      padding: 10px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(56, 189, 248, 0.15), rgba(129, 140, 248, 0.1));
+      border-radius: 190px 190px 32px 32px;
+      padding: 8px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.14));
       border: 1px solid var(--border-strong);
       backdrop-filter: blur(20px);
-      box-shadow: var(--shadow-ambient);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), 0 0 38px rgba(56, 189, 248, 0.16);
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
       position: relative;
     }
 
+    [data-theme="light"] .character-card-box {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(226, 232, 240, 0.7));
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+    }
+
     .character-card-box:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 35px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45), 0 0 42px rgba(56, 189, 248, 0.25);
     }
 
     .character-frame {
       width: 100%;
       height: 100%;
-      border-radius: 20px;
+      border-radius: 182px 182px 24px 24px;
       overflow: hidden;
       background: #edf1f5;
       position: relative;
@@ -590,42 +631,6 @@
 
     .character-card-box:hover .character-img {
       transform: scale(1.03);
-    }
-
-    /* Floating Badges Around Avatar */
-    .avatar-float-pill {
-      position: absolute;
-      padding: 0.65rem 1.1rem;
-      border-radius: 12px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      z-index: 10;
-      animation: float 4s ease-in-out infinite;
-    }
-
-    .pill-top-left {
-      top: 10%;
-      left: -25px;
-      animation-delay: 0s;
-    }
-
-    .pill-bottom-right {
-      bottom: 12%;
-      right: -25px;
-      animation-delay: 2s;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
     }
 
     /* ==========================================================================
@@ -1188,61 +1193,6 @@
       display: flex;
       align-items: center;
       gap: 0.4rem;
-    }
-
-    /* Agent Workflow Mockup */
-    .agent-flow-mockup {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      align-items: center;
-    }
-
-    .flow-node {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 0.6rem 1rem;
-      text-align: center;
-      width: 85%;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .flow-node:hover {
-      border-color: var(--accent-violet);
-      box-shadow: 0 0 12px rgba(129, 140, 248, 0.2);
-    }
-
-    .flow-node-label {
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .flow-node-sub {
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      color: var(--text-muted);
-      margin-top: 0.1rem;
-    }
-
-    .flow-arrow {
-      width: 2px;
-      height: 18px;
-      background: linear-gradient(180deg, var(--accent-violet), var(--accent-blue));
-      position: relative;
-      margin: 0 auto;
-    }
-
-    .flow-arrow::after {
-      content: '▼';
-      position: absolute;
-      bottom: -6px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.55rem;
-      color: var(--accent-blue);
     }
 
     /* Radar / Interview Mockup */
@@ -2051,14 +2001,21 @@
       }
       .hero-grid {
         grid-template-columns: 1fr;
-        gap: 3.5rem;
+        gap: 2.5rem;
         text-align: center;
       }
-      .hero-content {
+      .hero-character-card {
+        order: -1;
+      }
+      .hero-content,
+      .hero-side-panel {
         align-items: center;
       }
       .hero-actions {
         justify-content: center;
+      }
+      .hero-mini-highlights {
+        max-width: 520px;
       }
       .doors-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -2077,7 +2034,7 @@
       .nav-links {
         display: none;
       }
-      .pull-cord-wrapper {
+      .theme-cord-wrapper {
         right: 0.75rem;
       }
       .container {
@@ -2118,9 +2075,6 @@
         flex-direction: column;
         text-align: center;
       }
-      .avatar-float-pill {
-        display: none;
-      }
     }
   </style>
 </head>
@@ -2132,97 +2086,58 @@
   <!-- Interactive Subtle Spotlight Glow -->
   <div id="spotlight-glow"></div>
 
-  <!-- TACTILE HANGING TEDDY PULL-CORD THEME SWITCH -->
-  <div class="pull-cord-wrapper" id="pull-cord-switch" onclick="toggleTheme()" title="Pull Teddy Bear cord to toggle Light / Dark Mode" role="button" tabindex="0" aria-label="Toggle Light and Dark Theme">
+  <!-- HANGING CUTE SUNFLOWER THEME SWITCH -->
+  <div class="theme-cord-wrapper" id="theme-cord-switch" onclick="toggleTheme()" title="Toggle Light / Dark Mode" role="button" tabindex="0" aria-label="Toggle Light and Dark Theme">
     <div class="cord-plate"></div>
     <div class="cord-string"></div>
     <div class="cord-handle">
-      <!-- Plush Teddy Bear holding the rope in one raised hand -->
-      <svg width="64" height="74" viewBox="0 0 76 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Small Toylike Cute Sunflower Charm -->
+      <svg width="40" height="46" viewBox="0 0 44 50" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="teddyFur" cx="38%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#dfad7f"/>
-            <stop offset="65%" stop-color="#c28550"/>
-            <stop offset="100%" stop-color="#9c6234"/>
+          <radialGradient id="petalGrad" cx="45%" cy="35%" r="70%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="65%" stop-color="#facc15"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
           </radialGradient>
-          <radialGradient id="teddyPlushInner" cx="45%" cy="40%" r="65%">
-            <stop offset="0%" stop-color="#f9e6d5"/>
-            <stop offset="100%" stop-color="#e5bfa0"/>
+          <radialGradient id="sunCenterGrad" cx="38%" cy="32%" r="70%">
+            <stop offset="0%" stop-color="#92542b"/>
+            <stop offset="75%" stop-color="#6b3818"/>
+            <stop offset="100%" stop-color="#4a240e"/>
           </radialGradient>
-          <linearGradient id="teddyScarf" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="#6366f1"/>
-          </linearGradient>
         </defs>
 
-        <!-- Rope tail continuing into gripping paw & tiny brass stopper -->
-        <line x1="38" y1="0" x2="38" y2="16" stroke="var(--cord-chain)" stroke-width="2.5" stroke-dasharray="3 2" stroke-linecap="round"/>
-        <circle cx="38" cy="16" r="2.2" fill="#f59e0b"/>
+        <!-- Tiny green stem loop & leaf attaching to cord -->
+        <line x1="22" y1="0" x2="22" y2="11" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M22 7 C17 4, 14 7, 17 10 C19.5 11.5, 22 9, 22 7Z" fill="#4ade80" stroke="#16a34a" stroke-width="0.8"/>
 
-        <!-- Left arm reaching up cleanly around the head to grip the rope -->
-        <path d="M36 52 C24 44, 22 22, 36 10" stroke="#9c6234" stroke-width="10.5" stroke-linecap="round" fill="none"/>
-        <path d="M36 52 C24 44, 22 22, 36 10" stroke="url(#teddyFur)" stroke-width="8.5" stroke-linecap="round" fill="none"/>
-
-        <!-- Ears -->
-        <circle cx="37.5" cy="24" r="5.8" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.2"/>
-        <circle cx="37.5" cy="24" r="3.1" fill="url(#teddyPlushInner)"/>
-        <circle cx="59.5" cy="24" r="5.8" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.2"/>
-        <circle cx="59.5" cy="24" r="3.1" fill="url(#teddyPlushInner)"/>
-
-        <!-- Dangling Feet (behind lower body) -->
-        <g transform="rotate(-10 40 76)">
-          <ellipse cx="40" cy="76" rx="6.2" ry="4.5" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.2"/>
-          <ellipse cx="40" cy="76.5" rx="3.8" ry="2.6" fill="url(#teddyPlushInner)"/>
-        </g>
-        <g transform="rotate(10 57 76)">
-          <ellipse cx="57" cy="76" rx="6.2" ry="4.5" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.2"/>
-          <ellipse cx="57" cy="76.5" rx="3.8" ry="2.6" fill="url(#teddyPlushInner)"/>
+        <!-- 10 plump toy-like rounded petals -->
+        <g transform="translate(22 27)">
+          <ellipse cx="0" cy="-12.5" rx="4.2" ry="6.2" fill="url(#petalGrad)" stroke="#d97706" stroke-width="0.7" transform="rotate(0)"/>
+          <ellipse cx="0" cy="-12.5" rx="4.2" ry="6.2" fill="url(#petalGrad)" stroke="#d97706" stroke-width="0.7" transform="rotate(36)"/>
+          <ellipse cx="0" cy="-12.5" rx="4.2" ry="6.2" fill="url(#petalGrad)" stroke="#d97706" stroke-width="0.7" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-12.5" rx="4.2" ry="6.2" fill="url(#petalGrad)" stroke="#d97706" stroke-width="0.7" transform="rotate(108)"/>
+          <ellipse cx="0" cy="-12.5" rx="4.2" ry="6.2" fill="url(#petalGrad)" stroke="#d97706" stroke-width="0.7" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-12.5" rx="4.2" ry="6.2" fill="url(#petalGrad)" stroke="#d97706" stroke-width="0.7" transform="rotate(180)"/>
+          <ellipse cx="0" cy="-12.5" rx="4.2" ry="6.2" fill="url(#petalGrad)" stroke="#d97706" stroke-width="0.7" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-12.5" rx="4.2" ry="6.2" fill="url(#petalGrad)" stroke="#d97706" stroke-width="0.7" transform="rotate(252)"/>
+          <ellipse cx="0" cy="-12.5" rx="4.2" ry="6.2" fill="url(#petalGrad)" stroke="#d97706" stroke-width="0.7" transform="rotate(288)"/>
+          <ellipse cx="0" cy="-12.5" rx="4.2" ry="6.2" fill="url(#petalGrad)" stroke="#d97706" stroke-width="0.7" transform="rotate(324)"/>
         </g>
 
-        <!-- Waving Free Right Arm -->
-        <path d="M59 53 C68 50, 71 57, 65.5 62" stroke="#8c5429" stroke-width="9.5" stroke-linecap="round" fill="none"/>
-        <path d="M59 53 C68 50, 71 57, 65.5 62" stroke="url(#teddyFur)" stroke-width="7.8" stroke-linecap="round" fill="none"/>
-        <circle cx="65.5" cy="62" r="4.2" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.1"/>
-        <circle cx="65.5" cy="62.3" r="2.2" fill="url(#teddyPlushInner)"/>
-
-        <!-- Torso -->
-        <ellipse cx="48.5" cy="61" rx="13.2" ry="14.2" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.2"/>
-        <ellipse cx="48.5" cy="61.8" rx="8.4" ry="9.8" fill="url(#teddyPlushInner)"/>
-        <!-- Subtle belly stitch -->
-        <line x1="48.5" y1="54" x2="48.5" y2="69" stroke="#c28550" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.55"/>
-
-        <!-- Cute Tech Bowtie / Collar -->
-        <path d="M43 49 L48.5 51.5 L43 54 Z" fill="url(#teddyScarf)"/>
-        <path d="M54 49 L48.5 51.5 L54 54 Z" fill="url(#teddyScarf)"/>
-        <circle cx="48.5" cy="51.5" r="1.8" fill="#fef08a"/>
-
-        <!-- Head -->
-        <ellipse cx="48.5" cy="36.5" rx="14.2" ry="13.2" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.2"/>
-        <!-- Muzzle -->
-        <ellipse cx="48.5" cy="39.8" rx="6.6" ry="5.1" fill="url(#teddyPlushInner)"/>
-        <!-- Rosy Cheeks -->
-        <ellipse cx="38.8" cy="39" rx="2.6" ry="1.6" fill="#fb7185" opacity="0.45"/>
-        <ellipse cx="58.2" cy="39" rx="2.6" ry="1.6" fill="#fb7185" opacity="0.45"/>
-        <!-- Glossy Eyes -->
-        <circle cx="42.8" cy="34.2" r="2.3" fill="#23140b"/>
-        <circle cx="43.5" cy="33.4" r="0.85" fill="#ffffff"/>
-        <circle cx="54.2" cy="34.2" r="2.3" fill="#23140b"/>
-        <circle cx="54.9" cy="33.4" r="0.85" fill="#ffffff"/>
-        <!-- Nose & Smile -->
-        <ellipse cx="48.5" cy="37.8" rx="2.4" ry="1.65" fill="#4a2816"/>
-        <ellipse cx="47.8" cy="37.3" rx="0.7" ry="0.4" fill="#ffffff" opacity="0.6"/>
-        <path d="M48.5 39.4 L48.5 41.2 M45.8 41.2 Q47.2 42.8 48.5 41.2 Q49.8 42.8 51.2 41.2" stroke="#5c321a" stroke-width="1.2" stroke-linecap="round" fill="none"/>
-
-        <!-- Gripping Left Paw OVER the rope at (38, 9) -->
-        <circle cx="38" cy="9" r="5" fill="url(#teddyFur)" stroke="#8c5429" stroke-width="1.2"/>
-        <ellipse cx="38" cy="9.4" rx="2.7" ry="2.2" fill="url(#teddyPlushInner)"/>
-        <!-- Tiny paw fingers wrapping rope -->
-        <circle cx="35.6" cy="7.2" r="1.2" fill="#e5bfa0"/>
-        <circle cx="38" cy="6.6" r="1.2" fill="#e5bfa0"/>
-        <circle cx="40.4" cy="7.2" r="1.2" fill="#e5bfa0"/>
+        <!-- Cozy cocoa center face -->
+        <circle cx="22" cy="27" r="8.8" fill="url(#sunCenterGrad)" stroke="#4a240e" stroke-width="1"/>
+        <!-- Glossy toy eyes -->
+        <circle cx="19" cy="25.8" r="1.45" fill="#1c0d04"/>
+        <circle cx="19.5" cy="25.2" r="0.55" fill="#ffffff"/>
+        <circle cx="25" cy="25.8" r="1.45" fill="#1c0d04"/>
+        <circle cx="25.5" cy="25.2" r="0.55" fill="#ffffff"/>
+        <!-- Rosy cheeks & cute tiny smile -->
+        <ellipse cx="17.2" cy="28" rx="1.6" ry="0.95" fill="#fb7185" opacity="0.65"/>
+        <ellipse cx="26.8" cy="28" rx="1.6" ry="0.95" fill="#fb7185" opacity="0.65"/>
+        <path d="M19.8 28.6 Q22 30.8 24.2 28.6" stroke="#fde68a" stroke-width="1.15" stroke-linecap="round" fill="none"/>
       </svg>
     </div>
-    <span class="cord-tip-label" id="cord-label">PULL · LIGHT MODE</span>
+    <span class="cord-tip-label" id="cord-label">LIGHT MODE</span>
   </div>
 
   <!-- NAVIGATION BAR -->
@@ -2250,19 +2165,53 @@
       <div class="container">
         <div class="hero-grid">
           
-          <!-- Left: Hero Text & Tactile Role Switcher -->
+          <!-- Left: Greeting, Bio & Primary Actions -->
           <div class="hero-content">
-            <div class="status-badge">
-              <span class="status-dot"></span>
-              Open to Software Engineering &amp; AI Roles · 2026 Grad · CGPA: 8.21
-            </div>
-
             <h1 class="hero-heading">
               Hi, I'm <span class="name-gradient">Keerthana K R</span>
             </h1>
 
-            <!-- Interactive Role Switcher Card -->
-            <div class="role-switcher-card" onclick="flipRoleManually()" title="Click to cycle through specialties">
+            <p class="hero-bio">
+              A <strong>Computer Science &amp; Design graduate</strong> building
+              <strong>scalable web applications</strong>, <strong>autonomous AI agent pipelines</strong>,
+              and <strong>data analytics systems</strong>. Transforming complex ideas into reliable, deployed cloud software.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#portals" class="btn-glow">
+                Explore Portals
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+              <a href="#projects" class="btn-outline">
+                View Work
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Center: Hero Character (Positioned in the Middle like Reference) -->
+          <div class="hero-character-card">
+            <div class="character-card-box" id="hero-character-box">
+              <div class="character-frame">
+                <img 
+                  src="assets/developer_3d.jpg?v=2" 
+                  alt="Keerthana K R — Developer Avatar" 
+                  class="character-img"
+                  id="hero-character-img"
+                  onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/keerthana22r-oss/keerthana-portfolio/main/assets/developer_3d.jpg?v=2';"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Availability, Interactive Role Switcher & Core Highlights -->
+          <div class="hero-side-panel">
+            <div class="status-badge" style="margin-bottom: 0;">
+              <span class="status-dot"></span>
+              Open to SWE &amp; AI Roles · 2026 Grad · CGPA 8.21
+            </div>
+
+            <div class="role-switcher-card" style="margin-bottom: 0;" onclick="flipRoleManually()" title="Click to cycle through specialties">
               <div class="role-meta">
                 <span class="role-tag">Engineering Specialty</span>
                 <span class="role-hint">
@@ -2276,55 +2225,20 @@
               </div>
             </div>
 
-            <p class="hero-bio">
-              A <strong>Computer Science &amp; Design Engineer</strong> focused on 
-              <strong>high-availability web architectures</strong>, <strong>autonomous AI agent pipelines</strong>, 
-              and <strong>data analytics systems</strong>. Transforming complex requirements into clean, deployed cloud infrastructure.
-            </p>
-
-            <div class="hero-actions">
-              <a href="#portals" class="btn-glow">
-                Step Into Portals
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-              </a>
-              <a href="#projects" class="btn-outline">
-                View Production Work
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Right: Hero Avatar Card (Featuring Keerthana's Pixar-Style 3D Persona) -->
-          <div class="hero-character-card">
-            <div class="character-card-box" id="hero-character-box">
-              
-              <!-- Floating Badge 1 -->
-              <div class="avatar-float-pill pill-top-left">
-                <span style="font-size: 1.1rem;">🤖</span>
+            <div class="hero-mini-highlights">
+              <div class="hero-highlight-chip">
+                <span style="font-size: 1.15rem;">🤖</span>
                 <div>
-                  <div style="font-size: 0.65rem; color: var(--accent-blue);">AGENT LOOPS</div>
-                  <div>Claude &amp; Gemini APIs</div>
+                  <div class="hero-highlight-sub">AI Agents</div>
+                  <div>Claude &amp; Gemini</div>
                 </div>
               </div>
-
-              <!-- Floating Badge 2 -->
-              <div class="avatar-float-pill pill-bottom-right">
-                <span style="font-size: 1.1rem;">⚡</span>
+              <div class="hero-highlight-chip">
+                <span style="font-size: 1.15rem;">⚡</span>
                 <div>
-                  <div style="font-size: 0.65rem; color: var(--accent-emerald);">RENDER CLOUD</div>
-                  <div>Live Microservices</div>
+                  <div class="hero-highlight-sub">Cloud Stack</div>
+                  <div>Django &amp; React</div>
                 </div>
-              </div>
-
-              <div class="character-frame">
-                <!-- Custom Avatar Image -->
-                <img 
-                  src="assets/developer_3d.jpg?v=2" 
-                  alt="Keerthana K R — 3D Developer Avatar" 
-                  class="character-img"
-                  id="hero-character-img"
-                  onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/keerthana22r-oss/keerthana-portfolio/main/assets/developer_3d.jpg?v=2';"
-                />
               </div>
             </div>
           </div>
@@ -2333,7 +2247,7 @@
       </div>
     </section>
 
-    <!-- SECTION: ARCHITECTURE PORTALS (UPGRADED IN-PLACE EXPERIENCE) -->
+    <!-- SECTION: ARCHITECTURE PORTALS -->
     <section class="portals-section" id="portals">
       <div class="container">
         
@@ -2344,7 +2258,7 @@
           </div>
           <h2 class="section-title">Architecture <span class="grad-text">Portals</span></h2>
           <p class="section-desc" style="margin: 0 auto;">
-            Click any portal below to immediately unlock its live systems, production links, and architecture specifications right here.
+            Click any portal below to explore live applications, interactive UI previews, and end-to-end architecture workflows.
           </p>
         </div>
 
@@ -2428,7 +2342,7 @@
               <h3 class="timeline-role-title">Diploma in Computer Science</h3>
               <div class="timeline-company">Government Polytechnic, Mirle · 72.4%</div>
               <p class="timeline-text">
-                Built practical computing fundamentals across programming logic, SQL databases, operating systems, computer networks, and early software development over a 3-year technical diploma.
+                Built practical computing fundamentals across programming logic, relational databases and SQL, operating systems, computer networks, and software development over a 3-year technical diploma.
               </p>
               <div class="timeline-chips">
                 <span class="timeline-chip">Programming Fundamentals</span>
@@ -2447,7 +2361,7 @@
               <h3 class="timeline-role-title">B.E. in Computer Science &amp; Design</h3>
               <div class="timeline-company">ATME College of Engineering, Mysuru (VTU) · CGPA: 8.21 / 10.0</div>
               <p class="timeline-text">
-                Entered the 3-year B.E. lateral-entry program directly after my Diploma, deepening expertise in algorithmic problem solving, Object-Oriented System Design, database engineering, and human-computer design principles.
+                Entered the 3-year lateral-entry B.E. program directly after my Diploma, deepening expertise in algorithmic problem solving, object-oriented system design, database engineering, and human-computer interaction principles.
               </p>
               <div class="timeline-chips">
                 <span class="timeline-chip">Lateral Entry (3 Yrs)</span>
@@ -2506,7 +2420,7 @@
               <h3 class="timeline-role-title">B.E. Graduate (8.21 CGPA) · 6+ Shipped Apps</h3>
               <div class="timeline-company">Mysuru / Bengaluru, Karnataka, India</div>
               <p class="timeline-text">
-                Active in open-source software and ready to step into full-time roles as a <strong>Full-Stack Software Engineer</strong>, <strong>AI/ML Developer</strong>, or <strong>Backend Systems Builder</strong>.
+                Actively building open-source software and ready to contribute in full-time roles as a <strong>Full-Stack Software Engineer</strong>, <strong>AI/ML Developer</strong>, or <strong>Backend Systems Engineer</strong>.
               </p>
               <div class="timeline-chips">
                 <span class="timeline-chip">Available Immediately</span>
@@ -2658,10 +2572,7 @@
             </div>
             <div class="project-btn-group">
               <a href="https://github.com/keerthana22r-oss/ai-agent" target="_blank" rel="noopener noreferrer" class="btn-project-live">
-                Inspect Code ↗
-              </a>
-              <a href="https://github.com/keerthana22r-oss/ai-agent" target="_blank" rel="noopener noreferrer" class="btn-project-gh">
-                GitHub ↗
+                View on GitHub ↗
               </a>
             </div>
           </div>
@@ -2690,10 +2601,7 @@
             </div>
             <div class="project-btn-group">
               <a href="https://github.com/keerthana22r-oss/ai-interview-simulation--engine" target="_blank" rel="noopener noreferrer" class="btn-project-live">
-                Inspect Code ↗
-              </a>
-              <a href="https://github.com/keerthana22r-oss/ai-interview-simulation--engine" target="_blank" rel="noopener noreferrer" class="btn-project-gh">
-                GitHub ↗
+                View on GitHub ↗
               </a>
             </div>
           </div>
@@ -2789,7 +2697,7 @@
               </div>
               <span class="skill-badge-tag">Production</span>
             </div>
-            <p class="skill-summary-p">Component-driven architecture, custom hooks, optimistic UI state triage, and lightning-fast Vite bundling.</p>
+            <p class="skill-summary-p">Component-driven architecture, custom hooks, optimistic UI state updates, and fast Vite bundling.</p>
           </div>
 
           <div class="skill-metric-card" data-cat="ai">
@@ -2865,13 +2773,13 @@
           <h2 class="contact-headline">Ready to Build the <span class="grad-text">Next Frontier</span>?</h2>
           
           <p class="contact-p">
-            I am currently open to full-time Software Engineering, AI/ML, and Full-Stack developer positions. Let's discuss how my engineering capabilities can add value to your team.
+            I am currently open to full-time Software Engineering, AI/ML, and Full-Stack Developer roles. Let's discuss how my engineering skills can add value to your team.
           </p>
 
           <div class="contact-btn-group">
             <a href="mailto:keerthana22r@gmail.com" class="btn-contact-primary">
               <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              Send Me An Email
+              Send Me an Email
             </a>
             
             <button class="btn-copy-mail" onclick="copyEmail()">
@@ -2970,12 +2878,12 @@
     });
 
     /* --------------------------------------------------------------------------
-       2. TACTILE TEDDY PULL-CORD THEME TOGGLE
+       2. SUNFLOWER LIGHT / DARK THEME SWITCH
        -------------------------------------------------------------------------- */
     function updateCordLabel(theme) {
       const label = document.getElementById('cord-label');
       if (label) {
-        label.textContent = theme === 'dark' ? 'PULL · LIGHT MODE' : 'PULL · DARK MODE';
+        label.textContent = theme === 'dark' ? 'LIGHT MODE' : 'DARK MODE';
       }
     }
 
@@ -2987,10 +2895,10 @@
       localStorage.setItem('portfolio_theme', next);
       updateCordLabel(next);
 
-      const cord = document.getElementById('pull-cord-switch');
+      const cord = document.getElementById('theme-cord-switch');
       if (cord) {
-        cord.classList.add('pulled');
-        setTimeout(() => cord.classList.remove('pulled'), 240);
+        cord.classList.add('toggled');
+        setTimeout(() => cord.classList.remove('toggled'), 240);
       }
 
       try {
@@ -3012,7 +2920,7 @@
     document.documentElement.setAttribute('data-theme', savedTheme);
     updateCordLabel(savedTheme);
 
-    const cordSwitchEl = document.getElementById('pull-cord-switch');
+    const cordSwitchEl = document.getElementById('theme-cord-switch');
     if (cordSwitchEl) {
       cordSwitchEl.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -3105,14 +3013,14 @@
             tabLabel: "AI Coding Agent",
             tagline: "ReAct Agent Loop & Self-Healing Synthesis",
             title: "Autonomous Tool-Using Coding Agent",
-            desc: "Constructing multi-turn autonomous agent loops leveraging Gemini and Claude LLM APIs. Goes beyond basic completions to self-directed tool calling: file system manipulation, AST parsing, automated test verification, and self-healing syntax execution loops.",
+            desc: "Constructs multi-turn autonomous agent loops using Gemini and Claude LLM APIs, going beyond basic completions with self-directed tool calling: file system manipulation, AST parsing, automated test verification, and self-healing syntax execution.",
             specs: [
               "ReAct loop implementation: Thought -> Tool Action -> Observation -> Response",
               "Automated self-healing execution loop correcting syntax errors dynamically",
               "Safety-enforced sandbox with bounded tool permissions and git diff logging"
             ],
             liveUrl: "https://github.com/keerthana22r-oss/ai-agent",
-            liveText: "Inspect Source Code ↗",
+            liveText: "View Repository ↗",
             ghUrl: "https://github.com/keerthana22r-oss/ai-agent",
             visual: "agent-flow"
           }
@@ -3127,11 +3035,11 @@
             tabLabel: "Wealthora FinTech",
             tagline: "Enterprise Cloud Financial Tracker",
             title: "Wealthora Financial Intelligence Platform",
-            desc: "Comprehensive personal finance platform built with Django 4.2 LTS, automated PostgreSQL provisioning, and WhiteNoise static compression. Includes Render IaC blueprint specification for one-click reproducible cloud deployments.",
+            desc: "A comprehensive personal finance platform built with Django 4.2 LTS, automated PostgreSQL provisioning, and WhiteNoise static compression, including a Render IaC blueprint specification for one-click cloud deployments.",
             specs: [
               "Automated PostgreSQL provisioning and environment bootstrapping via render.yaml",
               "WhiteNoise static asset pipeline delivering instant cached loading",
-              "Interactive cashflow analytics with Chart.js and AES-256 encrypted fields"
+              "Interactive cashflow analytics with Chart.js and encrypted sensitive fields"
             ],
             liveUrl: "https://wealthora-g58m.onrender.com",
             liveText: "Launch Live App ↗",
@@ -3142,14 +3050,14 @@
             tabLabel: "AI Interview Simulation",
             tagline: "QSpiders Capstone Project",
             title: "AI Interview Simulation & Feedback Engine",
-            desc: "Full-stack candidate evaluation platform built at QSpiders as a capstone project. Conducts multi-turn technical and behavioral mock interviews with live Claude evaluation rubrics and PDF report generation.",
+            desc: "A full-stack candidate evaluation platform built at QSpiders as a capstone project. Conducts multi-turn technical and behavioral mock interviews with live Claude evaluation rubrics and structured feedback reports.",
             specs: [
               "Multi-turn interview orchestrator with dynamic difficulty adaptation",
-              "Claude API rubric evaluation: technical accuracy, communication, and tone",
+              "Claude API rubric evaluation across technical accuracy, communication, and tone",
               "Comprehensive candidate feedback telemetry and scoring breakdowns"
             ],
             liveUrl: "https://github.com/keerthana22r-oss/ai-interview-simulation--engine",
-            liveText: "Inspect Source Code ↗",
+            liveText: "View Repository ↗",
             ghUrl: "https://github.com/keerthana22r-oss/ai-interview-simulation--engine",
             visual: "interview"
           }
@@ -3322,9 +3230,11 @@
                   ${project.apiText}
                 </a>
               ` : ''}
-              <a href="${project.ghUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding: 0.8rem 1.6rem; font-size: 0.9rem;">
-                GitHub Repository ↗
-              </a>
+              ${project.ghUrl && project.ghUrl !== project.liveUrl ? `
+                <a href="${project.ghUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding: 0.8rem 1.6rem; font-size: 0.9rem;">
+                  GitHub Repository ↗
+                </a>
+              ` : ''}
             </div>
           </div>
           

@@ -1,4 +1,4 @@
-# 🌐 Keerthana K R — Interactive Architecture Portals & Systems Engineering Portfolio
+# 🌐 Keerthana K R — Systems Engineering & AI Portfolio
 
 [![Live Portfolio](https://img.shields.io/badge/Live%20Site-keerthana--portfolio-38bdf8?style=for-the-badge&logo=githubpages&logoColor=white)](https://keerthana22r-oss.github.io/keerthana-portfolio/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/keerthana22r-oss/keerthana-portfolio)
@@ -8,14 +8,14 @@
 
 ## 📌 Executive Overview
 
-This repository hosts the official developer portfolio for **Keerthana K R**, showcasing production software engineering across **Full-Stack Web Architectures**, **Autonomous LLM Agents**, and **Data Analytics Platforms**.
+This repository hosts the developer portfolio for **Keerthana K R**, showcasing production software engineering across **Full-Stack Web Architectures**, **Autonomous LLM Agents**, and **Data Analytics Platforms**.
 
 Key interactive features include:
-- **🚪 Architecture Portals**: 4 interactive arched door portals revealing live system links, interactive Live UI previews, and end-to-end Architecture Workflow diagrams.
-- **🧸 Hanging Teddy Bear Pull-Cord Switch**: A physical hanging teddy bear gripping the cord overhead that toggles between **Dark Mode** and **Light Mode** with audio feedback and spring animation.
+- **👩‍💻 Centered Developer Persona**: Pixar-inspired character hero centered in the landing section with subtle cursor-following depth parallax.
+- **🌻 Cute Hanging Sunflower Light Switch**: A compact hanging sunflower charm that toggles between **Dark Mode** and **Light Mode** with subtle sound feedback.
+- **🚪 Architecture Portals**: 4 interactive arched door portals revealing live cloud links, interactive Live UI previews, and end-to-end Architecture Workflow diagrams.
 - **⚡ Interactive Role Switcher**: Tactile engineering specialty switcher cycling through core domains.
-- **👩‍💻 Custom Developer Avatar**: Stylized developer persona wearing modern techwear.
-- **⏳ Career Journey & Milestones**: Chronological engineering timeline covering **Diploma in CS (2019–2022)**, **3-Year Lateral-Entry B.E. CS&D at ATME College of Engineering / VTU (2023–2026, CGPA 8.21)**, **Placemantra Data Science Internship (2025)**, and **QSpiders Full-Stack Internship & Capstone (2026)**.
+- **⏳ Career Journey & Milestones**: Chronological engineering timeline covering **Diploma in Computer Science (2019–2022)**, **3-Year Lateral-Entry B.E. CS&D at ATME College of Engineering / VTU (2023–2026, CGPA 8.21)**, **Placemantra Data Science Internship (2025)**, and **QSpiders Python Full-Stack Internship & Capstone (2026)**.
 
 ---
 
@@ -28,9 +28,9 @@ Key interactive features include:
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
 │  KEERTHANA K R  ·  Systems & Autonomous AI Engineer                                    │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
-│  "Magic Happens Behind The Doors — Step into 4 interactive 3D portals."                │
+│  Step into 4 interactive portals with Live UI previews and architecture workflows.     │
 │                                                                                        │
-│  [ Pull Light Switch ]     [ Open 3D Portals ]     [ View Production Work ]            │
+│  [ Light / Dark Switch ]     [ Architecture Portals ]     [ Production Work ]          │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
 │  PRODUCTION & CLOUD DEPLOYMENTS                                                        │
 │  1. TaskFlow — React 18 + Vite + Django REST + PostgreSQL on Render                    │
@@ -44,14 +44,14 @@ Key interactive features include:
 
 ---
 
-## 🚪 The 4 Interactive 3D Portals
+## 🚪 The 4 Architecture Portals
 
 | Portal | Domain & Specialty | Featured Live Systems |
 |---|---|---|
-| **Door 01 (Cyber Blue)** | **Full-Stack Web Platforms** | [TaskFlow Live on Render ↗](https://taskflow-nwym.onrender.com) · [Foodies Cart on GitHub Pages ↗](https://keerthana22r-oss.github.io/Foodies-food-cart_webpage/) |
-| **Door 02 (Electric Violet)** | **Autonomous AI Agents** | [Autonomous AI Coding Agent on GitHub ↗](https://github.com/keerthana22r-oss/ai-agent) (Gemini & Claude ReAct Loops) |
-| **Door 03 (Warm Gold)** | **FinTech & Capstone** | [Wealthora Live on Render ↗](https://wealthora-g58m.onrender.com) · [AI Interview Simulation Engine ↗](https://github.com/keerthana22r-oss/ai-interview-simulation--engine) |
-| **Door 04 (Emerald Green)** | **Data Science & Analytics** | [Amazon Bestsellers EDA on Streamlit ↗](https://amazon-bestselling-books.streamlit.app/) |
+| **Portal 01 (Cyber Blue)** | **Full-Stack Web Platforms** | [TaskFlow Live on Render ↗](https://taskflow-nwym.onrender.com) · [Foodies Cart on GitHub Pages ↗](https://keerthana22r-oss.github.io/Foodies-food-cart_webpage/) |
+| **Portal 02 (Electric Violet)** | **Autonomous AI Agents** | [Autonomous AI Coding Agent on GitHub ↗](https://github.com/keerthana22r-oss/ai-agent) (Gemini & Claude ReAct Loops) |
+| **Portal 03 (Warm Gold)** | **FinTech & Capstone** | [Wealthora Live on Render ↗](https://wealthora-g58m.onrender.com) · [AI Interview Simulation Engine ↗](https://github.com/keerthana22r-oss/ai-interview-simulation--engine) |
+| **Portal 04 (Emerald Green)** | **Data Science & Analytics** | [Amazon Bestsellers EDA on Streamlit ↗](https://amazon-bestselling-books.streamlit.app/) |
 
 ---
 
@@ -59,8 +59,8 @@ Key interactive features include:
 
 - **Languages:** Python 3.11, JavaScript (ES6+), SQL, HTML5, CSS3
 - **Frameworks:** Django 4.2 LTS, Django REST Framework, React 18, Vite
-- **3D & Graphics:** Three.js (WebGL particle constellation & rotating torus knot mesh), CSS 3D Transforms (`rotateY`, `perspective`), Gyroscope Tilt Physics
-- **AI Tooling:** Gemini API, Claude API, ReAct Agent Loops, AST Manipulation, Prompt Engineering
+- **UI & Graphics:** Responsive CSS Grid, Glassmorphism, Interactive Inline SVGs, Cursor Parallax
+- **AI Tooling:** Gemini API, Claude API, ReAct Agent Loops, AST Parsing, Prompt Engineering
 - **Databases:** PostgreSQL, SQLite, Raw SQL Optimization
 - **Data & Analytics:** Pandas, NumPy, Matplotlib, Seaborn, Streamlit Cloud
 - **Cloud & DevOps:** Render Cloud Blueprint IaC (`render.yaml`), WhiteNoise Static Pipeline, Gunicorn WSGI, GitHub Pages CI/CD
