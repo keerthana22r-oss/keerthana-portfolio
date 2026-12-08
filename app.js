@@ -136,12 +136,12 @@
           {
             tabLabel: "TaskFlow Platform",
             tagline: "Live Dual-Service Cloud Architecture",
-            title: "TaskFlow Kanban & Distributed API",
-            desc: "Designed and shipped a high-performance productivity application on Render. Uses React 18 with Vite for optimistic client-side UI updates connected to a Django REST backend with atomic PostgreSQL transactions.",
+            title: "TaskFlow Kanban & Raw SQL API",
+            desc: "Designed and shipped a fast productivity application on Render. Uses React 18 with Vite for optimistic client-side UI updates connected to a Flask 3.0 REST backend executing parameterized raw SQL over SQLite 3 with a Pytest suite.",
             specs: [
-              "Decoupled React 18 SPA client + Django REST backend on Render Cloud",
-              "Optimistic UI state mutations delivering instant drag-and-drop task triage",
-              "Normalized PostgreSQL relational schema with ACID rollback guarantees"
+              "Decoupled React 18 SPA client + Flask 3.0 REST backend on Render Cloud",
+              "Optimistic UI state updates with parameterized raw SQL (zero ORM bloat)",
+              "Automated Pytest integration tests and auto-seeding board pipeline"
             ],
             liveUrl: "https://taskflow-nwym.onrender.com",
             liveText: "Launch Live App ↗",
@@ -277,7 +277,7 @@
         { id: 1, title: 'Design API schema', tag: 'Urgent', pill: 'pill-urgent', col: 'todo' },
         { id: 2, title: 'Auth middleware', tag: 'Medium', pill: 'pill-medium', col: 'todo' },
         { id: 3, title: 'React Vite client', tag: 'Urgent', pill: 'pill-urgent', col: 'doing' },
-        { id: 4, title: 'PostgreSQL ORM', tag: 'Medium', pill: 'pill-medium', col: 'doing' },
+        { id: 4, title: 'Raw SQL queries', tag: 'Medium', pill: 'pill-medium', col: 'doing' },
         { id: 5, title: 'Render deploy', tag: 'Shipped', pill: 'pill-low', col: 'done' },
         { id: 6, title: 'CORS config', tag: 'Shipped', pill: 'pill-low', col: 'done' }
       ],
@@ -483,8 +483,8 @@
         'kanban': [
           { icon: '⚛️', title: 'React 18 + Vite UI', desc: 'Optimistic board card mutation on drag/click', badge: 'Client' },
           { icon: '🔗', title: 'HTTPS PATCH /api/tasks/', desc: 'Decoupled REST request to Render API service', badge: 'REST API' },
-          { icon: '🦄', title: 'Django REST ViewSet', desc: 'Serializer validation & permission guard', badge: 'Backend' },
-          { icon: '🗄️', title: 'PostgreSQL ACID Tx', desc: 'Atomic commit or clean UI state rollback', badge: 'Database' }
+          { icon: '🌶️', title: 'Flask 3.0 API Layer', desc: 'Blueprint routing & request validation', badge: 'Backend' },
+          { icon: '🗄️', title: 'SQLite 3 + Pytest', desc: 'Parameterized raw SQL joins & integration tests', badge: 'Database' }
         ],
         'collab': [
           { icon: '📝', title: 'Tiptap + React 18 UI', desc: 'Rich-text editing & live remote cursor presence', badge: 'Client' },

@@ -35,7 +35,7 @@ Key interactive features include:
 ├────────────────────────────────────────────────────────────────────────────────────────┤
 │  PRODUCTION & CLOUD DEPLOYMENTS                                                        │
 │  1. Real-Time Collaborative Editor — Django Channels, Redis, Yjs CRDTs, JWT, Postgres  │
-│  2. TaskFlow — React 18 + Vite + Django REST + PostgreSQL on Render                    │
+│  2. TaskFlow — React 18 + Vite + Flask 3.0 + Raw SQL (SQLite) + Pytest on Render        │
 │  3. Wealthora — Financial Intelligence (render.yaml / PostgreSQL on Render & MySQL)    │
 │  4. Amazon Bestsellers EDA — 10+ Year Statistical Analytics App on Streamlit Cloud     │
 │  5. Autonomous AI Agent — Tool-Calling ReAct Self-Healing Engine with Gemini & Claude  │
