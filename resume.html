@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keerthana K R — Resume | Python Full-Stack &amp; AI Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --border: #cbd5e1;
+      --bg: #f1f5f9;
+      --paper: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.48;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .toolbar {
+      max-width: 850px;
+      margin: 0 auto 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover { color: #ffffff; opacity: 0.94; }
+
+    .sheet {
+      max-width: 850px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 12px;
+      padding: 2.25rem 2.6rem;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .headline {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 0.2rem;
+    }
+
+    .contact-line {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .contact-line a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dotted var(--border);
+    }
+
+    .contact-line a:hover { color: var(--accent); }
+
+    section { margin-bottom: 0.95rem; }
+
+    h2 {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p { font-size: 0.84rem; color: #1e293b; }
+
+    .skills-list {
+      display: grid;
+      gap: 0.22rem;
+      font-size: 0.82rem;
+    }
+
+    .skills-list strong { color: var(--ink); }
+
+    .entry { margin-bottom: 0.7rem; }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .entry-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .entry-title a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.78rem;
+      margin-left: 0.35rem;
+    }
+
+    .entry-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    ul {
+      padding-left: 1.15rem;
+      font-size: 0.82rem;
+      color: #1e293b;
+    }
+
+    li { margin-bottom: 0.16rem; }
+
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.83rem;
+      margin-bottom: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0.5in 0.55in;
+        max-width: 100%;
+      }
+      a { color: #0f172a !important; border-bottom: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <a href="index.html" class="btn">← Back to Portfolio</a>
+    <button onclick="window.print()" class="btn btn-primary">Download / Print PDF ↗</button>
+  </div>
+
+  <main class="sheet">
+    <header>
+      <h1>KEERTHANA K R</h1>
+      <div class="headline">Python Full-Stack Developer · Django · REST APIs · SQL &amp; AI Systems</div>
+      <div class="contact-line">
+        <span>Mysuru / Bengaluru, Karnataka</span>
+        <span>·</span>
+        <a href="mailto:keerthana22r@gmail.com">keerthana22r@gmail.com</a>
+        <span>·</span>
+        <a href="https://keerthana22r-oss.github.io/keerthana-portfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <span>·</span>
+        <a href="https://github.com/keerthana22r-oss" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>·</span>
+        <a href="http://www.linkedin.com/in/keerthana-k-r-9907aa3a8" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>
+        2026 B.E. Computer Science &amp; Design graduate (CGPA 8.21, Lateral Entry after Diploma) and Python Full-Stack intern experienced in building production Django applications end to end: REST APIs with JWT authentication, PostgreSQL/MySQL/SQLite databases, a real-time WebSocket &amp; CRDT collaborative editor with automated tests, and LLM-powered evaluation systems.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-list">
+        <div><strong>Languages:</strong> Python (OOP), SQL, JavaScript (ES6+), HTML5, CSS3</div>
+        <div><strong>Backend &amp; APIs:</strong> Django 4.2 LTS, Django REST Framework, JWT Authentication, Django Channels, WebSockets, Gunicorn, WhiteNoise</div>
+        <div><strong>Frontend &amp; UI:</strong> React 18, Vite, Bootstrap 5, Chart.js, Tiptap</div>
+        <div><strong>Databases &amp; Caching:</strong> PostgreSQL, MySQL, SQLite, Redis Pub/Sub, Relational Database Design</div>
+        <div><strong>AI &amp; Data:</strong> LLM API Integration (Claude &amp; Gemini), ReAct Tool Calling, Pandas, Scikit-learn, Streamlit, Power BI</div>
+        <div><strong>Cloud &amp; Practices:</strong> Render Cloud Blueprints (render.yaml), GitHub Pages, Git, Automated Testing, Agile</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Real-Time Collaborative Document Editor
+            <a href="https://github.com/keerthana22r-oss/collab-editor" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+          </div>
+          <span class="entry-date">Jun 2026 – Jul 2026</span>
+        </div>
+        <div class="entry-sub">Django, DRF, Django Channels, WebSockets, Redis, PostgreSQL, JWT, Yjs CRDTs, React &amp; Tiptap</div>
+        <ul>
+          <li>Implemented real-time document synchronization using Django Channels and WebSockets backed by Redis Pub/Sub, adding presence, live cursors, and autosave.</li>
+          <li>Built JWT authentication, user registration/login, and document CRUD APIs with Django REST Framework and role-based sharing permissions.</li>
+          <li>Integrated Yjs CRDTs with Tiptap/React for conflict-free concurrent edits, backed by PostgreSQL and automated test suites for auth, CRUD, and permissions.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Wealthora — Personal Finance Intelligence
+            <a href="https://wealthora-g58m.onrender.com" target="_blank" rel="noopener noreferrer">[Live ↗]</a>
+            <a href="https://github.com/keerthana22r-oss/wealthora" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+          </div>
+          <span class="entry-date">Jul – Nov 2026</span>
+        </div>
+        <div class="entry-sub">Django 4.2 LTS, PostgreSQL (Render) / MySQL (Local), Bootstrap 5, Chart.js, ReportLab, WhiteNoise, render.yaml</div>
+        <ul>
+          <li>Built an authenticated Django personal finance platform with income/expense CRUD, budgets, savings goals, subscription tracking, and Chart.js cashflow dashboards.</li>
+          <li>Implemented rule-based financial insights, ReportLab PDF/CSV exports, WhiteNoise static compression, and Render Blueprint IaC (<code>render.yaml</code>) provisioning PostgreSQL.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            TaskFlow — Kanban Productivity Platform
+            <a href="https://taskflow-nwym.onrender.com" target="_blank" rel="noopener noreferrer">[Live ↗]</a>
+            <a href="https://github.com/keerthana22r-oss/taskflow" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+          </div>
+          <span class="entry-date">Nov 2026</span>
+        </div>
+        <div class="entry-sub">React 18, Vite, Django REST Framework, PostgreSQL, Render Cloud</div>
+        <ul>
+          <li>Built a decoupled dual-service Kanban board on Render pairing an optimistic React 18 SPA client with a Django REST and PostgreSQL backend.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            AI Interview Simulation &amp; Feedback Engine
+            <a href="https://github.com/keerthana22r-oss/ai-interview-simulation--engine" target="_blank" rel="noopener noreferrer">[GitHub ↗]</a>
+          </div>
+          <span class="entry-date">Jan 2026 – May 2026</span>
+        </div>
+        <div class="entry-sub">Django, Python, LLM API, SQLite, Chart.js</div>
+        <ul>
+          <li>Built a Django backend executing role-specific technical and behavioral mock interviews while persisting sessions, Q&amp;A turns, and rubric evaluations in SQLite.</li>
+          <li>Implemented prompt-engineered LLM scoring logic turning candidate responses into structured multi-dimensional feedback reports; developed as capstone at QSpiders.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            Amazon Bestsellers EDA &amp; Autonomous AI Coding Agent
+            <a href="https://amazon-bestselling-books.streamlit.app/" target="_blank" rel="noopener noreferrer">[Live EDA ↗]</a>
+            <a href="https://github.com/keerthana22r-oss/ai-agent" target="_blank" rel="noopener noreferrer">[Agent GitHub ↗]</a>
+          </div>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-sub">Python, Pandas, Matplotlib, Seaborn, Streamlit Cloud · Gemini/Claude ReAct Tool Loop</div>
+        <ul>
+          <li>Published a serverless Streamlit EDA app analyzing 10+ years of book pricing and rating distributions; also built a sandboxed ReAct coding agent with AST parsing and self-healing test loops.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Internship Experience</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Python Full-Stack Intern — QSpiders / Test Yantra Software Solutions</div>
+          <span class="entry-date">Jan 2026 – May 2026</span>
+        </div>
+        <ul>
+          <li>Built the AI Interview Simulation &amp; Feedback Engine capstone integrating LLM evaluation into Django and SQLite.</li>
+          <li>Developed a Hospital Management System with Django, SQLite, and Bootstrap UI for patient registration, appointments, and status tracking.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Data Science Intern — Placemantra</div>
+          <span class="entry-date">Apr 2025 – Jun 2025</span>
+        </div>
+        <ul>
+          <li>Built a collaborative-filtering recommendation engine and end-to-end Pandas/Scikit-learn pipeline (~78% Precision@10 on held-out data).</li>
+          <li>Delivered a Power BI dashboard summarizing KPIs and insights for non-technical stakeholders.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education &amp; Certifications</h2>
+      <div class="edu-row">
+        <div><strong>B.E. in Computer Science &amp; Design (3-Year Lateral Entry)</strong> · ATME College of Engineering, Mysuru (VTU)</div>
+        <span class="entry-date">2023 – June 2026 · CGPA 8.21 / 10</span>
+      </div>
+      <div class="edu-row">
+        <div><strong>Diploma in Computer Science</strong> · Government Polytechnic, Mirle</div>
+        <span class="entry-date">2019 – 2022 · 72.4%</span>
+      </div>
+      <p style="margin-top: 0.35rem; font-size: 0.79rem; color: var(--muted);">
+        <strong>Certifications:</strong> Deep Learning &amp; Generative AI (Udemy, Oct–Nov 2025) · Web Development: 30 Projects in 30 Days (Udemy, Nov 2025)
+      </p>
+    </section>
+  </main>
+
+</body>
+</html>
